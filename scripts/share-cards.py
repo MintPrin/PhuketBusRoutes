@@ -16,7 +16,7 @@ en = json.loads((ROOT / "src/i18n/en.json").read_text())
 routes = {r["id"]: r for r in json.loads((ROOT / "src/data/routes.json").read_text())}
 
 W, H = 1200, 630
-PAPER, INK, MUTE, VERMILLION = "#F3EDDF", "#0E0E0E", "#5C544A", "#B5301A"
+PAPER, INK, MUTE, VERMILLION = "#FFF8EA", "#0E1733", "#3A4562", "#0E1733"
 F = "/System/Library/Fonts/"
 serif = lru_cache(None)(lambda s: ImageFont.truetype(F + "Supplemental/Georgia.ttf", s))
 serif_i = lambda s: ImageFont.truetype(F + "Supplemental/Georgia Italic.ttf", s)
@@ -29,7 +29,7 @@ R, H_ = en["routes"], en["home"]
 TRIP = "Every departure, with arrival times"
 # key: (headline, subline, stripe colour, badge)
 CARDS = {
-    "home": ("Phuket, by bus.", "All 5 routes: timetables, stops, fares, where to board", INK, "P1–P5"),
+    "home": ("Phuket, by bus.", "5 routes: timetables, stops, fares, where to board", INK, "P1–P5"),
     **{rid: (R[rid]["name"], R[rid]["summary"], routes[rid]["color"], rid) for rid in routes},
     "airport": ("Phuket Airport bus", "Which bus to Patong, Kata, Rawai or Phuket Town", INK, "HKT"),
     "patong": (H_["tripAirportPatong"], "Smart Bus, Airport Express and the Town–Patong bus", routes["P1"]["color"], "P1"),
@@ -37,7 +37,7 @@ CARDS = {
     "rawai": (H_["tripAirportRawai"], TRIP, routes["P1"]["color"], "P1"),
     "kamalaSurin": (H_["tripAirportKamala"], TRIP, routes["P1"]["color"], "P1"),
     "town": (H_["tripAirportTown"], "Airport bus 8411, then the free Dragon Line", routes["P2"]["color"], "P2"),
-    "map": ("Phuket bus map", "All 5 routes on one simple map", INK, "MAP"),
+    "map": ("Phuket bus map", "5 routes on one simple map", INK, "MAP"),
 }
 
 
@@ -85,7 +85,7 @@ def card(key, headline, sub, stripe, badge):
     for y in range(0, H, 80):
         d.line([(0, y), (W, y)], fill="#E6DFCF")
     d.rectangle([0, 0, 28, H], fill=stripe)
-    d.text((80, 64), "PHUKET BUS ROUTES  ·  2026", font=mono(26), fill=VERMILLION)
+    d.text((80, 64), "PHUKET BUS ROUTES  ·  2027", font=mono(26), fill=VERMILLION)
 
     size = 104
     while True:  # shrink the headline until it fits in two lines

@@ -4,8 +4,7 @@
     "short": "ZH"
   },
   "site": {
-    "name": "Phuket Bus Routes",
-    "tagline": "巴士 / 路线 / 索引"
+    "name": "Phuket Bus Routes"
   },
   "nav": {
     "routes": "路线",
@@ -151,23 +150,13 @@
   "home": {
     "title": "普吉岛巴士路线时刻表2027：机场巴士、芭东、老城",
     "description": "普吉岛5条巴士路线：Smart Bus、8411机场巴士、机场快线、市区–芭东线和免费 Dragon Line。时刻表、站点、票价和上车地点。",
-    "kicker": "坐巴士玩转海岛的实地指南",
     "h1a": "普吉岛，",
     "h1b": "坐巴士游。",
     "lead": "五条路线，每个站点，每班车次。全部对照运营方自己的时刻表核对，票价不会让你意外。",
-    "ctaTimetables": "查看时刻表",
     "ctaMap": "查看巴士地图",
-    "statRoutes": "路线",
-    "statStops": "站点",
-    "statFare": "Smart Bus 票价",
-    "todayLabel": "今日岛上",
-    "dailyDepartures": "每日发车",
-    "dailyLine": "次赶上下一班车的机会。",
-    "rosterKicker": "§ 01 · 路线一览",
     "rosterTitleA": "五趟巴士，",
     "rosterTitleB": "一座岛。",
     "rosterLead": "选一条路线，查看所有站点和每班发车时间。",
-    "tripsTitle": "热门行程",
     "tripAirportPatong": "机场 → 芭东",
     "tripAirportKata": "机场 → 卡伦和卡塔",
     "tripAirportRawai": "机场 → 拉威",
@@ -175,11 +164,9 @@
     "tripAirportTown": "机场 → 普吉镇",
     "tripTownPatong": "普吉镇 ↔ 芭东",
     "tripOldTown": "免费老城巴士",
-    "timetableKicker": "§ 02 · 时刻表",
     "timetableTitleA": "巴士真正的",
     "timetableTitleB": "发车时间。",
     "timetableLead": "首站发车时间。",
-    "fareKicker": "§ 03 · 票价",
     "fareTitleA": "不用砍价。",
     "fareTitleB": "付泰铢就行。",
     "fareLead": "上车付款。行李免费。",
@@ -189,7 +176,6 @@
     "payCardText": "所有收费路线都收现金和二维码（PromptPay）。Smart Bus 还支持非接触式 Visa 和 Mastercard。",
     "bagCardLabel": "行李",
     "bagCardText": "普通行李箱免费。",
-    "aboutKicker": "§ 04 · 关于本站",
     "aboutTitle": "关于",
     "aboutQuote": "独立指南，与任何巴士公司无关。时间和票价均由人工对照运营方的时刻表和 Facebook 主页核对。",
     "sourcesText": "运营方时刻表 · 运营方 Facebook 主页 · 普吉机场交通页面"

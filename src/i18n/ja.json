@@ -4,8 +4,7 @@
     "short": "JA"
   },
   "site": {
-    "name": "Phuket Bus Routes",
-    "tagline": "バス / 路線 / 索引"
+    "name": "Phuket Bus Routes"
   },
   "nav": {
     "routes": "路線",
@@ -151,23 +150,13 @@
   "home": {
     "title": "プーケット バス時刻表2027｜空港バス・パトン・オールドタウン",
     "description": "プーケットの5路線：スマートバス、空港バス8411、空港バスエクスプレス、タウン–パトン線、無料のドラゴンライン。時刻表、停留所、運賃、乗り場。",
-    "kicker": "バスで島をめぐる実用ガイド",
     "h1a": "プーケットを、",
     "h1b": "バスで。",
     "lead": "五つの路線、すべての停留所、すべての便。運行会社自身の時刻表と照らし合わせているので、運賃で驚くことはありません。",
-    "ctaTimetables": "時刻表を見る",
     "ctaMap": "路線図を見る",
-    "statRoutes": "路線",
-    "statStops": "停留所",
-    "statFare": "スマートバス運賃",
-    "todayLabel": "今日の島のバス",
-    "dailyDepartures": "毎日の運行本数",
-    "dailyLine": "次のバスに乗れる、小さなチャンス。",
-    "rosterKicker": "§ 01 · 路線一覧",
     "rosterTitleA": "バスは五路線、",
     "rosterTitleB": "島はひとつ。",
     "rosterLead": "路線を選ぶと、すべての停留所と便が見られます。",
-    "tripsTitle": "人気の区間",
     "tripAirportPatong": "空港 → パトン",
     "tripAirportKata": "空港 → カロン・カタ",
     "tripAirportRawai": "空港 → ラワイ",
@@ -175,11 +164,9 @@
     "tripAirportTown": "空港 → プーケットタウン",
     "tripTownPatong": "プーケットタウン ↔ パトン",
     "tripOldTown": "オールドタウンの無料バス",
-    "timetableKicker": "§ 02 · 時刻表",
     "timetableTitleA": "バスが本当に",
     "timetableTitleB": "出る時刻。",
     "timetableLead": "始発停留所の発車時刻です。",
-    "fareKicker": "§ 03 · 運賃",
     "fareTitleA": "値段交渉なし。",
     "fareTitleB": "払うのはバーツだけ。",
     "fareLead": "運賃は車内で。荷物は無料。",
@@ -189,7 +176,6 @@
     "payCardText": "有料路線はすべて現金とQR (PromptPay) が使えます。スマートバスはタッチ決済のVisaとMastercardにも対応しています。",
     "bagCardLabel": "荷物",
     "bagCardText": "普通のスーツケースは無料です。",
-    "aboutKicker": "§ 04 · 奥付",
     "aboutTitle": "このサイトについて",
     "aboutQuote": "バス会社とは関係のない独立したガイドです。時刻と運賃は、運行会社の時刻表とFacebookページを見ながら手作業で確認しています。",
     "sourcesText": "運行会社の時刻表 · 運行会社のFacebookページ · プーケット空港の交通案内ページ"

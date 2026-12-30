@@ -4,8 +4,7 @@
     "short": "EN"
   },
   "site": {
-    "name": "Phuket Bus Routes",
-    "tagline": "Bus / Routes / Index"
+    "name": "Phuket Bus Routes"
   },
   "nav": {
     "routes": "Routes",
@@ -151,23 +150,13 @@
   "home": {
     "title": "Phuket Bus Routes & Timetables 2027: Airport Bus, Patong, Old Town",
     "description": "5 Phuket bus routes: Smart Bus, airport bus 8411, Airport Express, Town–Patong and the free Dragon Line. Timetables, stops, fares and where to board.",
-    "kicker": "A field guide to riding the island",
     "h1a": "Phuket,",
     "h1b": "by bus.",
     "lead": "Five routes, every stop, every departure. Checked against the operators' own timetables, so the fare is never a surprise.",
-    "ctaTimetables": "View timetables",
     "ctaMap": "See the bus map",
-    "statRoutes": "Routes",
-    "statStops": "Stops",
-    "statFare": "Smart Bus fare",
-    "todayLabel": "Today on the island",
-    "dailyDepartures": "Daily departures",
-    "dailyLine": "little chances to catch the next bus.",
-    "rosterKicker": "§ 01 · The roster",
     "rosterTitleA": "Five buses,",
     "rosterTitleB": "one island.",
     "rosterLead": "Pick a route to see every stop and every departure.",
-    "tripsTitle": "Popular trips",
     "tripAirportPatong": "Airport → Patong",
     "tripAirportKata": "Airport → Karon & Kata",
     "tripAirportRawai": "Airport → Rawai",
@@ -175,11 +164,9 @@
     "tripAirportTown": "Airport → Phuket Town",
     "tripTownPatong": "Phuket Town ↔ Patong",
     "tripOldTown": "Free Old Town bus",
-    "timetableKicker": "§ 02 · The timetable",
     "timetableTitleA": "When the buses",
     "timetableTitleB": "actually leave.",
     "timetableLead": "Departure times from the first stop.",
-    "fareKicker": "§ 03 · The fare",
     "fareTitleA": "No haggling.",
     "fareTitleB": "Just baht.",
     "fareLead": "Pay on board. Bags ride free.",
@@ -189,7 +176,6 @@
     "payCardText": "Every paid route takes cash and QR (PromptPay). The Smart Bus also takes contactless Visa and Mastercard.",
     "bagCardLabel": "Luggage",
     "bagCardText": "Normal suitcases ride free.",
-    "aboutKicker": "§ 04 · Colophon",
     "aboutTitle": "About",
     "aboutQuote": "An independent guide, not run by any bus company. Times and fares are checked by hand against the operators' timetables and Facebook pages.",
     "sourcesText": "Operator timetables · Operator Facebook pages · Phuket Airport transport pages"

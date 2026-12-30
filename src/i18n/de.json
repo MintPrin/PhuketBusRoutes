@@ -4,8 +4,7 @@
     "short": "DE"
   },
   "site": {
-    "name": "Phuket Bus Routes",
-    "tagline": "Bus / Linien / Übersicht"
+    "name": "Phuket Bus Routes"
   },
   "nav": {
     "routes": "Linien",
@@ -151,23 +150,13 @@
   "home": {
     "title": "Phuket Bus Fahrpläne 2027: Flughafenbus, Patong, Altstadt",
     "description": "5 Buslinien auf Phuket: Smart Bus, Flughafenbus 8411, Airport Express, Stadt–Patong und die Gratis-Dragon-Line. Fahrpläne, Haltestellen, Preise, Einstieg.",
-    "kicker": "Ein Praxisführer für Busfahrten auf der Insel",
     "h1a": "Phuket,",
     "h1b": "mit dem Bus.",
     "lead": "Fünf Linien, jede Haltestelle, jede Abfahrt. Abgeglichen mit den Fahrplänen der Betreiber, damit dich der Fahrpreis nie überrascht.",
-    "ctaTimetables": "Fahrpläne ansehen",
     "ctaMap": "Zur Buskarte",
-    "statRoutes": "Linien",
-    "statStops": "Haltestellen",
-    "statFare": "Fahrpreis Smart Bus",
-    "todayLabel": "Heute auf der Insel",
-    "dailyDepartures": "Abfahrten pro Tag",
-    "dailyLine": "kleine Chancen, den nächsten Bus zu erwischen.",
-    "rosterKicker": "§ 01 · Die Linien",
     "rosterTitleA": "Fünf Busse,",
     "rosterTitleB": "eine Insel.",
     "rosterLead": "Wähl eine Linie, um jede Haltestelle und jede Abfahrt zu sehen.",
-    "tripsTitle": "Beliebte Strecken",
     "tripAirportPatong": "Flughafen → Patong",
     "tripAirportKata": "Flughafen → Karon & Kata",
     "tripAirportRawai": "Flughafen → Rawai",
@@ -175,11 +164,9 @@
     "tripAirportTown": "Flughafen → Phuket-Stadt",
     "tripTownPatong": "Phuket-Stadt ↔ Patong",
     "tripOldTown": "Gratisbus durch die Altstadt",
-    "timetableKicker": "§ 02 · Der Fahrplan",
     "timetableTitleA": "Wann die Busse",
     "timetableTitleB": "wirklich fahren.",
     "timetableLead": "Abfahrtszeiten ab der ersten Haltestelle.",
-    "fareKicker": "§ 03 · Der Fahrpreis",
     "fareTitleA": "Kein Feilschen.",
     "fareTitleB": "Nur Baht.",
     "fareLead": "Bezahlt wird im Bus. Gepäck fährt gratis mit.",
@@ -189,7 +176,6 @@
     "payCardText": "Alle kostenpflichtigen Linien nehmen Bargeld und QR (PromptPay). Im Smart Bus kannst du außerdem kontaktlos mit Visa und Mastercard zahlen.",
     "bagCardLabel": "Gepäck",
     "bagCardText": "Normale Koffer fahren gratis mit.",
-    "aboutKicker": "§ 04 · Hintergrund",
     "aboutTitle": "Über diese Seite",
     "aboutQuote": "Ein unabhängiger Ratgeber, kein Angebot eines Busunternehmens. Zeiten und Preise werden von Hand mit den Fahrplänen und Facebook-Seiten der Betreiber abgeglichen.",
     "sourcesText": "Fahrpläne der Betreiber · Facebook-Seiten der Betreiber · Verkehrsseiten des Flughafens Phuket"

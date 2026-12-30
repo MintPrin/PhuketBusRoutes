@@ -4,8 +4,7 @@
     "short": "KO"
   },
   "site": {
-    "name": "Phuket Bus Routes",
-    "tagline": "버스 / 노선 / 안내"
+    "name": "Phuket Bus Routes"
   },
   "nav": {
     "routes": "노선",
@@ -151,23 +150,13 @@
   "home": {
     "title": "푸켓 버스 시간표 2027: 공항버스·빠통·올드타운",
     "description": "푸켓 버스 5개 노선: 스마트버스, 공항버스 8411, 에어포트 익스프레스, 타운–빠통, 무료 드래곤 라인. 시간표·정류장·요금·타는 곳.",
-    "kicker": "버스로 섬을 누비는 현장 가이드",
     "h1a": "푸켓,",
     "h1b": "버스로.",
     "lead": "다섯 노선, 모든 정류장, 모든 출발 시각. 운영사 시간표와 직접 대조해 확인했으니 요금 때문에 놀랄 일은 없어요.",
-    "ctaTimetables": "시간표 보기",
     "ctaMap": "버스 노선도 보기",
-    "statRoutes": "노선",
-    "statStops": "정류장",
-    "statFare": "스마트버스 요금",
-    "todayLabel": "오늘의 푸켓",
-    "dailyDepartures": "하루 출발 횟수",
-    "dailyLine": "다음 버스를 잡을 수 있는 작은 기회들.",
-    "rosterKicker": "§ 01 · 노선 목록",
     "rosterTitleA": "버스 다섯,",
     "rosterTitleB": "섬 하나.",
     "rosterLead": "노선을 고르면 모든 정류장과 출발 시각을 볼 수 있어요.",
-    "tripsTitle": "인기 구간",
     "tripAirportPatong": "공항 → 빠통",
     "tripAirportKata": "공항 → 까론·까따",
     "tripAirportRawai": "공항 → 라와이",
@@ -175,11 +164,9 @@
     "tripAirportTown": "공항 → 푸켓타운",
     "tripTownPatong": "푸켓타운 ↔ 빠통",
     "tripOldTown": "무료 올드타운 버스",
-    "timetableKicker": "§ 02 · 시간표",
     "timetableTitleA": "버스가 실제로",
     "timetableTitleB": "떠나는 시간.",
     "timetableLead": "첫 정류장 출발 시각이에요.",
-    "fareKicker": "§ 03 · 요금",
     "fareTitleA": "흥정 없이,",
     "fareTitleB": "바트만 내면 끝.",
     "fareLead": "요금은 차내에서 내요. 짐은 무료.",
@@ -189,7 +176,6 @@
     "payCardText": "유료 노선은 모두 현금과 QR(PromptPay)을 받아요. 스마트버스는 비접촉식 Visa·Mastercard도 받아요.",
     "bagCardLabel": "짐",
     "bagCardText": "일반 여행 가방은 무료예요.",
-    "aboutKicker": "§ 04 · 만든 사람",
     "aboutTitle": "소개",
     "aboutQuote": "버스 회사와 무관한 독립 가이드입니다. 시간과 요금은 운영사 시간표와 페이스북 페이지를 보며 직접 확인해요.",
     "sourcesText": "운영사 시간표 · 운영사 페이스북 페이지 · 푸켓 공항 교통 안내 페이지"
