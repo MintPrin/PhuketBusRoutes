@@ -252,7 +252,7 @@
         },
         {
           "q": "What time are the first and last buses?",
-          "a": "From the airport: first {first}, last {last}. Back to the airport: first {inFirst}, last {inLast}."
+          "a": "From the airport: first {first}, last {last}. {inNote}"
         },
         {
           "q": "Is it the same as the Smart Bus?",

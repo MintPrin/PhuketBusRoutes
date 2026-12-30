@@ -63,6 +63,7 @@ export function pageVars(key: PageKey, lang: Lang): Vars {
       return {
         ...shared, ...times(p3),
         fareNote: fill(d.routes.P3.fareUnconfirmed, { whatsapp: p3.whatsapp! }),
+        inNote: d.routes.P3.noteIn,
       };
     case "P4":
       return { ...shared, ...times(p4), duration: shared.p4time, passes: passesText(p4, lang) };

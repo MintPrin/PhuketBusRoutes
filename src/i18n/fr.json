@@ -59,10 +59,10 @@
     "disclaimer": "Guide indépendant, qui n'est géré par aucune compagnie de bus. Les horaires changent : vérifiez la page de l'exploitant avant de partir.",
     "skip": "Aller au contenu",
     "offlineTitle": "Vous êtes hors ligne",
-    "offlineSaved": "Copie hors ligne enregistrée le {date}. Les horaires ont pu changer depuis ; vérifiez à nouveau une fois en ligne.",
-    "offlineTooOld": "Vous êtes hors ligne et la copie enregistrée de cette page a plus de {days} jours : nous n'affichons donc pas d'horaires peut-être dépassés. Connectez-vous pour voir les horaires à jour.",
-    "offlineNone": "Vous êtes hors ligne et cette page n'a pas encore été enregistrée. Ouvrez le site une fois en ligne : ensuite, toutes les pages dans votre langue fonctionnent hors ligne pendant {days} jours.",
-    "offlineTip": "Fonctionne hors ligne : ouvrez le site une fois avant votre vol."
+    "offlineSaved": "Copie hors ligne enregistrée le {date}. Les horaires ont pu changer depuis ; vérifiez à nouveau une fois en ligne.",
+    "offlineTooOld": "Vous êtes hors ligne et la copie enregistrée de cette page a plus de {days} jours : nous n'affichons donc pas d'horaires peut-être dépassés. Connectez-vous pour voir les horaires à jour.",
+    "offlineNone": "Vous êtes hors ligne et cette page n'a pas encore été enregistrée. Ouvrez le site une fois en ligne : ensuite, toutes les pages dans votre langue fonctionnent hors ligne pendant {days} jours.",
+    "offlineTip": "Fonctionne hors ligne : ouvrez le site une fois avant votre vol."
   },
   "payment": {
     "cash": "Espèces",
@@ -92,9 +92,9 @@
       "nickname": "l'express",
       "summary": "Aéroport → Kathu → Patong → Karon → Kata",
       "boarding": "Parking des bus de l'aéroport, près de la sortie 3. Tournez à gauche : le bus attend à côté de la rampe.",
-      "noteOut": "Horaires d'après la grille de novembre de l'exploitant. Elle ne cite que Patong, Karon et Kata ; les arrêts intermédiaires ont été confirmés pour la dernière fois en septembre.",
+      "noteOut": "Horaires d'après la grille de novembre de l'exploitant. Elle ne cite que Patong, Karon et Kata ; les arrêts intermédiaires ont été confirmés pour la dernière fois en septembre.",
       "noteIn": "Ces horaires de retour ont été confirmés pour la dernière fois en septembre. En décembre, l'exploitant a indiqué que les bus vers l'aéroport circulent à partir de 05:00, sans publier de grille complète. Avant un trajet matinal, vérifiez auprès de l'exploitant.",
-      "fareUnconfirmed": "La page Facebook de l'exploitant annonce un tarif de 100–120฿ (publication de novembre). Elle ne précise pas le prix par arrêt : demandez au personnel avant de monter, ou écrivez à l'exploitant sur WhatsApp ({whatsapp}).",
+      "fareUnconfirmed": "La page Facebook de l'exploitant annonce un tarif de 100–120฿ (publication de novembre). Elle ne précise pas le prix par arrêt : demandez au personnel avant de monter, ou écrivez à l'exploitant sur WhatsApp ({whatsapp}).",
       "websiteDown": "L'ancien site de l'exploitant ne fonctionne plus. Sa page Facebook est active (dernière publication en décembre 2026) et c'est là qu'il publie ses horaires."
     },
     "P4": {
@@ -238,7 +238,7 @@
     },
     "P3": {
       "title": "Airport Express Phuket 2026 : horaires Patong, Karon, Kata",
-      "description": "Airport Bus Express, de l'aéroport de Phuket à Patong, Karon et Kata : {fare}, départs {first}–{last} et où monter.",
+      "description": "Airport Bus Express, de l'aéroport de Phuket à Patong, Karon et Kata : {fare}, départs {first}–{last} et où monter.",
       "h1": "Airport Bus Express : de l'aéroport de Phuket à Patong, Karon et Kata",
       "intro": "L'Airport Bus Express, un bus blanc marqué P3, relie l'aéroport à Patong, Karon et Kata. Il part environ toutes les 30 minutes, de {first} à {last}.",
       "faq": [
@@ -252,7 +252,7 @@
         },
         {
           "q": "À quelle heure partent le premier et le dernier bus ?",
-          "a": "Depuis l'aéroport : premier à {first}, dernier à {last}. Vers l'aéroport : premier à {inFirst}, dernier à {inLast}."
+          "a": "Depuis l'aéroport : premier à {first}, dernier à {last}. {inNote}"
         },
         {
           "q": "Est-ce la même chose que le Smart Bus ?",
@@ -314,7 +314,7 @@
     },
     "patong": {
       "title": "Bus Patong 2026 : aéroport–Patong et Patong–Phuket Town",
-      "description": "Bus pour Patong : Smart Bus depuis l'aéroport ({p1fare}, environ {p1time}), Airport Express, bus à {p4fare} vers Phuket Town.",
+      "description": "Bus pour Patong : Smart Bus depuis l'aéroport ({p1fare}, environ {p1time}), Airport Express, bus à {p4fare} vers Phuket Town.",
       "h1": "Aller à Patong et en revenir en bus",
       "intro": "Patong a deux liaisons directes en bus : l'une vers l'aéroport, l'autre vers Phuket Town. Voici toutes les options, avec les horaires des exploitants.",
       "airportToPatong": "Aéroport → Patong",

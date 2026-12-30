@@ -61,7 +61,7 @@ const facts = [
   {r.flags?.some((f) => f === "fareUnconfirmed" || f === "websiteDown") && (
     <section class="wrap -mt-4 mb-8">
       <div class="border-2 border-vermillion bg-paper-tint p-5 max-w-3xl space-y-2">
-        {r.flags.includes("fareUnconfirmed") && <p><strong class="text-vermillion">{d.ui.unconfirmed}:</strong> {v.fareNote}</p>}
+        {r.flags.includes("fareUnconfirmed") && <p>{r.fare.type === "unconfirmed" && <strong class="text-vermillion">{d.ui.unconfirmed}: </strong>}{v.fareNote}</p>}
         {r.flags.includes("websiteDown") && <p class="text-ink-soft">{rt.websiteDown}</p>}
       </div>
     </section>
