@@ -64,7 +64,7 @@
     "offlineNone": "Vous êtes hors ligne et cette page n'a pas encore été enregistrée. Ouvrez le site une fois en ligne : ensuite, toutes les pages dans votre langue fonctionnent hors ligne pendant {days} jours.",
     "offlineTip": "Fonctionne hors ligne : ouvrez le site une fois avant votre vol.",
     "holidayNotice": "Trafic des fêtes : selon Phuket Smart Bus, les routes sont chargées du 25 décembre au 4 janvier et les bus peuvent avoir du retard. Prévoyez de la marge.",
-    "route8580": "Pas encore dans ce guide : la ligne de bus 8580 de l'administration provinciale de Phuket, entre l'aéroport et Rawai. Elle circule depuis novembre et, à partir du 1 janvier, se prend à l'aéroport au point de prise en charge des transports publics. Nous n'avons trouvé ni horaires officiels ni liste d'arrêts, donc nous n'affichons aucun horaire. Renseignements : {phone}."
+    "route8580": "Pas encore dans ce guide : la ligne de bus 8580 de l'administration provinciale de Phuket, entre l'aéroport et Rawai. À partir du 1 janvier, elle se prend à l'aéroport au point de prise en charge des transports publics. Nous n'avons trouvé ni horaires officiels ni liste d'arrêts, donc nous n'affichons aucun horaire. Renseignements : {phone}."
   },
   "payment": {
     "cash": "Espèces",
@@ -391,7 +391,7 @@
       "colHours": "Départs de l'aéroport",
       "colBoard": "Où monter",
       "lateTitle": "Vous atterrissez tard ?",
-      "lateText": "Le dernier Smart Bus part de l'aéroport à {p1last}, le dernier 8411 à {p2last} et le dernier Airport Express à {p3last}. Ensuite, il n'y a plus aucun bus public : il vous faudra un taxi ou une application de VTC.",
+      "lateText": "Le dernier Smart Bus part de l'aéroport à {p1last}, le dernier 8411 à {p2last} et le dernier Airport Express à {p3last}. Ensuite, aucun des bus de ce guide ne circule : il vous faudra un taxi ou une application de VTC.",
       "destTitle": "Où allez-vous ?",
       "faq": [
         {

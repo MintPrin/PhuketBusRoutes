@@ -64,7 +64,7 @@
     "offlineNone": "You're offline and this page wasn't saved yet. Open the site once while online; after that, every page in your language works offline for {days} days.",
     "offlineTip": "Works offline: open the site once before you fly.",
     "holidayNotice": "Holiday traffic: Phuket Smart Bus says roads are busy from 25 December to 4 January and buses may run late. Allow extra time.",
-    "route8580": "Not listed here yet: bus route 8580, run by the Phuket provincial government, between the airport and Rawai. It started in November, and from 1 January it picks up at the airport's public transport pick-up point. We have not found an official timetable or stop list, so we show no times for it. Information: {phone}."
+    "route8580": "Not listed here yet: bus route 8580, run by the Phuket provincial government, between the airport and Rawai. From 1 January it picks up at the airport's public transport pick-up point. We have not found an official timetable or stop list, so we show no times for it. Information: {phone}."
   },
   "payment": {
     "cash": "Cash",
@@ -391,7 +391,7 @@
       "colHours": "Leaves the airport",
       "colBoard": "Where to board",
       "lateTitle": "Landing late?",
-      "lateText": "The last Smart Bus leaves the airport at {p1last}, the last 8411 at {p2last} and the last Airport Express at {p3last}. After that there is no public bus; you will need a taxi or a ride-hailing app.",
+      "lateText": "The last Smart Bus leaves the airport at {p1last}, the last 8411 at {p2last} and the last Airport Express at {p3last}. After that, none of the buses listed here run; you will need a taxi or a ride-hailing app.",
       "destTitle": "Where are you going?",
       "faq": [
         {

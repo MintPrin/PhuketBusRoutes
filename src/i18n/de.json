@@ -64,7 +64,7 @@
     "offlineNone": "Du bist offline, und diese Seite wurde noch nicht gespeichert. Öffne die Seite einmal mit Internet; danach funktionieren alle Seiten in deiner Sprache {days} Tage lang offline.",
     "offlineTip": "Funktioniert offline: Öffne die Seite einmal vor dem Abflug.",
     "holidayNotice": "Feiertagsverkehr: Laut Phuket Smart Bus sind die Straßen vom 25. Dezember bis 4. Januar voll, Busse können sich verspäten. Plane mehr Zeit ein.",
-    "route8580": "Hier noch nicht aufgeführt: die Buslinie 8580 der Provinzverwaltung Phuket zwischen Flughafen und Rawai. Sie fährt seit November und hält ab 1. Januar am Flughafen an der Haltestelle für öffentliche Verkehrsmittel. Einen offiziellen Fahrplan oder eine Haltestellenliste haben wir nicht gefunden, deshalb zeigen wir keine Zeiten. Auskunft: {phone}."
+    "route8580": "Hier noch nicht aufgeführt: die Buslinie 8580 der Provinzverwaltung Phuket zwischen Flughafen und Rawai. Ab 1. Januar hält sie am Flughafen an der Haltestelle für öffentliche Verkehrsmittel. Einen offiziellen Fahrplan oder eine Haltestellenliste haben wir nicht gefunden, deshalb zeigen wir keine Zeiten. Auskunft: {phone}."
   },
   "payment": {
     "cash": "Bargeld",
@@ -391,7 +391,7 @@
       "colHours": "Abfahrt Flughafen",
       "colBoard": "Wo einsteigen",
       "lateTitle": "Späte Landung?",
-      "lateText": "Der letzte Smart Bus fährt um {p1last} ab Flughafen, der letzte 8411 um {p2last} und der letzte Airport Express um {p3last}. Danach fährt kein öffentlicher Bus mehr; du brauchst ein Taxi oder eine Fahrdienst-App.",
+      "lateText": "Der letzte Smart Bus fährt um {p1last} ab Flughafen, der letzte 8411 um {p2last} und der letzte Airport Express um {p3last}. Danach fährt keiner der hier aufgeführten Busse mehr; du brauchst ein Taxi oder eine Fahrdienst-App.",
       "destTitle": "Wohin möchtest du?",
       "faq": [
         {

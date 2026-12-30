@@ -44,7 +44,7 @@ Pages: home, 5 route pages, airport hub (`/phuket-airport-bus`), trip pages (`/p
 
 ## Data rules (accuracy is the product)
 - Facts live only in `src/data/routes.json`. Copy pulls numbers in through `{placeholders}` filled by `lib/content.ts`, so a timetable change updates all 8 languages at once.
-- Never invent a time, fare or stop. If a fact is unverified, flag it (see P3 `fareUnconfirmed`, P2 `lastBusConflict`) instead of guessing.
+- Never invent a time, fare or stop. If a fact is unverified, flag it (see P3 `fareUnconfirmed` and its `noteOut`/`noteIn`) instead of guessing. Temporary notices and buses we know of but cannot list live in `src/data/notices.json`.
 - Operator Facebook pages are the real source; official sites lag (P3's site now redirects to ads). The P1 `stopTimes` matrix is transcribed from the operator's "Start 16 January 2026" timetable images.
 - After a data check, update `lastVerified` on the route.
 
