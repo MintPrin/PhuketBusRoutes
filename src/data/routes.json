@@ -1051,20 +1051,35 @@
   "schedules": {
    "outbound": {
     "times": [
+     "08:30",
      "08:45",
+     "09:15",
      "09:45",
+     "10:15",
      "10:45",
+     "11:15",
      "11:45",
+     "12:15",
      "12:45",
+     "13:15",
      "13:45",
+     "14:15",
      "14:45",
+     "15:15",
      "15:45",
+     "16:15",
      "16:45",
+     "17:15",
      "17:45",
+     "18:15",
      "18:45",
+     "19:15",
      "19:45",
+     "20:15",
      "20:45",
-     "21:45"
+     "21:15",
+     "21:45",
+     "22:15"
     ]
    },
    "inbound": {
@@ -1087,17 +1102,22 @@
     ]
    }
   },
-  "routeNumber": "Route P3 / Airport Bus Express",
-  "operator": "Phuket Airport Bus Express",
-  "lastVerified": "2026-09-10",
+  "routeNumber": "Route 8581 / Airport Bus Express",
+  "operator": "O.S. Tour Co., Ltd. (Phuket Airport Bus Express)",
+  "lastVerified": "2026-12-31",
   "sources": [
+   "https://www.facebook.com/Phuketbusexpress/posts/pfbid02S35bxhqTJ2ZTgt9BZm2MLdDQy2dwzUCadjmrJLiYD7FHvwF7DgnUnoJwYVbfAHgPl",
+   "https://www.facebook.com/photo/?fbid=1143599811814116",
+   "https://www.facebook.com/photo/?fbid=1174676368706460",
    "https://phuket.airportthai.co.th/service/transportation/detail/150",
    "https://www.facebook.com/Phuketbusexpress/"
   ],
   "facebook": "https://www.facebook.com/Phuketbusexpress/",
-  "whatsapp": "086 302 1449",
+  "whatsapp": "084 065 2122",
   "fare": {
-   "type": "unconfirmed"
+   "type": "range",
+   "min": 100,
+   "max": 120
   },
   "payment": [
    "cash",

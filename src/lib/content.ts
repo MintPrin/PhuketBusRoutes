@@ -27,6 +27,7 @@ export function pageVars(key: PageKey, lang: Lang): Vars {
     p4time: dur(p4.durations!.outbound!["Patong Beach Bus Stop"]),
     p2last: last(p2, "outbound"),
     p3last: last(p3, "outbound"),
+    p3fare: fareText(p3, lang),
     every: p5.frequency!.every,
   };
   const times = (r: typeof p1): Vars => ({

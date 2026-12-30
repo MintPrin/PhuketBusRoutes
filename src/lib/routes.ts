@@ -5,6 +5,7 @@ export type Stop = { en: string; th: string };
 type Fare =
   | { type: "flat"; amount: number }
   | { type: "distance"; min: number; max: number; steps: number[] }
+  | { type: "range"; min: number; max: number }
   | { type: "free" }
   | { type: "unconfirmed" };
 type Dir = "outbound" | "inbound";
@@ -55,6 +56,7 @@ export function fareText(r: Route, lang: Lang): string {
   const f = r.fare;
   if (f.type === "flat") return fill(ui.flatFare, { amount: f.amount });
   if (f.type === "distance") return fill(ui.distanceFare, { min: f.min, max: f.max });
+  if (f.type === "range") return fill(ui.rangeFare, { min: f.min, max: f.max });
   if (f.type === "free") return ui.free;
   return ui.fareUnknown;
 }

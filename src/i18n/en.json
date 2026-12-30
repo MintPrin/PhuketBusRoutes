@@ -42,6 +42,7 @@
     "free": "Free",
     "flatFare": "{amount}฿ flat",
     "distanceFare": "{min}–{max}฿ by distance",
+    "rangeFare": "{min}–{max}฿",
     "fareUnknown": "Ask the staff",
     "dayPasses": "Day passes",
     "dayPass": "{days}-day {price}฿",
@@ -93,8 +94,10 @@
       "nickname": "the express",
       "summary": "Airport → Kathu → Patong → Karon → Kata",
       "boarding": "Airport bus parking near exit 3. Turn left; the bus waits beside the ramp.",
-      "fareUnconfirmed": "We could not confirm the current fare. Sources from 2025 give anything from 100฿ to 220฿. Ask the staff before you board, or message the operator on WhatsApp ({whatsapp}).",
-      "websiteDown": "The operator's old website now sends visitors to an ad page. Its Facebook page is still active (last post October 2026)."
+      "noteOut": "Times from the operator's November timetable. It names only Patong, Karon and Kata; the stops in between were last confirmed in September.",
+      "noteIn": "These return times were last confirmed in September. In December the operator said buses to the airport start from 05:00, without posting a full timetable. Check with the operator before an early trip.",
+      "fareUnconfirmed": "The operator's Facebook page gives the fare as 100–120฿ (November post). It does not say which stop costs which, so ask the staff before you board, or message the operator on WhatsApp ({whatsapp}).",
+      "websiteDown": "The operator's old website no longer works. Its Facebook page is active (last post December 2026) and is where it posts timetables."
     },
     "P4": {
       "name": "Smart Bus Route 2",
@@ -163,7 +166,7 @@
     "big2": "the bus.",
     "description": "An independent field guide to Phuket's buses. Routes, stops and fares, checked by hand.",
     "notes": "Notes",
-    "note1": "Cash or QR · 30–100฿ · Dragon Line free",
+    "note1": "Cash or QR · 30–120฿ · Dragon Line free",
     "note2": "Luggage rides free",
     "note3": "Be at the stop 5–10 min early",
     "pages": "Pages"
@@ -203,7 +206,7 @@
         },
         {
           "q": "Which blue bus is the Smart Bus?",
-          "a": "The Smart Bus is light blue and white. The darker blue bus is the Airport Bus Express, a different company with a different fare."
+          "a": "The Smart Bus is light blue and white. The white bus marked P3 is the Airport Bus Express, a different company with a different fare."
         },
         {
           "q": "Is there a day pass?",
@@ -237,9 +240,9 @@
     },
     "P3": {
       "title": "Phuket Airport Bus Express to Patong, Karon, Kata: Times 2026",
-      "description": "Dark blue Airport Bus Express, Phuket Airport to Patong, Karon and Kata: departures {first}–{last} and where to board. Fare unconfirmed.",
+      "description": "Airport Bus Express, Phuket Airport to Patong, Karon and Kata: {fare}, departures {first}–{last} and where to board.",
       "h1": "Airport Bus Express: Phuket Airport to Patong, Karon and Kata",
-      "intro": "The dark blue Airport Bus Express runs from the airport through Kathu to Patong, Karon and Kata, leaving every hour from {first} to {last}.",
+      "intro": "The Airport Bus Express, a white bus marked P3, runs from the airport to Patong, Karon and Kata, leaving about every 30 minutes from {first} to {last}.",
       "faq": [
         {
           "q": "How much is the Airport Bus Express?",
@@ -255,7 +258,7 @@
         },
         {
           "q": "Is it the same as the Smart Bus?",
-          "a": "No. It is a different company with a different fare and a darker blue bus. The Smart Bus ({p1fare}) also goes to Patong, Karon and Kata, about every 30 minutes."
+          "a": "No. It is a different company with a different fare, and its bus is white and marked P3. The Smart Bus ({p1fare}) also goes to Patong, Karon and Kata, about every 30 minutes."
         }
       ]
     },
@@ -317,7 +320,7 @@
       "h1": "Getting to and from Patong by bus",
       "intro": "Patong has two direct bus links: one to the airport and one to Phuket Town. Here is every option, with times from the operators' timetables.",
       "airportToPatong": "Airport → Patong",
-      "airportToPatongText": "The Smart Bus leaves the airport about every 30 minutes and reaches the Patong stop (Provincial Electricity Authority) about {p1time} later, for {p1fare}. The dark blue Airport Bus Express also goes to Patong, every hour.",
+      "airportToPatongText": "The Smart Bus leaves the airport about every 30 minutes and reaches the Patong stop (Provincial Electricity Authority) about {p1time} later, for {p1fare}. The Airport Bus Express, a white bus marked P3, also goes to Patong, about every 30 minutes.",
       "patongToAirport": "Patong → Airport",
       "patongToAirportText": "Catch the Smart Bus at the Bangla Police Box stop. It takes about {inTime} to reach the airport.",
       "townPatong": "Phuket Town ↔ Patong",
@@ -414,7 +417,7 @@
       "description": "Smart Bus from Phuket Airport to Karon and Kata: {p1fare}, about {karonTime} to Karon and {kataTime} to Kata. Every departure with arrival times.",
       "h1": "Phuket Airport to Karon and Kata by bus",
       "intro": "The Smart Bus runs from the airport to Karon Circle and Kata Night Plaza about every 30 minutes, for {p1fare}. It takes about {karonTime} to Karon and {kataTime} to Kata.",
-      "other": "The dark blue Airport Bus Express also goes to Karon and Kata, every hour. Its fare is not confirmed.",
+      "other": "The Airport Bus Express, a white bus marked P3, also goes to Karon and Kata, about every 30 minutes, for {p3fare}.",
       "faq": [
         {
           "q": "How much is the bus from Phuket Airport to Kata or Karon?",
