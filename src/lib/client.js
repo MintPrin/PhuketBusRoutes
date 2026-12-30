@@ -95,9 +95,10 @@ if (picker) {
     picker.querySelector("[data-airport-board]").classList.toggle("lg:hidden", mode !== "from");
     openAnswer("");
   };
-  var keep = function (hash) { try { history.replaceState(null, "", hash || location.pathname + location.search); } catch (e) {} };
+  // location.replace, not history.replaceState: Umami counts a replaceState as a page view, and its events are capped.
+  var keep = function (id) { try { location.replace("#" + id); } catch (e) {} };
   modeBtns.forEach(function (b) {
-    b.addEventListener("click", function () { setMode(b.dataset.mode); keep(""); track("direction"); });
+    b.addEventListener("click", function () { setMode(b.dataset.mode); track("direction"); });
   });
   picker.addEventListener("click", function (e) {
     var t = e.target.closest && e.target.closest("[data-pick]");
@@ -105,9 +106,9 @@ if (picker) {
     if (!el || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
     e.preventDefault();
     openAnswer(el.id);
-    keep("#" + el.id);
-    el.focus({ preventScroll: true });
-    el.scrollIntoView({ block: "nearest" });
+    keep(el.id);
+    // After the address change, which would otherwise take focus back to the page.
+    setTimeout(function () { el.focus({ preventScroll: true }); el.scrollIntoView({ block: "nearest" }); }, 0);
     track("place_pick", true);
   });
   // Reload or Back: reopen the answer named in the address.
