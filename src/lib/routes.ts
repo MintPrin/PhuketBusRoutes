@@ -90,7 +90,8 @@ export function typicalRide(r: Route, d: Dir, from: string, to: string): number 
     const g = gap(row[a]!, row[b]!);
     counts.set(g, (counts.get(g) ?? 0) + 1);
   }
-  return [...counts.entries()].sort((x, y) => y[1] - x[1])[0][0];
+  // On a tie take the longer ride, so nobody plans around the faster half of the runs.
+  return [...counts.entries()].sort((x, y) => y[1] - x[1] || y[0] - x[0])[0][0];
 }
 
 /** Rows of [leave, arrive] between two columns, skipping rows that miss either stop. */

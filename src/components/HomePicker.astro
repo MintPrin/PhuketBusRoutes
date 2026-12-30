@@ -17,7 +17,7 @@ const p1 = route("P1"), p2 = route("P2"), p3 = route("P3"), p4 = route("P4"), p5
 const copy = (id: string) => (d.routes as unknown as Record<string, Record<string, string>>)[id];
 const T1 = "Phuket Bus Terminal 1";
 
-type Bus = { route: Route; times?: string[]; arrs?: string[]; board?: Stop; getOff?: Stop; note?: string };
+type Bus = { route: Route; times?: string[]; arrs?: string[]; board?: Stop; getOff?: Stop; note?: string; noBoard?: boolean };
 type Place = { id: string; name: string; th: string; art: [string, string, string]; page: PageKey; buses: Bus[] };
 
 // Smart Bus legs come from its stop-time matrix, so every time shown is a time the operator printed for that stop.
@@ -31,7 +31,8 @@ const p1In = (from: string): Bus => {
 };
 const expressOut: Bus = { route: p3, times: p3.schedules.outbound!.times };
 // The Express return timetable is unverified: say so instead of counting down to it.
-const expressIn: Bus = { route: p3, note: d.routes.P3.noteIn };
+// Its boarding text describes the airport stop, so it must not show for the return direction.
+const expressIn: Bus = { route: p3, note: d.routes.P3.noteIn, noBoard: true };
 const dragon: Bus = { route: p5 };
 const a = d.areas, at = alt.areas, m = d.pages.map, mt = alt.pages.map;
 const art = {
@@ -83,9 +84,9 @@ const stopLine = (s: Stop) => ({ name: stopName(s, lang), other: stopAlt(s, lang
 ---
 <div data-picker class="grid gap-x-8 gap-y-4 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:items-start">
   <!-- Next from the airport. Phones show the soonest bus only; the script keeps the soonest first. -->
-  <section class="lg:col-start-2 lg:row-start-2" aria-labelledby="next-airport">
+  <section data-airport-board class="lg:col-start-2 lg:row-start-2" aria-labelledby="next-airport">
     <h2 id="next-airport" class="label mb-1.5">{d.ui.leavingAirport}</h2>
-    <ul data-board class="grid gap-2 max-lg:[&>li:not(:first-child)]:hidden">
+    <ul data-board class="first-only grid gap-2">
       {airportBuses.map((r) => (
         <li data-times={r.schedules.outbound!.times.join(" ")} class="card !rounded-[14px] px-3 py-1.5 flex items-center gap-3" style={`border-left:8px solid ${r.color}`}>
           <BusArt route={r} size={44} />
@@ -99,22 +100,24 @@ const stopLine = (s: Stop) => ({ name: stopName(s, lang), other: stopAlt(s, lang
         </li>
       ))}
     </ul>
-    <p class="mt-2 max-lg:hidden"><a class="u inline-flex items-center min-h-[44px] font-bold" href={pathFor(lang, slugOf("airport"))}>{d.pages.airport.h1}</a></p>
+    <p class="mt-1"><a class="u inline-flex items-center min-h-[44px] font-bold" href={pathFor(lang, slugOf("airport"))}>{d.pages.airport.h1}</a></p>
   </section>
 
   <section class="lg:col-start-1 lg:row-start-1 lg:row-span-2" aria-labelledby="where-to">
     <h2 id="where-to" class="h2 mb-1">{d.ui.whereTo}</h2>
     <p class="text-ink-soft mb-3 max-sm:sr-only">{d.ui.pickPlace}</p>
-    <div data-js class="flex flex-wrap gap-2 mb-3" role="group" aria-labelledby="where-to">
+    <div data-js class="grid grid-cols-3 gap-1 p-1 mb-3 bg-white rounded-[18px] shadow-cut-sm" role="group" aria-labelledby="where-to">
       {modes.map((mo, i) => (
-        <button type="button" data-mode={mo.id} aria-pressed={String(i === 0)} class="min-h-[44px] px-4 rounded-full font-bold bg-white shadow-cut-sm aria-pressed:bg-ink aria-pressed:text-white motion-safe:transition-colors">{mo.label}</button>
+        <button type="button" data-mode={mo.id} aria-pressed={String(i === 0)} class="min-h-[48px] px-2 py-1 rounded-[14px] font-bold leading-tight aria-pressed:bg-ink aria-pressed:text-white aria-pressed:before:content-['✓_'] motion-safe:transition-colors">{mo.label}</button>
       ))}
     </div>
     {modes.map((mo, i) => (
+      <>
+      {i > 0 && <h3 class="nojs-only label mt-5 mb-2">{mo.label}</h3>}
       <ul data-mode-panel={mo.id} hidden={i > 0} class="grid grid-cols-2 sm:grid-cols-3 gap-3">
         {mo.places.map((p, j) => (
           <li class="motion-safe:animate-lay" style={`--i:${j}`}>
-            <a href={pathFor(lang, slugOf(p.page))} data-pick={`${mo.id}-${p.id}`} class="tile card relative block h-full min-h-[84px] p-3 pr-12 no-underline overflow-hidden motion-safe:transition-transform hover:-translate-y-0.5 hover:-rotate-[0.6deg] active:translate-y-px aria-[current]:!bg-sun">
+            <a href={pathFor(lang, slugOf(p.page))} data-pick={`${mo.id}-${p.id}`} aria-controls={`${mo.id}-${p.id}`} class="tile card relative block h-full min-h-[84px] p-3 pr-12 no-underline overflow-hidden motion-safe:transition-transform hover:-translate-y-0.5 hover:-rotate-[0.6deg] active:translate-y-px aria-[current]:!bg-sun">
               <span class="keep relative z-10 block font-extrabold text-lg leading-tight">{p.name}</span>
               <span class="relative z-10 block text-[0.9375rem] text-ink-soft leading-snug" lang={lang === "th" ? "en" : "th"}>{p.th}</span>
               <svg aria-hidden="true" viewBox="0 0 64 48" width="66" height="50" class="absolute -right-0.5 -bottom-1.5" style="filter:drop-shadow(0 2px 1.5px rgba(14,23,51,.22))" set:html={tileArt[p.art[0]](p.art[1], p.art[2])} />
@@ -127,13 +130,14 @@ const stopLine = (s: Stop) => ({ name: stopName(s, lang), other: stopAlt(s, lang
           </li>
         )}
       </ul>
+      </>
     ))}
   </section>
 
   <div class="lg:col-start-2 lg:row-start-1 empty:hidden" data-js>
     {modes.map((mo) => mo.places.map((p) => (
       <section id={`${mo.id}-${p.id}`} data-answer hidden tabindex="-1" aria-label={`${mo.label}: ${p.name}`} class="grid gap-3 scroll-mt-4 outline-none">
-        <h3 class="leading-tight"><span class="label block">{mo.label}</span> <span class="font-display text-[2rem]">{p.name}</span></h3>
+        <div class="flex items-end justify-between gap-3"><h3 class="leading-tight"><span class="label block">{mo.label}</span> <span class="font-display text-[2rem]">{p.name}</span></h3><a href="#where-to" class="u lg:hidden inline-flex items-center min-h-[44px] font-bold">↑ {d.ui.whereTo}</a></div>
         {p.buses.map((b, k) => {
           const r = b.route, rt = copy(r.id);
           const board = b.board && stopLine(b.board), off = b.getOff && stopLine(b.getOff);
@@ -151,22 +155,22 @@ const stopLine = (s: Stop) => ({ name: stopName(s, lang), other: stopAlt(s, lang
                   ? <NextBlock lang={lang} times={b.times} arrLabel={b.arrs && off ? off.name : undefined} />
                   : r.frequency && <p class="text-[1.75rem] font-extrabold leading-tight tabular-nums">{fill(d.ui.every, { n: r.frequency.every })} <span class="block text-lg font-bold">{r.frequency.start}–{r.frequency.end}</span></p>}
                 {b.note && <p class="note-warn !m-0">{b.note}</p>}
-                <div class="relative grid gap-3 pl-7 border-t-2 border-dashed border-ink/20 pt-3">
-                  {off && <span aria-hidden="true" class="absolute left-[9px] top-6 bottom-5 w-1 rounded bg-ink/15"><i class="absolute inset-0 rounded origin-top motion-safe:animate-draw" style={`background:${r.color}`}></i><i class="absolute -left-1 -top-1 w-3 h-3 rounded-full bg-white border-[3px] border-ink"></i><i class="absolute -left-1 -bottom-1 w-3 h-3 rounded-full bg-ink"></i><i class="absolute -left-[7px] -mt-2 w-[18px] h-3 rounded-[4px] border-2 border-ink top-full motion-safe:animate-ride" style={`background:${r.livery?.body ?? "#FFF8EA"}`}></i></span>}
-                  <div>
-                    <span class="label block">{d.ui.boarding}</span>
-                    {board
-                      ? <a class="u inline-flex items-center min-h-[44px] font-bold text-lg" href={mapsUrl(b.board!)} target="_blank" rel="noopener">{board.name}</a>
-                      : <span>{rt.boarding}</span>}
-                    {board && <span class="block text-ink-soft" lang={lang === "th" ? "en" : "th"}>{board.other}</span>}
-                  </div>
-                  {off && (
-                    <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
-                      <span><span class="label block">{d.ui.getOff}</span><b class="text-lg">{off.name}</b><span class="block text-ink-soft" lang={lang === "th" ? "en" : "th"}>{off.other}</span></span>
-                      <DriverBtn lang={lang} stop={b.getOff!} full />
+                {!b.noBoard && (
+                  <div class="border-t-2 border-dashed border-ink/20 pt-3 grid gap-3">
+                    <div class="relative grid gap-3 pl-7">
+                      {off && <span aria-hidden="true" class="absolute left-[9px] top-2 bottom-6 w-1.5 rounded bg-ink/15"><i class="absolute inset-0 rounded origin-top motion-safe:animate-draw" style={`background:${r.color}`}></i><i class="absolute -left-[3px] -top-1 w-3 h-3 rounded-full bg-white border-[3px] border-ink"></i><i class="absolute -left-[3px] -bottom-1 w-3 h-3 rounded-full bg-ink"></i><i class="absolute -left-[7px] -mt-2 w-5 h-3.5 rounded-[4px] border-2 border-ink top-full motion-safe:animate-ride" style={`background:${r.livery?.body ?? "#FFF8EA"}`}></i></span>}
+                      <div>
+                        <span class="label block">{d.ui.boarding}</span>
+                        {board
+                          ? <a class="u inline-flex items-center min-h-[44px] font-bold text-lg" href={mapsUrl(b.board!)} target="_blank" rel="noopener">{board.name}</a>
+                          : <span>{rt.boarding}</span>}
+                        {board && <span class="block text-ink-soft" lang={lang === "th" ? "en" : "th"}>{board.other}</span>}
+                      </div>
+                      {off && <div><span class="label block">{d.ui.getOff}</span><b class="text-lg">{off.name}</b><span class="block text-ink-soft" lang={lang === "th" ? "en" : "th"}>{off.other}</span></div>}
                     </div>
-                  )}
-                </div>
+                    {off && b.getOff!.en !== AIRPORT && <div><DriverBtn lang={lang} stop={b.getOff!} full /></div>}
+                  </div>
+                )}
                 <p class="flex flex-wrap items-center justify-between gap-x-4 border-t-2 border-dashed border-ink/20 pt-2">
                   <span><span class="label">{d.ui.fare}</span> <b>{fareText(r, lang)}</b></span>
                   <a class="u inline-flex items-center min-h-[44px] font-bold" href={pathFor(lang, r.slug)}>{d.ui.fullPage}</a>

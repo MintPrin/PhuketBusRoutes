@@ -17,7 +17,7 @@ const [, head, rest] = d.ui.holidayNotice.match(/^(.*?)\s*[:：]\s*(.*)$/s) ?? [
       <span class="flex-1">{head}</span>
       <span aria-hidden="true" class="text-xl group-open:rotate-45 motion-safe:transition-transform">+</span>
     </summary>
-    <p class="px-4 pb-3">{rest}{" "}<a href={source} target="_blank" rel="noopener" class="underline">{d.ui.sources}</a></p>
+    <p class="px-4 pb-3">{rest}{" "}<a href={source} target="_blank" rel="noopener" class="underline inline-flex items-center min-h-[44px]">{d.ui.sources}</a></p>
   </details>
   <script is:inline>
     document.querySelectorAll("[data-until]").forEach((el) => { if (Date.now() < Date.parse(el.dataset.until)) el.hidden = false; });

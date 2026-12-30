@@ -42,7 +42,7 @@ const host = (u: string) => new URL(u).hostname.replace(/^www\./, "");
 ---
 <Base lang={lang} slug={slug} title={c.title} description={c.description}
   jsonld={[webPageLd(lang, slug, c.title, c.description, modified), breadcrumbLd(lang, slug, c.h1), faqLd(c.faq)]}>
-  <PageHead lang={lang} h1={c.h1} intro={c.intro} checked={modified}>
+  <PageHead lang={lang} h1={c.h1} intro={c.intro} kicker={d.nav[page]} checked={modified}>
     {page === "toAirport" && (
       <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 items-start">
         {waits.map((w, i) => (
@@ -53,6 +53,7 @@ const host = (u: string) => new URL(u).hostname.replace(/^www\./, "");
               <span class="block text-[0.9375rem]">{name(w.route)} · {fareText(w.route, lang)}</span>
             </div>
             <NextBlock lang={lang} times={w.times} arrLabel={w.arrs && stopName(findStop(p1, AIRPORT), lang)} />
+            {w.stop.en === "Rawai Beach" && <p class="text-[0.9375rem] text-ink-soft leading-snug">{d.routes.P1.noteIn}</p>}
           </li>
         ))}
       </ul>
@@ -67,7 +68,7 @@ const host = (u: string) => new URL(u).hostname.replace(/^www\./, "");
               : <dl class="grid gap-2">{ends(r).map((e) => (
                   <div class="flex items-baseline justify-between gap-3 border-t-2 border-dashed border-ink/20 pt-2">
                     <dt class="leading-snug">{stopName(e.from, lang)} → {stopName(e.to, lang)}{!e.ok && <span class="block text-[0.9375rem] font-bold">{d.ui.unconfirmed}</span>}</dt>
-                    <dd class="text-2xl font-extrabold tabular-nums"><span class="sr-only">{d.ui.last} </span>{e.time}</dd>
+                    <dd class:list={["text-2xl tabular-nums", e.ok ? "font-extrabold" : "text-ink-mute"]}><span class="sr-only">{d.ui.last} </span>{e.time}</dd>
                   </div>
                 ))}</dl>}
           </li>

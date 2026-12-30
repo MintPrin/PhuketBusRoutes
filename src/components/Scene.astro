@@ -8,10 +8,10 @@ const wave = (id: string, fill: string, dx: number, y: number, amp: number) =>
 const waves = [wave("wv-a", "#A6DEE8", -20, 22, 16), wave("wv-b", "#6CC3D5", -45, 38, 16), wave("wv-c", "#FFF8EA", -10, 58, 14)];
 ---
 <div aria-hidden="true" class="absolute inset-0 overflow-hidden pointer-events-none">
-  <svg viewBox="0 0 420 200" class:list={["absolute right-0 bottom-0 h-auto", small ? "hidden md:block w-[min(36vw,460px)]" : "w-[min(58vw,720px)]"]} style="filter:drop-shadow(0 3px 2.5px rgba(14,23,51,.2))">
+  <svg viewBox="0 0 420 200" class:list={["absolute right-0 bottom-0 h-auto", small ? "hidden md:block w-[min(36vw,460px)]" : "w-[min(74vw,720px)]"]} style="filter:drop-shadow(0 3px 2.5px rgba(14,23,51,.2))">
     <circle class="motion-safe:animate-bob" cx="336" cy="66" r="36" fill="#FFD25E" />
-    <path d="M20 170C70 88 140 66 194 98c34-44 104-52 150 0 30 24 60 46 80 60v52H20z" fill="#C4E6C4" />
-    <path d="M120 180c40-58 104-70 146-40 40-34 104-26 158 30v40H120z" fill="#8FCFA0" />
+    <path d="M-10 214C56 104 140 66 194 98c34-44 104-52 150 0 30 24 60 46 80 60v56H-10z" fill="#C4E6C4" />
+    <path d="M96 214c44-84 108-104 170-74 40-34 104-26 158 30v44H96z" fill="#8FCFA0" />
   </svg>
   <svg class="absolute bottom-0 left-0 h-[68px] w-[calc(100%+100px)] motion-safe:animate-drift" preserveAspectRatio="none">
     <defs>

@@ -3,7 +3,7 @@ var S = document.body.dataset;
 var all = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
 var put = function (el, text) { if (el) { el.textContent = text; el.hidden = !text; } };
 var track = function (name, umamiToo) {
-  // No personal data: the event name only. Umami has a monthly event cap, so only the driver card goes there.
+  // No personal data: the event name only. Umami has a monthly event cap, so only the driver card and place picks go there.
   try { window.gtag && window.gtag("event", name); umamiToo && window.umami && window.umami.track(name); } catch (e) {}
 };
 
@@ -82,24 +82,34 @@ if (picker) {
   var modeBtns = all("[data-mode]", picker);
   var openAnswer = function (id) {
     all("[data-answer]", picker).forEach(function (a) { a.hidden = a.id !== id; });
-    all("[data-pick]", picker).forEach(function (t) { t.dataset.pick === id ? t.setAttribute("aria-current", "true") : t.removeAttribute("aria-current"); });
-  };
-  modeBtns.forEach(function (b) {
-    b.addEventListener("click", function () {
-      modeBtns.forEach(function (m) { m.setAttribute("aria-pressed", String(m === b)); });
-      all("[data-mode-panel]", picker).forEach(function (p) { p.hidden = p.dataset.modePanel !== b.dataset.mode; });
-      openAnswer("");
-      track("direction");
+    all("[data-pick]", picker).forEach(function (t) {
+      t.setAttribute("aria-expanded", String(t.dataset.pick === id));
+      t.dataset.pick === id ? t.setAttribute("aria-current", "true") : t.removeAttribute("aria-current");
     });
+  };
+  var setMode = function (mode) {
+    modeBtns.forEach(function (m) { m.setAttribute("aria-pressed", String(m.dataset.mode === mode)); });
+    all("[data-mode-panel]", picker).forEach(function (p) { p.hidden = p.dataset.modePanel !== mode; });
+    // The side list is departures from the airport, so it only belongs to that direction.
+    picker.querySelector("[data-airport-board]").hidden = mode !== "from";
+    openAnswer("");
+  };
+  var keep = function (hash) { try { history.replaceState(null, "", hash || location.pathname + location.search); } catch (e) {} };
+  modeBtns.forEach(function (b) {
+    b.addEventListener("click", function () { setMode(b.dataset.mode); keep(""); track("direction"); });
   });
   picker.addEventListener("click", function (e) {
     var t = e.target.closest && e.target.closest("[data-pick]");
     var el = t && document.getElementById(t.dataset.pick);
-    if (!el || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+    if (!el || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
     e.preventDefault();
     openAnswer(el.id);
+    keep("#" + el.id);
     el.focus({ preventScroll: true });
     el.scrollIntoView({ block: "nearest" });
     track("place_pick", true);
   });
+  // Reload or Back: reopen the answer named in the address.
+  var kept = location.hash && picker.querySelector('[data-answer][id="' + location.hash.slice(1).replace(/[^a-z-]/g, "") + '"]');
+  if (kept) { setMode(kept.id.split("-")[0]); openAnswer(kept.id); }
 }

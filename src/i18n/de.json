@@ -566,8 +566,8 @@
     },
     "toAirport": {
       "title": "Bus zum Flughafen Phuket 2027: ab Patong, Kata, Rawai, Stadt",
-      "description": "Busse zum Flughafen Phuket: Smart Bus ab Rawai, Kata, Karon, Patong, Kamala und Surin ({p1fare}) und Bus 8411 ab Phuket-Stadt. Erste und letzte Busse, wo du wartest.",
-      "h1": "Bus zum Flughafen Phuket: wo du wartest und wann",
+      "description": "Busse zum Flughafen Phuket: Smart Bus ab Rawai, Kata, Karon, Patong, Kamala und Surin ({p1fare}) und Bus 8411 ab Phuket-Stadt. Erste und letzte Busse, wo du einsteigst.",
+      "h1": "Bus zum Flughafen Phuket: wo du einsteigst und wann",
       "intro": "Zwei Busse mit bestätigtem Fahrplan fahren zum Flughafen Phuket: der Smart Bus die Westküste hinauf und der orangefarbene 8411 ab Phuket-Stadt. Such oben deine Haltestelle, dann siehst du den nächsten Bus und wann er am Flughafen ist.",
       "allowTitle": "Wie früh du losfahren solltest",
       "allowText": "Der Smart Bus braucht etwa {patongIn} ab Patong und etwa {rawaiIn} ab Rawai. Das sind Zeiten laut Fahrplan, bei Verkehr kann es länger dauern. Nimm also einen Bus, der deutlich vor Check-in-Schluss am Flughafen ist.",

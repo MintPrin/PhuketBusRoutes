@@ -29,7 +29,7 @@ const fareLine = ROUTES.map((r) => `${d.routes[r.id].name} ${fareText(r, lang)}`
   <section class="relative bg-paper-deep overflow-hidden">
     <Scene />
     <div class="wrap relative pt-1 pb-[72px] md:pt-3 md:pb-24">
-      <h1 class="font-display text-[clamp(2.5rem,8vw,5.5rem)] leading-[1] max-md:max-w-[55%]"><span class="md:block">{h.h1a}</span> <span class="italic md:block">{h.h1b}</span></h1>
+      <h1 class="font-display text-[clamp(2.5rem,8vw,5.5rem)] leading-[1] max-md:max-w-[55%]"><span class="inline-block md:block">{h.h1a}</span> <span class="italic inline-block md:block">{h.h1b}</span></h1>
       <p class="mt-2 inline-flex items-center gap-2 bg-white rounded-full shadow-cut-sm px-3 py-1" data-live><span class="w-2.5 h-2.5 rounded-full bg-[#1E8E5A]"></span><b data-clock class="tabular-nums">--:--</b> {d.ui.phuketTime}</p>
     </div>
   </section>
