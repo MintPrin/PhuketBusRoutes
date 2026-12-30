@@ -91,7 +91,8 @@ if (picker) {
     modeBtns.forEach(function (m) { m.setAttribute("aria-pressed", String(m.dataset.mode === mode)); });
     all("[data-mode-panel]", picker).forEach(function (p) { p.hidden = p.dataset.modePanel !== mode; });
     // The side list is departures from the airport, so it only belongs to that direction.
-    picker.querySelector("[data-airport-board]").hidden = mode !== "from";
+    // Desktop only: on phones it sits above the buttons, and hiding it would move them under the finger.
+    picker.querySelector("[data-airport-board]").classList.toggle("lg:hidden", mode !== "from");
     openAnswer("");
   };
   var keep = function (hash) { try { history.replaceState(null, "", hash || location.pathname + location.search); } catch (e) {} };
@@ -110,6 +111,10 @@ if (picker) {
     track("place_pick", true);
   });
   // Reload or Back: reopen the answer named in the address.
-  var kept = location.hash && picker.querySelector('[data-answer][id="' + location.hash.slice(1).replace(/[^a-z-]/g, "") + '"]');
-  if (kept) { setMode(kept.id.split("-")[0]); openAnswer(kept.id); }
+  var reopen = function () {
+    var kept = location.hash && picker.querySelector('[data-answer][id="' + location.hash.slice(1).replace(/[^a-z-]/g, "") + '"]');
+    if (kept) { setMode(kept.id.split("-")[0]); openAnswer(kept.id); }
+  };
+  reopen();
+  window.addEventListener("hashchange", reopen);
 }

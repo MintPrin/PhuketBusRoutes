@@ -138,6 +138,7 @@ const stopLine = (s: Stop) => ({ name: stopName(s, lang), other: stopAlt(s, lang
     {modes.map((mo) => mo.places.map((p) => (
       <section id={`${mo.id}-${p.id}`} data-answer hidden tabindex="-1" aria-label={`${mo.label}: ${p.name}`} class="grid gap-3 scroll-mt-4 outline-none">
         <div class="flex items-end justify-between gap-3"><h3 class="leading-tight"><span class="label block">{mo.label}</span> <span class="font-display text-[2rem]">{p.name}</span></h3><a href="#where-to" class="u lg:hidden inline-flex items-center min-h-[44px] font-bold">↑ {d.ui.whereTo}</a></div>
+        <div data-board class="grid gap-3">
         {p.buses.map((b, k) => {
           const r = b.route, rt = copy(r.id);
           const board = b.board && stopLine(b.board), off = b.getOff && stopLine(b.getOff);
@@ -180,6 +181,7 @@ const stopLine = (s: Stop) => ({ name: stopName(s, lang), other: stopAlt(s, lang
             </article>
           );
         })}
+        </div>
         <p class="text-[0.9375rem] text-ink-soft">{d.ui.scheduled} <a class="u inline-flex items-center min-h-[44px] font-bold" href={pathFor(lang, slugOf(p.page))}>{d.ui.fullPage}</a></p>
       </section>
     )))}
