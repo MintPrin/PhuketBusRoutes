@@ -68,7 +68,6 @@
     "cash": "Наличные",
     "qr": "QR / PromptPay",
     "card": "Бесконтактные Visa / Mastercard",
-    "rabbit": "Rabbit Card",
     "free": "Бесплатно"
   },
   "routes": {
@@ -152,7 +151,7 @@
     "fareCardLabel": "Цены",
     "payCardLabel": "Оплата",
     "payCardValue": "Наличные + QR",
-    "payCardText": "Все платные маршруты принимают наличные и QR (PromptPay). В Smart Bus также можно платить бесконтактными Visa и Mastercard и картой Rabbit Card.",
+    "payCardText": "Все платные маршруты принимают наличные и QR (PromptPay). В Smart Bus также можно платить бесконтактными Visa и Mastercard.",
     "bagCardLabel": "Багаж",
     "bagCardText": "Обычные чемоданы едут бесплатно.",
     "aboutKicker": "§ 04 · О проекте",

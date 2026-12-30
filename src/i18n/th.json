@@ -68,7 +68,6 @@
     "cash": "เงินสด",
     "qr": "สแกน QR / พร้อมเพย์",
     "card": "แตะบัตร Visa / Mastercard",
-    "rabbit": "บัตร Rabbit",
     "free": "ฟรี"
   },
   "routes": {
@@ -152,7 +151,7 @@
     "fareCardLabel": "ค่าโดยสาร",
     "payCardLabel": "การจ่ายเงิน",
     "payCardValue": "เงินสด + QR",
-    "payCardText": "ทุกสายที่เก็บเงินรับเงินสดและ QR (พร้อมเพย์) สมาร์ทบัสรับแตะบัตร Visa และ Mastercard กับบัตร Rabbit ด้วย",
+    "payCardText": "ทุกสายที่เก็บเงินรับเงินสดและ QR (พร้อมเพย์) สมาร์ทบัสรับแตะบัตร Visa และ Mastercard ด้วย",
     "bagCardLabel": "กระเป๋า",
     "bagCardText": "กระเป๋าเดินทางขนาดปกติไม่เสียเงิน",
     "aboutKicker": "§ 04 · เกี่ยวกับเรา",

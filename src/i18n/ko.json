@@ -68,7 +68,6 @@
     "cash": "현금",
     "qr": "QR / PromptPay",
     "card": "비접촉식 Visa / Mastercard",
-    "rabbit": "Rabbit Card",
     "free": "무료"
   },
   "routes": {
@@ -152,7 +151,7 @@
     "fareCardLabel": "요금",
     "payCardLabel": "결제",
     "payCardValue": "현금 + QR",
-    "payCardText": "유료 노선은 모두 현금과 QR(PromptPay)을 받아요. 스마트버스는 비접촉식 Visa·Mastercard와 Rabbit Card도 받아요.",
+    "payCardText": "유료 노선은 모두 현금과 QR(PromptPay)을 받아요. 스마트버스는 비접촉식 Visa·Mastercard도 받아요.",
     "bagCardLabel": "짐",
     "bagCardText": "일반 여행 가방은 무료예요.",
     "aboutKicker": "§ 04 · 만든 사람",

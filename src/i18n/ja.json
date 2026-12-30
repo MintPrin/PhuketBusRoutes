@@ -68,7 +68,6 @@
     "cash": "現金",
     "qr": "QR / PromptPay",
     "card": "タッチ決済 Visa / Mastercard",
-    "rabbit": "Rabbit Card",
     "free": "無料"
   },
   "routes": {
@@ -152,7 +151,7 @@
     "fareCardLabel": "運賃",
     "payCardLabel": "支払い",
     "payCardValue": "現金 + QR",
-    "payCardText": "有料路線はすべて現金とQR (PromptPay) が使えます。スマートバスはタッチ決済のVisa、Mastercard、Rabbit Cardにも対応しています。",
+    "payCardText": "有料路線はすべて現金とQR (PromptPay) が使えます。スマートバスはタッチ決済のVisaとMastercardにも対応しています。",
     "bagCardLabel": "荷物",
     "bagCardText": "普通のスーツケースは無料です。",
     "aboutKicker": "§ 04 · 奥付",

@@ -192,7 +192,7 @@
   },
   "routeNumber": "Route 1 / Phuket Smart Bus",
   "operator": "Phuket Smart Bus Co., Ltd.",
-  "lastVerified": "2026-10-15",
+  "lastVerified": "2026-12-31",
   "sources": [
    "https://phuketsmartbus.com/timetable/",
    "https://phuketsmartbus.com/payment/",
@@ -208,8 +208,7 @@
   "payment": [
    "cash",
    "qr",
-   "card",
-   "rabbit"
+   "card"
   ],
   "dayPasses": [
    {
@@ -1246,8 +1245,9 @@
   },
   "routeNumber": "Smart Bus Route 2",
   "operator": "Phuket Smart Bus Co., Ltd.",
-  "lastVerified": "2026-10-15",
+  "lastVerified": "2026-12-31",
   "sources": [
+   "https://phuketsmartbus.com/timetable/",
    "https://www.facebook.com/PhuketSmartBus"
   ],
   "facebook": "https://www.facebook.com/PhuketSmartBus",

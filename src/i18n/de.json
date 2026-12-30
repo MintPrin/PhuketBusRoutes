@@ -68,7 +68,6 @@
     "cash": "Bargeld",
     "qr": "QR / PromptPay",
     "card": "Kontaktlos mit Visa / Mastercard",
-    "rabbit": "Rabbit Card",
     "free": "Gratis"
   },
   "routes": {
@@ -152,7 +151,7 @@
     "fareCardLabel": "Fahrpreise",
     "payCardLabel": "Bezahlung",
     "payCardValue": "Bargeld + QR",
-    "payCardText": "Alle kostenpflichtigen Linien nehmen Bargeld und QR (PromptPay). Im Smart Bus kannst du außerdem kontaktlos mit Visa und Mastercard oder mit der Rabbit Card zahlen.",
+    "payCardText": "Alle kostenpflichtigen Linien nehmen Bargeld und QR (PromptPay). Im Smart Bus kannst du außerdem kontaktlos mit Visa und Mastercard zahlen.",
     "bagCardLabel": "Gepäck",
     "bagCardText": "Normale Koffer fahren gratis mit.",
     "aboutKicker": "§ 04 · Hintergrund",

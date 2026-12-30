@@ -68,7 +68,6 @@
     "cash": "Espèces",
     "qr": "QR / PromptPay",
     "card": "Visa / Mastercard sans contact",
-    "rabbit": "Rabbit Card",
     "free": "Gratuit"
   },
   "routes": {
@@ -152,7 +151,7 @@
     "fareCardLabel": "Tarifs",
     "payCardLabel": "Paiement",
     "payCardValue": "Espèces + QR",
-    "payCardText": "Toutes les lignes payantes acceptent les espèces et le QR (PromptPay). Le Smart Bus accepte aussi les cartes Visa et Mastercard sans contact et la Rabbit Card.",
+    "payCardText": "Toutes les lignes payantes acceptent les espèces et le QR (PromptPay). Le Smart Bus accepte aussi les cartes Visa et Mastercard sans contact.",
     "bagCardLabel": "Bagages",
     "bagCardText": "Les valises normales voyagent gratuitement.",
     "aboutKicker": "§ 04 · Colophon",

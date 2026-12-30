@@ -68,7 +68,6 @@
     "cash": "现金",
     "qr": "二维码 / PromptPay",
     "card": "非接触式 Visa / Mastercard",
-    "rabbit": "Rabbit Card",
     "free": "免费"
   },
   "routes": {
@@ -152,7 +151,7 @@
     "fareCardLabel": "票价",
     "payCardLabel": "付款方式",
     "payCardValue": "现金 + 二维码",
-    "payCardText": "所有收费路线都收现金和二维码（PromptPay）。Smart Bus 还支持非接触式 Visa、Mastercard 和 Rabbit Card。",
+    "payCardText": "所有收费路线都收现金和二维码（PromptPay）。Smart Bus 还支持非接触式 Visa 和 Mastercard。",
     "bagCardLabel": "行李",
     "bagCardText": "普通行李箱免费。",
     "aboutKicker": "§ 04 · 关于本站",
