@@ -51,7 +51,6 @@ export function busTripLd(r: Route, lang: Lang, name: string): LD[] {
         "@context": "https://schema.org",
         "@type": "BusTrip",
         name: `${name} (${stops[0].en} → ${stops[stops.length - 1].en})`,
-        busNumber: r.id,
         provider: { "@type": "Organization", name: r.operator },
         departureBusStop: stopLd(0),
         arrivalBusStop: stopLd(stops.length - 1),
