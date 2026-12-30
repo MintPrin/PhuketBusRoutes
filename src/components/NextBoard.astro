@@ -1,0 +1,54 @@
+---
+// Buses that serve one trip, soonest departure first (the script re-orders them by Phuket time).
+import { dict, pathFor, type Lang } from "../lib/i18n";
+import { fareText, stopName, type Route, type Stop } from "../lib/routes";
+import BusArt from "./BusArt.astro";
+import NextBlock from "./NextBlock.astro";
+import DriverBtn from "./DriverBtn.astro";
+
+export interface Row { route: Route; times: string[]; arrs?: string[]; getOff?: Stop }
+interface Props { lang: Lang; rows: Row[]; title: string; level?: "h2" | "h3"; from?: string }
+const { lang, rows, title, level: H = "h2", from } = Astro.props;
+const d = dict(lang);
+const copy = (id: string) => (d.routes as unknown as Record<string, Record<string, string>>)[id];
+---
+<section>
+  <H class="text-xl font-extrabold mb-1">{title}</H>
+  {from && <p class="text-ink-soft mb-3">{from}</p>}
+  <ul data-board class="grid gap-4 lg:grid-cols-2 items-start">
+    {rows.map(({ route: r, times, arrs, getOff }) => {
+      const rt = copy(r.id);
+      return (
+        <li data-times={times.join(" ")} data-arrs={arrs?.join(" ")} class="card overflow-hidden motion-safe:animate-rise-in" style={`border-left:10px solid ${r.color}`}>
+          <div class="p-4 grid gap-3">
+            <div class="flex items-center gap-3">
+              <BusArt route={r} />
+              <div>
+                <a href={pathFor(lang, r.slug)} class="text-lg font-extrabold underline decoration-2 underline-offset-4 leading-tight">{rt.name}</a>
+                {rt.livery && <p class="text-[0.9375rem] text-ink-soft leading-snug">{d.ui.lookFor}: {rt.livery}</p>}
+              </div>
+            </div>
+            <NextBlock lang={lang} times={times} arrLabel={getOff && arrs ? stopName(getOff, lang) : undefined} />
+            <dl class="grid gap-2 border-t-2 border-dashed border-ink/20 pt-3 text-[0.9375rem]">
+              <div class="grid grid-cols-[7em_1fr] gap-2">
+                <dt class="label">{d.ui.fare}</dt>
+                <dd><b class="text-lg">{fareText(r, lang)}</b>{rt.fareShort && <span class="block">{rt.fareShort}</span>}</dd>
+              </div>
+              <div class="grid grid-cols-[7em_1fr] gap-2">
+                <dt class="label">{d.ui.boarding}</dt>
+                <dd>{rt.boarding}</dd>
+              </div>
+              {getOff && (
+                <div class="grid grid-cols-[7em_1fr] gap-2 items-center">
+                  <dt class="label">{d.ui.getOff}</dt>
+                  <dd class="flex flex-wrap items-center gap-2"><span><b class="text-lg">{stopName(getOff, lang)}</b>{lang !== "th" && <span lang="th" class="block">{getOff.th}</span>}</span><DriverBtn lang={lang} stop={getOff} full /></dd>
+                </div>
+              )}
+            </dl>
+          </div>
+        </li>
+      );
+    })}
+  </ul>
+  <p class="mt-3 text-[0.9375rem] text-ink-soft">{d.ui.scheduled}</p>
+</section>

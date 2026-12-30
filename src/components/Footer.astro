@@ -6,37 +6,33 @@ import { slugOf } from "../lib/pages";
 interface Props { lang: Lang; slug: string }
 const { lang, slug } = Astro.props;
 const d = dict(lang);
+const link = "inline-flex items-center min-h-[44px] underline underline-offset-4 decoration-white/40 hover:decoration-white";
 ---
-<footer class="relative bg-ink text-paper overflow-hidden">
-  <div class="wrap pt-16 pb-10 grid grid-cols-12 gap-y-10 gap-x-6">
-    <div class="col-span-12 md:col-span-6">
-      <div class="font-display italic text-[clamp(3.2rem,11vw,8rem)] leading-[0.86] tracking-tight">
-        {d.footer.big1}<br />{d.footer.big2}
-      </div>
-      <p class="mt-6 max-w-md text-paper/70 text-sm leading-snug">{d.footer.description}</p>
-      <p class="mt-3 max-w-md text-paper/50 text-xs leading-snug">{d.ui.disclaimer}</p>
-      <p class="mt-3 max-w-md text-paper/70 text-sm leading-snug">⟁ {d.ui.offlineTip}</p>
+<footer class="bg-ink text-white">
+  <div class="wrap pt-12 pb-8 grid md:grid-cols-2 gap-10">
+    <div>
+      <p class="font-display text-[clamp(2.6rem,8vw,4.5rem)] leading-[1]">{d.footer.big1} {d.footer.big2}</p>
+      <p class="mt-5 max-w-md text-white/85 leading-snug">{d.footer.description}</p>
+      <p class="mt-3 max-w-md text-white/75 text-[0.9375rem] leading-snug">{d.ui.disclaimer}</p>
+      <p class="mt-3 max-w-md text-white/85 leading-snug">{d.ui.offlineTip}</p>
     </div>
-
-    <div class="col-span-12 md:col-span-6 md:pl-6 md:border-l md:border-paper/15 grid grid-cols-2 gap-y-8 gap-x-4">
+    <div class="grid grid-cols-2 gap-x-4 gap-y-8">
       <div>
-        <div class="font-mono text-[0.62rem] uppercase tracking-[0.3em] text-paper/50">⟁ {d.nav.routes}</div>
-        <ul class="mt-2 space-y-1.5 text-sm">
-          {ROUTES.map((r) => (
-            <li><a class="hover:text-vermillion" href={pathFor(lang, r.slug)}><span class="font-mono">{r.id}</span> · {d.routes[r.id].name}</a></li>
-          ))}
+        <h2 class="font-bold text-white/75 text-[0.9375rem]">{d.nav.routes}</h2>
+        <ul>
+          {ROUTES.map((r) => <li><a class={link} href={pathFor(lang, r.slug)}>{d.routes[r.id].name}</a></li>)}
         </ul>
       </div>
       <div>
-        <div class="font-mono text-[0.62rem] uppercase tracking-[0.3em] text-paper/50">⟁ {d.footer.pages}</div>
-        <ul class="mt-2 space-y-1.5 text-sm">
-          <li><a class="hover:text-vermillion" href={pathFor(lang, "")}>{d.nav.home}</a></li>
-          <li><a class="hover:text-vermillion" href={pathFor(lang, slugOf("airport"))}>{d.nav.airport}</a></li>
-          <li><a class="hover:text-vermillion" href={pathFor(lang, slugOf("map"))}>{d.nav.map}</a></li>
-          <li><a class="hover:text-vermillion" href={pathFor(lang, slugOf("patong"))}>{d.nav.patong}</a></li>
+        <h2 class="font-bold text-white/75 text-[0.9375rem]">{d.footer.pages}</h2>
+        <ul>
+          <li><a class={link} href={pathFor(lang, "")}>{d.nav.home}</a></li>
+          <li><a class={link} href={pathFor(lang, slugOf("airport"))}>{d.nav.airport}</a></li>
+          <li><a class={link} href={pathFor(lang, slugOf("map"))}>{d.nav.map}</a></li>
+          <li><a class={link} href={pathFor(lang, slugOf("patong"))}>{d.nav.patong}</a></li>
         </ul>
-        <div class="mt-6 font-mono text-[0.62rem] uppercase tracking-[0.3em] text-paper/50">⟁ {d.footer.notes}</div>
-        <ul class="mt-2 space-y-1 text-sm text-paper/85">
+        <h2 class="mt-5 font-bold text-white/75 text-[0.9375rem]">{d.footer.notes}</h2>
+        <ul class="mt-1 space-y-1 text-white/90 text-[0.9375rem]">
           <li>{d.footer.note1}</li>
           <li>{d.footer.note2}</li>
           <li>{d.footer.note3}</li>
@@ -44,11 +40,11 @@ const d = dict(lang);
       </div>
     </div>
   </div>
-  <div class="border-t border-paper/15">
-    <div class="wrap py-5 flex flex-wrap items-center justify-between gap-3 font-mono text-[0.62rem] uppercase tracking-[0.2em] text-paper/55">
+  <div class="border-t border-white/20">
+    <div class="wrap py-3 flex flex-wrap items-center justify-between gap-3 text-[0.9375rem] text-white/80">
       <span>© {new Date().getFullYear()} {d.site.name}</span>
-      <ul class="flex flex-wrap gap-x-3 gap-y-1">
-        {LANGS.map((l) => <li><a href={pathFor(l.code, slug)} hreflang={l.hreflang} class="hover:text-paper">{dict(l.code).lang.short}</a></li>)}
+      <ul class="flex flex-wrap">
+        {LANGS.map((l) => <li><a href={pathFor(l.code, slug)} hreflang={l.hreflang} lang={l.htmlLang} class="inline-flex items-center justify-center min-h-[44px] min-w-[44px] px-2 font-bold no-underline hover:underline">{dict(l.code).lang.short}</a></li>)}
       </ul>
     </div>
   </div>

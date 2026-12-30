@@ -8,21 +8,21 @@ const { lang, current } = Astro.props;
 const d = dict(lang);
 const items = [
   ...ROUTES.map((r) => ({ key: r.id as PageKey, href: pathFor(lang, r.slug), label: `${r.id} · ${d.routes[r.id].name}`, color: r.color })),
-  { key: "airport" as PageKey, href: pathFor(lang, slugOf("airport")), label: d.nav.airport, color: "#0E0E0E" },
-  { key: "patong" as PageKey, href: pathFor(lang, slugOf("patong")), label: d.home.tripAirportPatong, color: "#0E0E0E" },
-  { key: "kataKaron" as PageKey, href: pathFor(lang, slugOf("kataKaron")), label: d.home.tripAirportKata, color: "#0E0E0E" },
-  { key: "rawai" as PageKey, href: pathFor(lang, slugOf("rawai")), label: d.home.tripAirportRawai, color: "#0E0E0E" },
-  { key: "kamalaSurin" as PageKey, href: pathFor(lang, slugOf("kamalaSurin")), label: d.home.tripAirportKamala, color: "#0E0E0E" },
-  { key: "town" as PageKey, href: pathFor(lang, slugOf("town")), label: d.home.tripAirportTown, color: "#0E0E0E" },
-  { key: "map" as PageKey, href: pathFor(lang, slugOf("map")), label: d.nav.map, color: "#0E0E0E" },
+  { key: "airport" as PageKey, href: pathFor(lang, slugOf("airport")), label: d.nav.airport, color: "#0E1733" },
+  { key: "patong" as PageKey, href: pathFor(lang, slugOf("patong")), label: d.home.tripAirportPatong, color: "#0E1733" },
+  { key: "kataKaron" as PageKey, href: pathFor(lang, slugOf("kataKaron")), label: d.home.tripAirportKata, color: "#0E1733" },
+  { key: "rawai" as PageKey, href: pathFor(lang, slugOf("rawai")), label: d.home.tripAirportRawai, color: "#0E1733" },
+  { key: "kamalaSurin" as PageKey, href: pathFor(lang, slugOf("kamalaSurin")), label: d.home.tripAirportKamala, color: "#0E1733" },
+  { key: "town" as PageKey, href: pathFor(lang, slugOf("town")), label: d.home.tripAirportTown, color: "#0E1733" },
+  { key: "map" as PageKey, href: pathFor(lang, slugOf("map")), label: d.nav.map, color: "#0E1733" },
 ].filter((i) => i.key !== current);
 ---
-<section class="border-t border-ink/20 bg-paper-tint">
+<section class="bg-paper-deep">
   <div class="wrap py-10">
-    <h2 class="label mb-4">⟁ {d.ui.related}</h2>
+    <h2 class="label mb-3">{d.ui.related}</h2>
     <ul class="flex flex-wrap gap-2">
       {items.map((i) => (
-        <li><a href={i.href} class="inline-flex items-center gap-2 border border-ink px-3 py-2 rounded-sm text-sm hover:bg-ink hover:text-paper"><span class="w-2.5 h-2.5 rounded-full" style={`background:${i.color}`}></span>{i.label}</a></li>
+        <li><a href={i.href} class="chip"><span class="w-3 h-3 rounded-full border-2 border-ink" style={`background:${i.color}`}></span>{i.label}</a></li>
       ))}
     </ul>
   </div>

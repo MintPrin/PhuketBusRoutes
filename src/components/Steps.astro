@@ -1,0 +1,24 @@
+---
+// Numbered boarding steps at the airport. The last step is built from the route's payment data.
+import { dict, type Lang } from "../lib/i18n";
+import type { Route } from "../lib/routes";
+import BusArt from "./BusArt.astro";
+interface Props { lang: Lang; route: Route; level?: "h2" | "h3" }
+const { lang, route: r, level: H = "h2" } = Astro.props;
+const d = dict(lang);
+const rt = d.routes[r.id] as unknown as { steps?: string[]; livery?: string; boarding: string };
+const pay = d.payment as Record<string, string>;
+const steps = [...(rt.steps ?? [rt.boarding]), `${d.ui.payment}: ${r.payment.map((p) => pay[p]).join(" · ")}`];
+---
+<div>
+  <H class="text-xl font-extrabold mb-3">{d.ui.boarding}</H>
+  <ol class="grid gap-2">
+    {steps.map((s, i) => (
+      <li class="flex gap-3 items-start">
+        <span aria-hidden="true" class="shrink-0 grid place-items-center w-9 h-9 rounded-full bg-ink text-white font-extrabold tabular-nums">{i + 1}</span>
+        <span class="pt-1 leading-snug">{s}</span>
+      </li>
+    ))}
+  </ol>
+  {rt.livery && <p class="mt-4 flex items-center gap-3 bg-white rounded-2xl shadow-cut-sm p-3 max-w-md"><BusArt route={r} /><span><span class="label block">{d.ui.lookFor}</span><b>{rt.livery}</b></span></p>}
+</div>

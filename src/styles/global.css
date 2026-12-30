@@ -6,32 +6,25 @@
   html {
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
-    scroll-padding-top: 6rem;
-    background-color: #f3eddf;
+    scroll-padding-top: 5rem;
+    background-color: #fff8ea;
   }
   body {
     @apply font-sans antialiased bg-paper text-ink;
+    font-size: 1.0625rem;
+    line-height: 1.5;
     overflow-x: hidden;
-  }
-  /* Subtle paper grain */
-  body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    background-size: 220px 220px;
-    opacity: 0.45;
-    mix-blend-mode: multiply;
-    z-index: 9999;
   }
   @media (prefers-reduced-motion: no-preference) {
     html { scroll-behavior: smooth; }
   }
-  ::selection { background: #b5301a; color: #f3eddf; }
+  ::selection { background: #0e1733; color: #fff8ea; }
+  :focus-visible { outline: 3px solid #0e1733; outline-offset: 3px; box-shadow: 0 0 0 3px #fff; border-radius: 6px; }
+  summary::-webkit-details-marker { display: none; }
 
   /* Scripts the Latin display font can't draw: fall back to a fitting local face. */
-  :lang(th) body, :lang(th) .font-display { font-family: "IBM Plex Sans Thai", system-ui, sans-serif; }
+  :lang(th) body, :lang(th) .font-display { font-family: "IBM Plex Sans Thai", "Thonburi", "Leelawadee UI", system-ui, sans-serif; }
+  :lang(th) body { line-height: 1.75; }
   :lang(ja) .font-display { font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif; }
   :lang(zh-Hans) .font-display { font-family: "Songti SC", "Noto Serif SC", "SimSun", serif; }
   :lang(ko) .font-display { font-family: "AppleMyungjo", "Noto Serif KR", "Batang", serif; }
@@ -39,37 +32,46 @@
     font-style: normal;
     letter-spacing: 0;
   }
+  :lang(th) .font-display { font-weight: 700; }
 }
 
 @layer components {
-  .kicker { @apply font-mono text-[0.7rem] uppercase tracking-[0.32em] text-vermillion; }
-  .label { @apply font-mono text-[0.62rem] uppercase tracking-[0.28em] text-ink-mute; }
-  .wrap { @apply max-w-[1400px] mx-auto px-5 md:px-8; }
+  .wrap { @apply max-w-[1180px] mx-auto px-4 md:px-8; }
+  /* Small headings above facts: readable size, no letter-spaced capitals. */
+  .label { @apply text-[0.9375rem] font-bold text-ink-soft; }
+  .kicker { @apply text-[0.9375rem] font-bold text-ink-soft; }
+  .h2 { @apply font-display text-[2rem] md:text-[2.6rem] leading-[1.1]; }
+  .card { @apply bg-paper-tint rounded-card shadow-cut; }
+  .chip { @apply inline-flex items-center gap-2 min-h-[44px] px-4 bg-paper-tint rounded-full shadow-cut-sm font-bold text-[0.9375rem] no-underline; }
+  .chip:hover { @apply bg-sun; }
+  .btn { @apply inline-flex items-center justify-center gap-2 min-h-[48px] px-5 bg-ink text-white rounded-full font-bold no-underline; }
+  .btn:hover { @apply bg-ink-soft; }
+  .note-warn { @apply bg-warn rounded-[14px] px-4 py-3 leading-snug; }
   .prose-bus p { @apply text-ink-soft text-lg leading-relaxed; }
-  .prose-bus a, a.u { @apply underline decoration-vermillion/60 underline-offset-4 hover:text-vermillion; }
-
+  .prose-bus a, a.u { @apply underline decoration-2 underline-offset-4; }
+  a.u:hover { @apply decoration-sea; }
+  .timegrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(4.6rem, 1fr)); gap: 6px; }
+  .timegrid li { @apply py-2 px-1 text-center bg-paper rounded-[10px] font-medium tabular-nums; }
+  .timegrid li.is-next { @apply bg-sun font-extrabold; box-shadow: 0 0 0 2px #0e1733; }
+  tr.is-next td { @apply bg-sun font-extrabold; }
 }
 
-.marquee-track { width: max-content; }
 @media (prefers-reduced-motion: reduce) {
-  .animate-marquee, .animate-rise-in { animation: none !important; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 
 /* Utility display classes would otherwise beat the hidden attribute. */
 [hidden] { display: none !important; }
+/* Without scripts there is no live answer: show the first and last bus instead. */
+.js [data-static] { display: none; }
+html:not(.js) [data-live], html:not(.js) [data-js] { display: none !important; }
 
-/* Wide tracking breaks Thai and CJK words apart; keep mono for digits, native face for script. */
-:lang(th) .font-mono, :lang(th) .kicker, :lang(th) .label { font-family: "JetBrains Mono", "IBM Plex Sans Thai", monospace; letter-spacing: 0 !important; }
-:lang(ja) .font-mono, :lang(ja) .kicker, :lang(ja) .label,
-:lang(zh-Hans) .font-mono, :lang(zh-Hans) .kicker, :lang(zh-Hans) .label,
-:lang(ko) .font-mono, :lang(ko) .kicker, :lang(ko) .label { letter-spacing: 0.02em !important; }
+dialog::backdrop { background: rgba(14, 23, 51, 0.6); }
+
 /* Thai tone marks and CJK glyphs need room; no fake italics for scripts without italic faces. */
-:lang(th) h1, :lang(th) h2, :lang(th) .font-display { line-height: 1.25 !important; }
-:lang(th) h1 > span, :lang(ja) h1 > span, :lang(zh-Hans) h1 > span, :lang(ko) h1 > span { margin-top: 0 !important; }
-:lang(ja) h1, :lang(zh-Hans) h1, :lang(ko) h1 { line-height: 1.15 !important; }
+:lang(th) h1, :lang(th) h2, :lang(th) .font-display { line-height: 1.35 !important; }
+:lang(ja) h1, :lang(zh-Hans) h1, :lang(ko) h1 { line-height: 1.2 !important; }
 :lang(th) .italic, :lang(ja) .italic, :lang(zh-Hans) .italic, :lang(ko) .italic { font-style: normal; }
-h1 { text-wrap: balance; }
-/* CJK hero: smaller so whole words fit, and break at phrase boundaries. */
-:lang(ja) h1 > span, :lang(zh-Hans) h1 > span, :lang(ko) h1 > span { font-size: clamp(2.6rem, 7.5vw, 6.5rem) !important; }
+h1, h2 { text-wrap: balance; }
 :lang(ja) h1, :lang(ja) h2 { word-break: auto-phrase; }
 :lang(ko) h1, :lang(ko) h2 { word-break: keep-all; }

@@ -12,43 +12,32 @@ const links = [
   { href: pathFor(lang, slugOf("patong")), label: d.nav.patong },
 ];
 ---
-<header class="fixed top-0 inset-x-0 z-50 bg-paper/95 backdrop-blur-md border-b border-ink/15">
-  <div class="wrap py-2.5 flex items-center justify-between gap-4">
-    <a href={pathFor(lang, "")} class="flex items-center gap-3 shrink-0" aria-label={d.site.name}>
-      <span class="relative w-9 h-9 grid place-items-center bg-ink text-paper rounded-sm">
-        <span class="font-display italic text-xl leading-none" style="font-family:'Instrument Serif',Georgia,serif">P</span>
-        <span class="absolute -bottom-1 -right-1 w-2 h-2 bg-vermillion rounded-full"></span>
-      </span>
-      <span class="leading-[0.95] hidden min-[380px]:block">
-        <span class="block font-display italic text-[1.35rem] tracking-tight" style="font-family:'Instrument Serif',Georgia,serif">Phuket<span class="text-vermillion">.</span></span>
-        <span class="block font-mono text-[0.6rem] uppercase tracking-[0.28em] text-ink-mute">{d.site.tagline}</span>
-      </span>
+<header class="bg-paper-deep">
+  <div class="wrap py-1.5 flex items-center justify-between gap-3">
+    <a href={pathFor(lang, "")} class="flex items-center gap-2 min-h-[44px] font-extrabold no-underline shrink-0">
+      <svg aria-hidden="true" width="34" height="24" viewBox="0 0 34 24"><rect x="1.5" y="2.5" width="31" height="16" rx="5" fill="#3A86FF" stroke="#0E1733" stroke-width="2"/><rect x="5" y="6" width="24" height="5" rx="1.5" fill="#fff"/><path d="M11 6v5M17 6v5M23 6v5" stroke="#3A86FF" stroke-width="1.6"/><circle cx="9.5" cy="19" r="3" fill="#fff" stroke="#0E1733" stroke-width="2"/><circle cx="24.5" cy="19" r="3" fill="#fff" stroke="#0E1733" stroke-width="2"/></svg>
+      <span>{d.site.name}</span>
     </a>
-
-    <nav class="flex items-center gap-3 md:gap-5" aria-label="Main">
-      <ul class="hidden md:flex items-center gap-5 font-mono text-[0.7rem] uppercase tracking-[0.2em]">
-        {links.map((l) => <li><a href={l.href} class="hover:text-vermillion">{l.label}</a></li>)}
+    <nav class="flex items-center gap-1" aria-label={d.footer.pages}>
+      <ul class="hidden md:flex items-center">
+        {links.map((l) => <li><a href={l.href} class="inline-flex items-center min-h-[44px] px-3 rounded-xl font-bold text-[0.9375rem] no-underline hover:bg-white">{l.label}</a></li>)}
       </ul>
-      <span class="hidden lg:flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-ink-soft">
-        <span class="w-1.5 h-1.5 rounded-full bg-vermillion animate-ticker"></span>
-        <span data-clock>--:--</span> ICT
-      </span>
-      <details class="relative">
-        <summary class="list-none cursor-pointer select-none font-mono text-[0.7rem] uppercase tracking-[0.2em] border border-ink rounded-sm px-2.5 py-1.5 hover:bg-ink hover:text-paper" aria-label={d.nav.language}>
-          {d.lang.short} ▾
+      <details class="relative" data-langmenu>
+        <summary class="list-none cursor-pointer select-none inline-flex items-center gap-1 min-h-[44px] px-3 rounded-xl bg-ink text-white font-bold text-[0.9375rem]" aria-label={`${d.nav.language}: ${d.lang.name}`}>
+          {d.lang.short} <span aria-hidden="true">▾</span>
         </summary>
-        <ul class="absolute right-0 mt-2 w-44 bg-paper-tint border border-ink shadow-paper py-1 z-50">
+        <ul class="absolute right-0 mt-2 w-48 bg-white rounded-2xl shadow-cut py-2 z-50">
           {LANGS.map((l) => (
             <li>
               <a
                 href={pathFor(l.code, slug)}
                 hreflang={l.hreflang}
                 lang={l.htmlLang}
-                class:list={["flex justify-between px-3 py-2 text-sm hover:bg-ink hover:text-paper", l.code === lang && "font-bold"]}
+                class:list={["flex justify-between items-center min-h-[44px] px-4 no-underline hover:bg-paper-deep", l.code === lang && "font-extrabold"]}
                 aria-current={l.code === lang ? "true" : undefined}
               >
                 <span>{dict(l.code).lang.name}</span>
-                <span class="font-mono text-xs opacity-60">{dict(l.code).lang.short}</span>
+                <span class="text-sm text-ink-soft">{dict(l.code).lang.short}</span>
               </a>
             </li>
           ))}
@@ -56,16 +45,7 @@ const links = [
       </details>
     </nav>
   </div>
-  <ul class="md:hidden wrap flex gap-5 pb-2 font-mono text-[0.68rem] uppercase tracking-[0.18em] overflow-x-auto">
-    {links.map((l) => <li class="shrink-0"><a href={l.href} class="hover:text-vermillion">{l.label}</a></li>)}
+  <ul class="md:hidden wrap flex gap-1 pb-1 overflow-x-auto">
+    {links.map((l) => <li class="shrink-0"><a href={l.href} class="inline-flex items-center min-h-[44px] px-3 -ml-3 first:ml-0 font-bold text-[0.9375rem] underline decoration-2 underline-offset-4">{l.label}</a></li>)}
   </ul>
 </header>
-<script>
-  // Live Phuket clock (ICT, UTC+7) for the nav.
-  const el = document.querySelector<HTMLElement>("[data-clock]");
-  const tick = () => {
-    if (el) el.textContent = new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Bangkok" });
-  };
-  tick();
-  setInterval(tick, 15000);
-</script>

@@ -1,0 +1,76 @@
+// Page behaviour. Runs inline after nextbus.mjs (see Base.astro); everything it shows is already in the HTML.
+var S = document.body.dataset;
+var all = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+var put = function (el, text) { if (el) { el.textContent = text; el.hidden = !text; } };
+var track = function (name) {
+  // No personal data: the event name only.
+  try { window.gtag && window.gtag("event", name); window.umami && window.umami.track(name); } catch (e) {}
+};
+
+function tick() {
+  var now = phuketMinutes(Date.now());
+  var clock = ("0" + Math.floor(now / 60)).slice(-2) + ":" + ("0" + (now % 60)).slice(-2);
+  all("[data-clock]").forEach(function (el) { el.textContent = clock; });
+  all("[data-times]").forEach(function (el) {
+    var times = el.dataset.times.split(" ").filter(Boolean);
+    var nb = nextBus(times, now);
+    if (!nb) return;
+    var q = function (k) { return el.querySelector('[data-n="' + k + '"]'); };
+    var arrs = (el.dataset.arrs || "").split(" ");
+    put(q("label"), nb.tomorrow ? S.sTomorrow : S.sNext);
+    put(q("time"), nb.time);
+    put(q("in"), nb.tomorrow ? "" : nb.wait === 0 ? S.sNow : S.sIn.replace("{n}", nb.wait));
+    put(q("then"), nb.tomorrow ? "" : times.slice(nb.index + 1, nb.index + 3).join(" · "));
+    put(q("arr"), arrs[nb.index] || "");
+    all("[data-n=thenrow],[data-n=arrrow]", el).forEach(function (row) {
+      row.hidden = row.dataset.n === "thenrow" ? nb.tomorrow || nb.index + 1 >= times.length : !arrs[nb.index];
+    });
+    all("[data-t]", el).forEach(function (li) { li.classList.toggle("is-next", !nb.tomorrow && li.dataset.t === nb.time); });
+    el._wait = nb.wait;
+  });
+  // "Leaves next" lists: soonest departure first.
+  all("[data-board]").forEach(function (board) {
+    all(":scope > [data-times]", board)
+      .sort(function (a, b) { return a._wait - b._wait; })
+      .forEach(function (row) { board.appendChild(row); });
+  });
+}
+tick();
+setInterval(tick, 15000);
+document.addEventListener("visibilitychange", function () { if (!document.hidden) tick(); });
+
+// Direction tabs: both directions are in the HTML; this only swaps which one shows.
+all("[data-route]").forEach(function (card) {
+  var btns = all("[data-dir-btn]", card);
+  var show = function (dir) {
+    btns.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.dirBtn === dir)); });
+    all("[data-dir-panel]", card).forEach(function (p) { p.hidden = p.dataset.dirPanel !== dir; });
+  };
+  if (!btns.length) return;
+  show(btns[0].dataset.dirBtn);
+  btns.forEach(function (b) { b.addEventListener("click", function () { show(b.dataset.dirBtn); track("direction"); }); });
+});
+
+// "Show the driver": the stop name in Thai, large.
+var dlg = document.getElementById("driver");
+if (dlg && dlg.showModal) {
+  all("[data-driver]").forEach(function (b) {
+    b.hidden = false;
+    b.addEventListener("click", function () {
+      dlg.querySelector("[data-d-th]").textContent = b.dataset.driver;
+      dlg.querySelector("[data-d-name]").textContent = b.dataset.name;
+      dlg.showModal();
+      track("driver_card");
+    });
+  });
+  dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+}
+
+// Language menu closes on Escape and on a click outside it.
+var menu = document.querySelector("[data-langmenu]");
+if (menu) {
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary").focus(); }
+  });
+  document.addEventListener("click", function (e) { if (menu.open && !menu.contains(e.target)) menu.open = false; });
+}

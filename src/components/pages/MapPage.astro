@@ -38,19 +38,19 @@ const WHERE: [string, Route["id"][], string?][] = [
   <section class="wrap pb-10 grid lg:grid-cols-12 gap-8">
     <div class="lg:col-span-7"><BusMap lang={lang} /></div>
     <div class="lg:col-span-5">
-      <h2 class="font-display text-3xl md:text-4xl mb-4">{c.whereTitle}</h2>
-      <table class="w-full border border-ink bg-paper-tint text-left">
-        <thead class="bg-ink text-paper">
-          <tr><th scope="col" class="px-4 py-2 font-medium">{c.area}</th><th scope="col" class="px-4 py-2 font-medium">{c.buses}</th></tr>
+      <h2 class="h2 mb-4">{c.whereTitle}</h2>
+      <table class="w-full bg-white rounded-[14px] shadow-cut-sm overflow-hidden text-left">
+        <thead class="bg-ink text-white">
+          <tr><th scope="col" class="px-4 py-2 font-bold">{c.area}</th><th scope="col" class="px-4 py-2 font-bold">{c.buses}</th></tr>
         </thead>
         <tbody>
           {WHERE.map(([area, ids, to]) => (
-            <tr class="border-t border-ink/20">
-              <th scope="row" class="px-4 py-2.5 font-medium">{to ? <a class="u" href={pathFor(lang, to)}>{area}</a> : area}</th>
-              <td class="px-4 py-2.5">
+            <tr class="border-t border-ink/15">
+              <th scope="row" class="px-4 py-2 font-bold">{to ? <a class="u inline-flex items-center min-h-[44px]" href={pathFor(lang, to)}>{area}</a> : area}</th>
+              <td class="px-4 py-2">
                 <ul class="flex flex-wrap gap-1.5">
                   {ids.map((id) => (
-                    <li><a href={pathFor(lang, route(id).slug)} class="inline-flex items-center gap-1.5 border border-ink/60 px-2 py-0.5 rounded-sm text-sm hover:bg-ink hover:text-paper" title={d.routes[id].name}><span class="w-2 h-2 rounded-full" style={`background:${route(id).color}`}></span>{id}</a></li>
+                    <li><a href={pathFor(lang, route(id).slug)} class="inline-flex items-center gap-2 min-h-[44px] px-3 bg-paper-deep rounded-full text-[0.9375rem] font-bold no-underline hover:bg-sun"><span class="w-3 h-3 rounded-full border-2 border-ink" style={`background:${route(id).color}`}></span>{d.routes[id].name}</a></li>
                   ))}
                 </ul>
               </td>
@@ -58,7 +58,7 @@ const WHERE: [string, Route["id"][], string?][] = [
           ))}
         </tbody>
       </table>
-      <p class="mt-4 text-sm text-ink-mute"><a class="u" href={pathFor(lang, slugOf("patong"))}>{d.pages.patong.h1}</a></p>
+      <p class="mt-4"><a class="u inline-flex items-center min-h-[44px]" href={pathFor(lang, slugOf("patong"))}>{d.pages.patong.h1}</a></p>
     </div>
   </section>
   <Unlisted lang={lang} />

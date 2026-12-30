@@ -78,8 +78,8 @@ function offlinePage(lang, message) {
   const home = lang === "en" ? "/" : "/" + lang;
   return new Response(
     '<!doctype html><html lang="' + t.html + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' +
-      esc(t.title) + '</title></head><body style="margin:0;background:#F3EDDF;color:#0E0E0E;font:17px/1.5 system-ui,sans-serif"><main style="max-width:36rem;margin:0 auto;padding:4rem 1.25rem"><h1 style="font:400 2.2rem/1.1 Georgia,serif">' +
-      esc(t.title) + "</h1><p>" + esc(message) + '</p><p><a href="' + home + '" style="color:#B5301A">phuketbusroutes.com</a></p></main></body></html>',
+      esc(t.title) + '</title></head><body style="margin:0;background:#FFF8EA;color:#0E1733;font:17px/1.5 system-ui,sans-serif"><main style="max-width:36rem;margin:0 auto;padding:4rem 1.25rem"><h1 style="font:400 2.2rem/1.1 Georgia,serif">' +
+      esc(t.title) + "</h1><p>" + esc(message) + '</p><p><a href="' + home + '" style="color:#0E1733">phuketbusroutes.com</a></p></main></body></html>',
     { status: 503, headers: { "content-type": "text/html; charset=utf-8" } },
   );
 }
@@ -103,7 +103,7 @@ async function page(req) {
       return offlinePage(lang, fill(t.tooOld, { days: MAX_AGE_DAYS }));
     }
     const date = new Intl.DateTimeFormat(t.html, { dateStyle: "medium" }).format(savedAt);
-    const banner = '<div role="status" style="position:fixed;left:0;right:0;bottom:0;z-index:10001;background:#B5301A;color:#FAF6EC;padding:12px 16px;font:500 15px/1.4 system-ui,sans-serif">' +
+    const banner = '<div role="status" style="position:fixed;left:0;right:0;bottom:0;z-index:10001;background:#0E1733;color:#FFFFFF;padding:12px 16px;font:500 15px/1.4 system-ui,sans-serif">' +
       esc(fill(t.saved, { date })) + "</div>";
     const html = (await hit.text()).replace("<body>", "<body>" + banner);
     return new Response(html, { headers: { "content-type": "text/html; charset=utf-8" } });

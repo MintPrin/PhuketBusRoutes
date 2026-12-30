@@ -7,7 +7,7 @@ const d = dict(Astro.props.lang);
 const { phone, source } = notices.route8580;
 ---
 <section class="wrap pb-8">
-  <p class="max-w-3xl border border-ink/40 bg-paper-tint px-4 py-3 text-base leading-snug">
-    {fill(d.ui.route8580, { phone })} <a href={source} target="_blank" rel="noopener" class="underline">{d.ui.sources}</a>
+  <p class="max-w-3xl border-2 border-dashed border-ink/40 rounded-[14px] px-4 py-3 leading-snug">
+    {fill(d.ui.route8580, { phone })}{" "}<a href={source} target="_blank" rel="noopener" class="underline">{d.ui.sources}</a>
   </p>
 </section>

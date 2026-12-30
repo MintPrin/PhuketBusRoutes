@@ -821,12 +821,17 @@
     "Rawai Beach": 140
    }
   },
-  "airport": true
+  "airport": true,
+  "livery": {
+   "body": "#8FCBF3",
+   "band": "#FFFFFF",
+   "source": "https://phuketsmartbus.com/"
+  }
  },
  {
   "id": "P2",
   "slug": "airport-bus-8411",
-  "color": "#B5301A",
+  "color": "#F28C28",
   "stops": [
    {
     "en": "Phuket International Airport",
@@ -993,7 +998,11 @@
     "Phuket Bus Terminal 1": 75
    }
   },
-  "airport": true
+  "airport": true,
+  "livery": {
+   "body": "#F28C28",
+   "source": "https://www.airportbusphuket.com/"
+  }
  },
  {
   "id": "P3",
@@ -1123,8 +1132,18 @@
   "airport": true,
   "flags": [
    "fareUnconfirmed",
-   "websiteDown"
-  ]
+   "websiteDown",
+   "inboundUnverified"
+  ],
+  "livery": {
+   "body": "#FFFFFF",
+   "stripes": [
+    "#2B59C3",
+    "#F5A300"
+   ],
+   "mark": "P3",
+   "source": "https://www.facebook.com/Phuketbusexpress/"
+  }
  },
  {
   "id": "P4",

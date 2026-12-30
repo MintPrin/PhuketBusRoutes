@@ -1,0 +1,20 @@
+---
+// The live "next departure" answer. Filled by the inline script from the parent's data-times;
+// without scripts the first and last bus show instead.
+import { dict, type Lang } from "../lib/i18n";
+interface Props { lang: Lang; times: string[]; arrLabel?: string; big?: boolean }
+const { lang, times, arrLabel, big = false } = Astro.props;
+const d = dict(lang);
+---
+<div>
+  <div data-live aria-live="off">
+    <div data-n="label" class="label"></div>
+    <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+      <span data-n="time" class:list={["font-extrabold tabular-nums leading-[1.1] tracking-tight", big ? "text-[3.25rem]" : "text-[2rem]"]}></span>
+      <span data-n="in" hidden class="inline-block px-3.5 py-1 bg-ink text-white rounded-full font-bold"></span>
+    </div>
+    {arrLabel && <p data-n="arrrow" hidden class="mt-1"><span class="inline-block bg-paper-deep rounded-full px-3 py-0.5">→ {arrLabel} <b data-n="arr" class="tabular-nums"></b></span></p>}
+    <p data-n="thenrow" hidden class="mt-1 tabular-nums text-ink-soft">{d.ui.thenTimes} <span data-n="then"></span></p>
+  </div>
+  <p data-static class="text-lg tabular-nums">{d.ui.first} <b>{times[0]}</b> · {d.ui.last} <b>{times.at(-1)}</b></p>
+</div>

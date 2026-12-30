@@ -5,16 +5,16 @@ import type { QA } from "../lib/seo";
 interface Props { lang: Lang; faq: QA[] }
 const { lang, faq } = Astro.props;
 ---
-<section class="wrap py-14 md:py-20">
-  <h2 class="kicker mb-3">⟶ {dict(lang).ui.questions}</h2>
-  <div class="divide-y divide-ink/25 border-y border-ink/25 max-w-3xl">
+<section class="wrap py-12 md:py-16">
+  <h2 class="h2 mb-4">{dict(lang).ui.questions}</h2>
+  <div class="grid gap-3 max-w-3xl">
     {faq.map((f, i) => (
-      <details class="group py-4" open={i < 2}>
-        <summary class="cursor-pointer list-none flex justify-between gap-4 font-medium text-lg">
+      <details class="group card px-5" open={i < 2}>
+        <summary class="cursor-pointer list-none flex justify-between items-center gap-4 min-h-[56px] py-2 font-bold text-lg leading-snug">
           <span>{f.q}</span>
-          <span aria-hidden="true" class="font-mono text-vermillion group-open:rotate-45 transition-transform">+</span>
+          <span aria-hidden="true" class="text-2xl group-open:rotate-45 motion-safe:transition-transform">+</span>
         </summary>
-        <p class="mt-2 text-ink-soft leading-relaxed">{f.a}</p>
+        <p class="pb-4 text-ink-soft leading-relaxed">{f.a}</p>
       </details>
     ))}
   </div>

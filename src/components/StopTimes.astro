@@ -15,26 +15,28 @@ const d = dict(lang);
 const st = r.stopTimes![dir];
 const cols = st.stops.map((s, i) => ({ s, i })).filter(({ s }) => !only || only.includes(s));
 const rows = st.rows.filter((row) => cols.every(({ i }) => !only || row[i]));
+// The first column drives "next": rows without a time there are skipped by the script.
+const lead = cols[0].i;
 ---
-<figure class="my-8">
-  <figcaption class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
-    <h3 class="font-display text-2xl md:text-3xl">{title}</h3>
-    <span class="label">{d.ui.stopTimesNote}</span>
+<figure class="my-8" data-times={rows.map((row) => row[lead]).filter(Boolean).join(" ")}>
+  <figcaption class="mb-3">
+    <h3 class="text-xl md:text-2xl font-extrabold">{title}</h3>
+    <span class="text-[0.9375rem] text-ink-soft">{d.ui.stopTimesNote}</span>
   </figcaption>
-  <div class="overflow-x-auto border border-ink bg-paper-tint max-h-[34rem] overflow-y-auto">
-    <table class="w-full text-left font-mono tabular-nums text-sm md:text-base">
-      <thead class="sticky top-0 bg-ink text-paper">
+  <div class="overflow-auto max-h-[34rem] bg-white rounded-[14px] shadow-cut-sm" tabindex="0" role="group" aria-label={title}>
+    <table class="w-full text-left tabular-nums">
+      <thead class="sticky top-0 bg-ink text-white">
         <tr>
           {cols.map(({ s }) => (
-            <th scope="col" class="px-3 py-2 font-sans font-medium text-xs md:text-sm align-bottom min-w-[5.5rem]">{stopName(findStop(r, s), lang)}</th>
+            <th scope="col" class="px-3 py-2 font-bold text-sm align-bottom min-w-[5.5rem]">{stopName(findStop(r, s), lang)}</th>
           ))}
         </tr>
       </thead>
       <tbody>
         {rows.map((row) => (
-          <tr class="border-t border-ink/15 even:bg-paper">
+          <tr class="border-t border-ink/15" data-t={row[lead] ?? undefined}>
             {cols.map(({ i }, c) => (
-              <td class:list={["px-3 py-1.5", c === 0 && "font-bold"]}>{row[i] ?? "—"}</td>
+              <td class:list={["px-3 py-2", c === 0 && "font-bold"]}>{row[i] ?? "—"}</td>
             ))}
           </tr>
         ))}

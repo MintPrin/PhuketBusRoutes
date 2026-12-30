@@ -5,14 +5,14 @@ import { ROUTES } from "../lib/routes";
 const d = dict("en");
 ---
 <Base lang="en" slug="" title={`${d.notFound.title} · ${d.site.name}`} description={d.notFound.text} noindex>
-  <section class="wrap pt-36 pb-20">
-    <h1 class="font-display text-6xl">{d.notFound.title}</h1>
+  <section class="wrap pt-12 pb-20">
+    <h1 class="font-display text-5xl">{d.notFound.title}</h1>
     <p class="mt-4 text-lg text-ink-soft">{d.notFound.text}</p>
     <ul class="mt-6 flex flex-wrap gap-2">
-      {ROUTES.map((r) => <li><a class="border border-ink px-3 py-2 rounded-sm hover:bg-ink hover:text-paper" href={pathFor("en", r.slug)}>{r.id} · {d.routes[r.id].name}</a></li>)}
+      {ROUTES.map((r) => <li><a class="chip" href={pathFor("en", r.slug)}>{d.routes[r.id].name}</a></li>)}
     </ul>
-    <ul class="mt-6 flex flex-wrap gap-3 label">
-      {LANGS.map((l) => <li><a class="hover:text-vermillion" href={pathFor(l.code, "")}>{dict(l.code).lang.name}</a></li>)}
+    <ul class="mt-6 flex flex-wrap gap-2">
+      {LANGS.map((l) => <li><a class="chip" lang={l.htmlLang} href={pathFor(l.code, "")}>{dict(l.code).lang.name}</a></li>)}
     </ul>
   </section>
 </Base>

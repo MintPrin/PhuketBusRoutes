@@ -1,0 +1,20 @@
+---
+// A small drawing of the bus. Colours come from `livery` in routes.json, which names its source.
+// Routes without a sourced livery get a plain outline, so the drawing never claims a colour.
+import type { Route } from "../lib/routes";
+interface Props { route: Route; size?: number }
+const { route: r, size = 64 } = Astro.props;
+const l = r.livery;
+const ink = "#0E1733";
+---
+<svg aria-hidden="true" width={size} height={Math.round(size * 0.66)} viewBox="0 0 64 42" class="shrink-0">
+  <rect x="2" y="4" width="60" height="28" rx="7" fill={l?.body ?? "#FFF8EA"} stroke={ink} stroke-width="2.5" stroke-dasharray={l ? undefined : "4 3"} />
+  {l?.band && <rect x="3.5" y="21.5" width="57" height="4.5" fill={l.band} />}
+  {l?.stripes?.map((c, i) => <rect x="3.5" y={21 + i * 4} width="57" height="3" fill={c} />)}
+  <rect x="8" y="9" width="40" height="9" rx="2" fill={l ? "#FFFFFF" : "none"} stroke={ink} stroke-width="1.6" />
+  <path d="M18 9v9M28 9v9M38 9v9" stroke={ink} stroke-width="1.6" />
+  <rect x="51" y="9" width="7" height="14" rx="2" fill={l ? "#FFFFFF" : "none"} stroke={ink} stroke-width="1.6" />
+  {l?.mark && <text x="14" y="29.5" font-size="8" font-weight="800" fill={ink} font-family="system-ui,sans-serif">{l.mark}</text>}
+  <circle cx="17" cy="33" r="5" fill="#fff" stroke={ink} stroke-width="2.5" />
+  <circle cx="46" cy="33" r="5" fill="#fff" stroke={ink} stroke-width="2.5" />
+</svg>

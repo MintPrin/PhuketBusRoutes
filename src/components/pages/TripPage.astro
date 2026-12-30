@@ -2,11 +2,14 @@
 import Base from "../../layouts/Base.astro";
 import PageHead from "../PageHead.astro";
 import StopTimes from "../StopTimes.astro";
+import Facts from "../Facts.astro";
+import NextBoard, { type Row } from "../NextBoard.astro";
+import DriverBtn from "../DriverBtn.astro";
 import Faq from "../Faq.astro";
 import Unlisted from "../Unlisted.astro";
 import Related from "../Related.astro";
 import { dict, fill, pathFor, type Lang } from "../../lib/i18n";
-import { fareText, first, route } from "../../lib/routes";
+import { duration, fareText, findStop, first, legRows, route, stopName, typicalRide } from "../../lib/routes";
 import { TRIPS, slugOf, type TripKey } from "../../lib/pages";
 import { pageCopy, pageVars, AIRPORT } from "../../lib/content";
 import { breadcrumbLd, faqLd, webPageLd } from "../../lib/seo";
@@ -19,9 +22,15 @@ const c = pageCopy(trip, lang) as ReturnType<typeof pageCopy> & Record<string, s
 const v = pageVars(trip, lang);
 const slug = slugOf(trip);
 const cfg = TRIPS[trip];
+const dest = cfg.to[cfg.to.length - 1];
+const leg = legRows(p1, "outbound", AIRPORT, dest);
+// The Express names Karon and Kata in its timetable; it does not serve the other trip pages.
+const rows: Row[] = [
+  { route: p1, times: leg.map((x) => x[0]), arrs: leg.map((x) => x[1]), getOff: findStop(p1, dest) },
+  ...(trip === "kataKaron" ? [{ route: route("P3"), times: route("P3").schedules.outbound!.times }] : []),
+];
 const facts = [
   { label: d.ui.fare, value: fareText(p1, lang) },
-  { label: d.ui.boarding, value: d.routes.P1.boarding },
   { label: d.ui.travelTime, value: String(v.destTime) },
   { label: `${d.ui.first} / ${d.ui.last}`, value: `${first(p1, "outbound")} – ${v.p1last}` },
 ];
@@ -35,15 +44,26 @@ const facts = [
 >
   <PageHead lang={lang} h1={c.h1} intro={c.intro} checked={p1.lastVerified} />
 
+  <section class="wrap pb-10">
+    <NextBoard lang={lang} rows={rows} title={d.ui.leavingAirport} />
+  </section>
+
+  {cfg.to.length > 1 && (
+    <section class="wrap pb-10">
+      <h2 class="text-xl font-extrabold mb-3">{d.ui.getOff}</h2>
+      <ul class="grid md:grid-cols-2 gap-3 max-w-4xl">
+        {cfg.to.map((s) => (
+          <li class="card p-4 flex items-center gap-3">
+            <span class="flex-1"><b class="block text-lg leading-snug">{stopName(findStop(p1, s), lang)}</b>{lang !== "th" && <span lang="th" class="block">{findStop(p1, s).th}</span>}<span class="text-[0.9375rem] text-ink-soft">{d.routes.P1.name} · {duration(typicalRide(p1, "outbound", AIRPORT, s), lang)}</span></span>
+            <DriverBtn lang={lang} stop={findStop(p1, s)} full />
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
   <section class="wrap pb-8">
-    <dl class="grid sm:grid-cols-2 lg:grid-cols-4 border-t border-l border-ink">
-      {facts.map((f) => (
-        <div class="border-r border-b border-ink p-4 bg-paper-tint flex flex-col">
-          <dt class="label">{f.label}</dt>
-          <dd class="mt-1 text-lg leading-snug">{f.value}</dd>
-        </div>
-      ))}
-    </dl>
+    <Facts facts={facts} />
     <p class="mt-4 text-ink-soft">{d.routes.P1.liveGps}</p>
   </section>
 
@@ -53,9 +73,9 @@ const facts = [
   </section>
 
   <section class="wrap pb-4 max-w-3xl">
-    <h2 class="label mb-2">⟁ {d.trip.otherTitle}</h2>
+    <h2 class="text-xl font-extrabold mb-2">{d.trip.otherTitle}</h2>
     <p class="text-ink-soft text-lg leading-snug">{fill(c.other, v)}</p>
-    <p class="mt-3"><a class="u" href={pathFor(lang, p1.slug)}>P1 · {d.routes.P1.name}</a> · <a class="u" href={pathFor(lang, slugOf("airport"))}>{d.nav.airport}</a></p>
+    <p class="mt-3"><a class="u" href={pathFor(lang, p1.slug)}>{d.routes.P1.name}</a> · <a class="u" href={pathFor(lang, slugOf("airport"))}>{d.nav.airport}</a></p>
   </section>
 
   {trip === "rawai" && <Unlisted lang={lang} />}

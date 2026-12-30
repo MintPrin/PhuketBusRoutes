@@ -33,10 +33,15 @@ export type Route = {
   frequency?: { every: number; start: string; end: string };
   airport?: boolean;
   flags?: string[];
+  /** What the bus looks like, with the page it was checked against. Absent = not verified, draw no colour. */
+  livery?: { body: string; band?: string; stripes?: string[]; mark?: string; source: string };
 };
 
 export const ROUTES = data as Route[];
 export const route = (id: Route["id"]) => ROUTES.find((r) => r.id === id)!;
+
+/** Text colour that stays readable on a route's line colour. */
+export const onColor = (r: Route) => (r.id === "P3" || r.id === "P5" ? "#FFFFFF" : "#0E1733");
 
 export const stopName = (s: Stop, lang: Lang) => (lang === "th" ? s.th : s.en);
 export const stopAlt = (s: Stop, lang: Lang) => (lang === "th" ? s.en : s.th);

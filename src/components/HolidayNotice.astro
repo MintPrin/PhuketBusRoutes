@@ -9,8 +9,8 @@ const { until, source } = notices.holiday;
 const live = Date.now() < Date.parse(until);
 ---
 {live && (
-  <p data-until={until} hidden class="mt-5 max-w-2xl border-l-4 border-vermillion bg-paper-tint px-4 py-3 text-base leading-snug">
-    {d.ui.holidayNotice} <a href={source} target="_blank" rel="noopener" class="underline">{d.ui.sources}</a>
+  <p data-until={until} hidden class="mt-4 max-w-2xl note-warn">
+    {d.ui.holidayNotice}{" "}<a href={source} target="_blank" rel="noopener" class="underline">{d.ui.sources}</a>
   </p>
   <script is:inline>
     document.querySelectorAll("[data-until]").forEach((el) => { if (Date.now() < Date.parse(el.dataset.until)) el.hidden = false; });

@@ -2,6 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import PageHead from "../PageHead.astro";
 import Faq from "../Faq.astro";
+import NextBoard from "../NextBoard.astro";
 import Related from "../Related.astro";
 import { dict, fill, pathFor, type Lang } from "../../lib/i18n";
 import { findStop, legRows, route, stopName } from "../../lib/routes";
@@ -22,6 +23,11 @@ const tables = [
   { title: c.tableAirportPatong, rows: legRows(p1, "outbound", AIRPORT, P1_PATONG_OUT), from: AIRPORT, to: P1_PATONG_OUT },
   { title: c.tablePatongAirport, rows: legRows(p1, "inbound", P1_PATONG_IN, AIRPORT), from: P1_PATONG_IN, to: AIRPORT },
 ];
+const leg = tables[0].rows;
+const board = [
+  { route: p1, times: leg.map((x) => x[0]), arrs: leg.map((x) => x[1]), getOff: findStop(p1, P1_PATONG_OUT) },
+  { route: route("P3"), times: route("P3").schedules.outbound!.times },
+];
 const sections = [
   { h: c.airportToPatong, p: fill(c.airportToPatongText, v), links: ["P1", "P3"] as const },
   { h: c.patongToAirport, p: fill(c.patongToAirportText, v), links: ["P1"] as const },
@@ -37,15 +43,19 @@ const sections = [
 >
   <PageHead lang={lang} h1={c.h1} intro={c.intro} checked={modified} />
 
-  <section class="wrap pb-6 grid md:grid-cols-3 gap-6">
+  <section class="wrap pb-10">
+    <NextBoard lang={lang} rows={board} title={d.ui.leavingAirport} />
+  </section>
+
+  <section class="wrap pb-6 grid md:grid-cols-3 gap-4">
     {sections.map((s) => (
-      <div class="border border-ink bg-paper-tint p-5 flex flex-col">
-        <h2 class="font-display text-2xl md:text-3xl">{s.h}</h2>
+      <div class="card p-5 flex flex-col">
+        <h2 class="text-xl font-extrabold leading-snug">{s.h}</h2>
         <p class="mt-2 text-ink-soft leading-snug">{s.p}</p>
         <ul class="mt-auto pt-4 flex flex-wrap gap-2">
           {s.links.map((id) => {
             const r = route(id);
-            return <li><a href={pathFor(lang, r.slug)} class="inline-flex items-center gap-2 border border-ink px-3 py-1.5 rounded-sm text-sm hover:bg-ink hover:text-paper"><span class="w-2.5 h-2.5 rounded-full" style={`background:${r.color}`}></span>{r.id} · {d.routes[id].name}</a></li>;
+            return <li><a href={pathFor(lang, r.slug)} class="chip !bg-paper-deep"><span class="w-3 h-3 rounded-full border-2 border-ink" style={`background:${r.color}`}></span>{d.routes[id].name}</a></li>;
           })}
         </ul>
       </div>
@@ -54,21 +64,21 @@ const sections = [
 
   <section class="wrap py-10 grid lg:grid-cols-2 gap-8">
     {tables.map((t) => (
-      <figure>
+      <figure data-times={t.rows.map((x) => x[0]).join(" ")}>
         <figcaption class="mb-3">
-          <h2 class="font-display text-2xl md:text-3xl">{t.title}</h2>
-          <span class="label">{d.ui.stopTimesNote}</span>
+          <h2 class="text-xl md:text-2xl font-extrabold">{t.title}</h2>
+          <span class="text-[0.9375rem] text-ink-soft">{d.ui.stopTimesNote}</span>
         </figcaption>
-        <div class="border border-ink bg-paper-tint max-h-[30rem] overflow-y-auto">
-          <table class="w-full font-mono tabular-nums">
-            <thead class="sticky top-0 bg-ink text-paper text-left">
+        <div class="bg-white rounded-[14px] shadow-cut-sm max-h-[30rem] overflow-y-auto" tabindex="0" role="group" aria-label={t.title}>
+          <table class="w-full tabular-nums text-left">
+            <thead class="sticky top-0 bg-ink text-white">
               <tr>
-                <th scope="col" class="px-4 py-2 font-sans font-medium text-sm">{stopName(findStop(p1, t.from), lang)}</th>
-                <th scope="col" class="px-4 py-2 font-sans font-medium text-sm">{stopName(findStop(p1, t.to), lang)}</th>
+                <th scope="col" class="px-4 py-2 font-bold text-sm">{stopName(findStop(p1, t.from), lang)}</th>
+                <th scope="col" class="px-4 py-2 font-bold text-sm">{stopName(findStop(p1, t.to), lang)}</th>
               </tr>
             </thead>
             <tbody>
-              {t.rows.map(([a, b]) => <tr class="border-t border-ink/15 even:bg-paper"><td class="px-4 py-1.5 font-bold">{a}</td><td class="px-4 py-1.5">{b}</td></tr>)}
+              {t.rows.map(([a, b]) => <tr class="border-t border-ink/15" data-t={a}><td class="px-4 py-2 font-bold">{a}</td><td class="px-4 py-2">{b}</td></tr>)}
             </tbody>
           </table>
         </div>
