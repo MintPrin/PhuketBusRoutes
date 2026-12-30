@@ -33,7 +33,7 @@ test("one minute after departure moves to the following bus", () => {
 test("after the last bus: first bus tomorrow, both directions", () => {
   for (const times of [out, back]) {
     const n = nextBus(times, at(times.at(-1)) + 1);
-    assert.equal(n.tomorrow, true);
+    assert.deepEqual([n.ended, n.tomorrow], [true, true]);
     assert.equal(n.time, times[0]);
     assert.ok(n.wait > 0 && n.wait < 1440);
   }
@@ -41,13 +41,14 @@ test("after the last bus: first bus tomorrow, both directions", () => {
 
 test("past midnight still belongs to last night's service day", () => {
   const n = nextBus(out, at("00:05"));
-  assert.deepEqual([n.time, n.tomorrow], [out[0], true]);
+  // Service has ended, but the first bus is later today by the calendar, so it must not say "tomorrow".
+  assert.deepEqual([n.time, n.ended, n.tomorrow], [out[0], true, false]);
   assert.equal(n.wait, at(out[0]) - 5);
   // A list that itself runs past midnight keeps its late run as tonight's bus.
   const late = ["22:40", "23:30", "00:20"];
-  assert.deepEqual(nextBus(late, at("23:45")), { index: 2, time: "00:20", wait: 35, tomorrow: false });
-  assert.deepEqual(nextBus(late, at("00:05")), { index: 2, time: "00:20", wait: 15, tomorrow: false });
-  assert.equal(nextBus(late, at("00:30")).tomorrow, true);
+  assert.deepEqual(nextBus(late, at("23:45")), { index: 2, time: "00:20", wait: 35, ended: false, tomorrow: false });
+  assert.deepEqual(nextBus(late, at("00:05")), { index: 2, time: "00:20", wait: 15, ended: false, tomorrow: false });
+  assert.deepEqual([nextBus(late, at("00:30")).ended, nextBus(late, at("00:30")).tomorrow], [true, false]);
 });
 
 test("before the first bus of the day", () => {

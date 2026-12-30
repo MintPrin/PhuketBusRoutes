@@ -48,6 +48,7 @@ if (base) {
     for (const k of ["canonical", "hreflang", "ld"]) if (a[k] !== b[k]) errors.push(`${f}: ${k} changed: ${a[k]} -> ${b[k]}`);
   }
 }
+for (const f of ["sw.js", "llms.txt", "sitemap.xml", "robots.txt"]) if (!existsSync(join(dist, f))) errors.push(`${f}: missing`);
 console.log(`${files.length} pages checked${base ? ` against ${base}` : ""}`);
 if (errors.length) { console.error(errors.join("\n")); process.exit(1); }
 console.log("links, canonicals, hreflang and JSON-LD ok");

@@ -26,7 +26,7 @@ function routeBlock(r: Route): string {
   if (r.fare.type !== "free") lines.push(`- Payment: ${r.payment.map((p) => (d.payment as Record<string, string>)[p] ?? p).join(", ")}`);
   if (r.dayPasses) lines.push(`- Day passes: ${passesText(r, "en")}`);
   for (const k of ["noteOut", "noteIn"]) if (copy[k]) lines.push(`- Note: ${copy[k]}`);
-  for (const f of r.flags ?? []) lines.push(`- Note: ${fill(copy[f], { whatsapp: r.whatsapp ?? "" })}`);
+  for (const f of (r.flags ?? []).filter((x) => copy[x])) lines.push(`- Note: ${fill(copy[f], { whatsapp: r.whatsapp ?? "" })}`);
   lines.push(`- Stops: ${out.join(" → ")}`);
   lines.push(`- Operator: ${r.operator.replace(/\.$/, "")}. Last verified ${r.lastVerified}.`);
   return lines.join("\n");

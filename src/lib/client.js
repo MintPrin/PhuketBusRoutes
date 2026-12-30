@@ -19,13 +19,13 @@ function tick() {
     var arrs = (el.dataset.arrs || "").split(" ");
     put(q("label"), nb.tomorrow ? S.sTomorrow : S.sNext);
     put(q("time"), nb.time);
-    put(q("in"), nb.tomorrow ? "" : nb.wait === 0 ? S.sNow : S.sIn.replace("{n}", nb.wait));
-    put(q("then"), nb.tomorrow ? "" : times.slice(nb.index + 1, nb.index + 3).join(" · "));
+    put(q("in"), nb.ended ? "" : nb.wait === 0 ? S.sNow : S.sIn.replace("{n}", nb.wait));
+    put(q("then"), nb.ended ? "" : times.slice(nb.index + 1, nb.index + 3).join(" · "));
     put(q("arr"), arrs[nb.index] || "");
     all("[data-n=thenrow],[data-n=arrrow]", el).forEach(function (row) {
-      row.hidden = row.dataset.n === "thenrow" ? nb.tomorrow || nb.index + 1 >= times.length : !arrs[nb.index];
+      row.hidden = row.dataset.n === "thenrow" ? nb.ended || nb.index + 1 >= times.length : !arrs[nb.index];
     });
-    all("[data-t]", el).forEach(function (li) { li.classList.toggle("is-next", !nb.tomorrow && li.dataset.t === nb.time); });
+    all("[data-t]", el).forEach(function (li) { li.classList.toggle("is-next", !nb.ended && li.dataset.t === nb.time); });
     el._wait = nb.wait;
   });
   // "Leaves next" lists: soonest departure first.

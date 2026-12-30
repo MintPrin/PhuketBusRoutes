@@ -105,7 +105,7 @@ async function page(req) {
     const date = new Intl.DateTimeFormat(t.html, { dateStyle: "medium" }).format(savedAt);
     const banner = '<div role="status" style="position:fixed;left:0;right:0;bottom:0;z-index:10001;background:#0E1733;color:#FFFFFF;padding:12px 16px;font:500 15px/1.4 system-ui,sans-serif">' +
       esc(fill(t.saved, { date })) + "</div>";
-    const html = (await hit.text()).replace("<body>", "<body>" + banner);
+    const html = (await hit.text()).replace(/<body[^>]*>/, (m) => m + banner);
     return new Response(html, { headers: { "content-type": "text/html; charset=utf-8" } });
   }
 }
