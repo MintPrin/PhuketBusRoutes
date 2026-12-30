@@ -62,7 +62,9 @@
     "offlineSaved": "Copie hors ligne enregistrée le {date}. Les horaires ont pu changer depuis ; vérifiez à nouveau une fois en ligne.",
     "offlineTooOld": "Vous êtes hors ligne et la copie enregistrée de cette page a plus de {days} jours : nous n'affichons donc pas d'horaires peut-être dépassés. Connectez-vous pour voir les horaires à jour.",
     "offlineNone": "Vous êtes hors ligne et cette page n'a pas encore été enregistrée. Ouvrez le site une fois en ligne : ensuite, toutes les pages dans votre langue fonctionnent hors ligne pendant {days} jours.",
-    "offlineTip": "Fonctionne hors ligne : ouvrez le site une fois avant votre vol."
+    "offlineTip": "Fonctionne hors ligne : ouvrez le site une fois avant votre vol.",
+    "holidayNotice": "Trafic des fêtes : selon Phuket Smart Bus, les routes sont chargées du 25 décembre au 4 janvier et les bus peuvent avoir du retard. Prévoyez de la marge.",
+    "route8580": "Pas encore dans ce guide : la ligne de bus 8580 de l'administration provinciale de Phuket, entre l'aéroport et Rawai. Elle circule depuis novembre et, à partir du 1 janvier, se prend à l'aéroport au point de prise en charge des transports publics. Nous n'avons trouvé ni horaires officiels ni liste d'arrêts, donc nous n'affichons aucun horaire. Renseignements : {phone}."
   },
   "payment": {
     "cash": "Espèces",
@@ -115,7 +117,7 @@
   },
   "home": {
     "title": "Bus Phuket 2026 : horaires, aéroport, Patong, vieille ville",
-    "description": "Les 5 lignes de bus de Phuket : Smart Bus, bus aéroport 8411, Airport Express, Town–Patong et Dragon Line gratuite. Horaires, arrêts, tarifs, où monter.",
+    "description": "5 lignes de bus de Phuket : Smart Bus, bus aéroport 8411, Airport Express, Town–Patong et Dragon Line gratuite. Horaires, arrêts, tarifs, où monter.",
     "kicker": "Guide pratique pour sillonner l'île en bus",
     "h1a": "Phuket,",
     "h1b": "en bus.",
@@ -345,7 +347,7 @@
       ]
     },
     "map": {
-      "title": "Plan des bus de Phuket 2026 : les 5 lignes et bus aéroport",
+      "title": "Plan des bus de Phuket 2026 : 5 lignes et bus aéroport",
       "description": "Un plan simple des 5 lignes de bus de Phuket : Smart Bus, bus aéroport 8411, Airport Express, Town–Patong et Dragon Line gratuite. Quel bus va où.",
       "h1": "Plan des bus de Phuket",
       "intro": "Un plan simplifié des cinq lignes. Il montre l'ordre des arrêts et les points de correspondance, pas le tracé exact des routes. Choisissez une ligne pour voir tous ses horaires.",
@@ -379,9 +381,9 @@
     },
     "airport": {
       "title": "Bus aéroport Phuket 2026 : lequel pour Patong, Kata, Town ?",
-      "description": "Les 3 bus de l'aéroport de Phuket comparés : Smart Bus {p1fare}, bus 8411 pour Phuket Town, Airport Express. Où monter, premier et dernier bus.",
+      "description": "3 bus de l'aéroport de Phuket comparés : Smart Bus {p1fare}, bus 8411 pour Phuket Town, Airport Express. Où monter, premier et dernier bus.",
       "h1": "Bus de l'aéroport de Phuket : lequel prendre ?",
-      "intro": "Trois bus publics partent de l'aéroport de Phuket. Le bon dépend de votre destination : les plages de la côte ouest, Phuket Town, ou Patong, Karon et Kata avec l'express.",
+      "intro": "Ce guide présente trois bus publics au départ de l'aéroport de Phuket. Le bon dépend de votre destination : les plages de la côte ouest, Phuket Town, ou Patong, Karon et Kata avec l'express.",
       "tableTitle": "Les trois bus de l'aéroport",
       "colBus": "Bus",
       "colGoes": "Dessert",
@@ -394,7 +396,7 @@
       "faq": [
         {
           "q": "Y a-t-il un bus depuis l'aéroport de Phuket ?",
-          "a": "Oui, trois : le Smart Bus vers les plages de la côte ouest, le 8411 orange vers Phuket Town, et l'Airport Bus Express vers Patong, Karon et Kata."
+          "a": "Oui. Nous en présentons trois : le Smart Bus vers les plages de la côte ouest, le 8411 orange vers Phuket Town, et l'Airport Bus Express vers Patong, Karon et Kata. Il existe aussi une nouvelle ligne, la 8580 vers Rawai, dont nous n'avons pas encore confirmé les horaires."
         },
         {
           "q": "Quel bus de l'aéroport va à Patong ?",
@@ -489,7 +491,7 @@
       "title": "Bus aéroport Phuket–Phuket Town et vieille ville 2026",
       "description": "Aéroport de Phuket–Phuket Town et vieille ville : 8411 orange à {fare}, environ {duration}, puis la Dragon Line gratuite. Horaires aller-retour.",
       "h1": "De l'aéroport de Phuket à Phuket Town et à la vieille ville",
-      "intro": "Le 8411 orange est le seul bus public qui va de l'aéroport à Phuket Town. Il traverse le centre de l'île jusqu'au Bus Terminal 1 en environ {duration}. De là, la Dragon Line gratuite fait le tour de la vieille ville.",
+      "intro": "Le 8411 orange va de l'aéroport à Phuket Town. Il traverse le centre de l'île jusqu'au Bus Terminal 1 en environ {duration}. De là, la Dragon Line gratuite fait le tour de la vieille ville.",
       "other": "Pour Patong, changez au Bus Terminal 1 pour la ligne 2 du Smart Bus ({p4fare}).",
       "faq": [
         {

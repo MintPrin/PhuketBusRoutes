@@ -1,3 +1,4 @@
+import notices from "../data/notices.json";
 import { LANGS, dict, fill, langMeta, urlFor } from "../lib/i18n";
 import { slugOf } from "../lib/pages";
 import { ROUTES, fareText, first, last, inboundStops, passesText, type Route } from "../lib/routes";
@@ -46,6 +47,10 @@ export function GET() {
     `> ${d.home.description} ${d.ui.disclaimer} Data last verified ${verified}.`,
     "",
     "Prices are in Thai baht (฿). Times are the operators' published timetables; traffic can add delays.",
+    "",
+    "## Not listed yet",
+    "",
+    `${fill(d.ui.route8580, { phone: notices.route8580.phone })} Source: ${notices.route8580.source}`,
     "",
     "## Routes",
     "",

@@ -1,0 +1,18 @@
+---
+// Temporary operator notice. Hidden by default and shown by script only before `until`,
+// so offline-saved pages and old builds stop showing it on their own.
+import notices from "../data/notices.json";
+import { dict, type Lang } from "../lib/i18n";
+interface Props { lang: Lang }
+const d = dict(Astro.props.lang);
+const { until, source } = notices.holiday;
+const live = Date.now() < Date.parse(until);
+---
+{live && (
+  <p data-until={until} hidden class="mt-5 max-w-2xl border-l-4 border-vermillion bg-paper-tint px-4 py-3 text-base leading-snug">
+    {d.ui.holidayNotice} <a href={source} target="_blank" rel="noopener" class="underline">{d.ui.sources}</a>
+  </p>
+  <script is:inline>
+    document.querySelectorAll("[data-until]").forEach((el) => { if (Date.now() < Date.parse(el.dataset.until)) el.hidden = false; });
+  </script>
+)}

@@ -3,6 +3,7 @@ import Base from "../../layouts/Base.astro";
 import PageHead from "../PageHead.astro";
 import StopTimes from "../StopTimes.astro";
 import Faq from "../Faq.astro";
+import Unlisted from "../Unlisted.astro";
 import Related from "../Related.astro";
 import { dict, fill, pathFor, type Lang } from "../../lib/i18n";
 import { fareText, first, route } from "../../lib/routes";
@@ -57,6 +58,7 @@ const facts = [
     <p class="mt-3"><a class="u" href={pathFor(lang, p1.slug)}>P1 · {d.routes.P1.name}</a> · <a class="u" href={pathFor(lang, slugOf("airport"))}>{d.nav.airport}</a></p>
   </section>
 
+  {trip === "rawai" && <Unlisted lang={lang} />}
   <Faq lang={lang} faq={c.faq} />
   <Related lang={lang} current={trip} />
 </Base>

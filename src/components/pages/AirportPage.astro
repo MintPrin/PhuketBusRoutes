@@ -2,6 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import PageHead from "../PageHead.astro";
 import Faq from "../Faq.astro";
+import Unlisted from "../Unlisted.astro";
 import Related from "../Related.astro";
 import { dict, fill, pathFor, type Lang } from "../../lib/i18n";
 import { fareText, first, last, route } from "../../lib/routes";
@@ -79,6 +80,7 @@ const dests: { label: string; key: PageKey; ids: string }[] = [
     </div>
   </section>
 
+  <Unlisted lang={lang} />
   <Faq lang={lang} faq={c.faq} />
   <Related lang={lang} current="airport" />
 </Base>

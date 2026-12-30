@@ -62,7 +62,9 @@
     "offlineSaved": "Offline copy saved {date}. Times may have changed since; check again when you're back online.",
     "offlineTooOld": "You're offline, and the saved copy of this page is more than {days} days old, so we won't show times that may be out of date. Connect to see the current timetable.",
     "offlineNone": "You're offline and this page wasn't saved yet. Open the site once while online; after that, every page in your language works offline for {days} days.",
-    "offlineTip": "Works offline: open the site once before you fly."
+    "offlineTip": "Works offline: open the site once before you fly.",
+    "holidayNotice": "Holiday traffic: Phuket Smart Bus says roads are busy from 25 December to 4 January and buses may run late. Allow extra time.",
+    "route8580": "Not listed here yet: bus route 8580, run by the Phuket provincial government, between the airport and Rawai. It started in November, and from 1 January it picks up at the airport's public transport pick-up point. We have not found an official timetable or stop list, so we show no times for it. Information: {phone}."
   },
   "payment": {
     "cash": "Cash",
@@ -115,7 +117,7 @@
   },
   "home": {
     "title": "Phuket Bus Routes & Timetables 2026: Airport Bus, Patong, Old Town",
-    "description": "All 5 Phuket bus routes: Smart Bus, airport bus 8411, Airport Express, Town–Patong and the free Dragon Line. Timetables, stops, fares and where to board.",
+    "description": "5 Phuket bus routes: Smart Bus, airport bus 8411, Airport Express, Town–Patong and the free Dragon Line. Timetables, stops, fares and where to board.",
     "kicker": "A field guide to riding the island",
     "h1a": "Phuket,",
     "h1b": "by bus.",
@@ -345,7 +347,7 @@
       ]
     },
     "map": {
-      "title": "Phuket Bus Map 2026: All 5 Routes and Airport Bus Lines",
+      "title": "Phuket Bus Map 2026: 5 Routes and Airport Bus Lines",
       "description": "A simple map of Phuket's 5 bus routes: Smart Bus, airport bus 8411, Airport Express, Town–Patong and the free Dragon Line. See which bus goes where.",
       "h1": "Phuket bus map",
       "intro": "A simplified map of the five routes. It shows the order of stops and where the lines meet, not the exact roads. Pick a route for the full timetable.",
@@ -379,9 +381,9 @@
     },
     "airport": {
       "title": "Phuket Airport Bus 2026: Which Bus to Patong, Kata, Town",
-      "description": "All 3 buses from Phuket Airport compared: Smart Bus {p1fare}, airport bus 8411 to Phuket Town, Airport Express. Where to board, first and last buses.",
+      "description": "3 buses from Phuket Airport compared: Smart Bus {p1fare}, airport bus 8411 to Phuket Town, Airport Express. Where to board, first and last buses.",
       "h1": "Phuket Airport bus: which one to take",
-      "intro": "Three public buses leave Phuket Airport. Where you are going decides which one: the west-coast beaches, Phuket Town, or Patong, Karon and Kata on the express.",
+      "intro": "This guide covers three public buses from Phuket Airport. Where you are going decides which one: the west-coast beaches, Phuket Town, or Patong, Karon and Kata on the express.",
       "tableTitle": "The three airport buses",
       "colBus": "Bus",
       "colGoes": "Goes to",
@@ -394,7 +396,7 @@
       "faq": [
         {
           "q": "Is there a bus from Phuket Airport?",
-          "a": "Yes, three: the Smart Bus to the west-coast beaches, the orange 8411 to Phuket Town, and the Airport Bus Express to Patong, Karon and Kata."
+          "a": "Yes. We list three: the Smart Bus to the west-coast beaches, the orange 8411 to Phuket Town, and the Airport Bus Express to Patong, Karon and Kata. A newer bus, route 8580 to Rawai, also leaves from the airport; we have not confirmed its timetable."
         },
         {
           "q": "Which airport bus goes to Patong?",
@@ -489,7 +491,7 @@
       "title": "Phuket Airport to Phuket Town & Old Town by Bus 2026",
       "description": "Phuket Airport to Phuket Town and the Old Town by bus: orange 8411 for {fare}, about {duration}, then the free Dragon Line. Times both ways.",
       "h1": "Phuket Airport to Phuket Town and the Old Town",
-      "intro": "The orange 8411 is the only public bus from the airport to Phuket Town. It runs down the middle of the island to Bus Terminal 1 in about {duration}. From there, the free Dragon Line loops the Old Town.",
+      "intro": "The orange 8411 goes from the airport to Phuket Town. It runs down the middle of the island to Bus Terminal 1 in about {duration}. From there, the free Dragon Line loops the Old Town.",
       "other": "For Patong, change at Bus Terminal 1 to Smart Bus Route 2 ({p4fare}).",
       "faq": [
         {

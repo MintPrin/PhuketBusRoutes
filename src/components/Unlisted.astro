@@ -1,0 +1,13 @@
+---
+// A bus we know runs but cannot list: no official timetable or stop list found yet.
+import notices from "../data/notices.json";
+import { dict, fill, type Lang } from "../lib/i18n";
+interface Props { lang: Lang }
+const d = dict(Astro.props.lang);
+const { phone, source } = notices.route8580;
+---
+<section class="wrap pb-8">
+  <p class="max-w-3xl border border-ink/40 bg-paper-tint px-4 py-3 text-base leading-snug">
+    {fill(d.ui.route8580, { phone })} <a href={source} target="_blank" rel="noopener" class="underline">{d.ui.sources}</a>
+  </p>
+</section>

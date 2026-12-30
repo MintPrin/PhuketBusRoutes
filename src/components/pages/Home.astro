@@ -1,4 +1,6 @@
 ---
+import HolidayNotice from "../HolidayNotice.astro";
+import Unlisted from "../Unlisted.astro";
 import Base from "../../layouts/Base.astro";
 import Timetable from "../Timetable.astro";
 import { dict, fill, pathFor, type Lang } from "../../lib/i18n";
@@ -51,6 +53,7 @@ const fareLine = ROUTES.map((r) => `${d.routes[r.id].name} ${fareText(r, lang)}`
           <span class="block italic text-[clamp(3.4rem,11vw,9.5rem)] -mt-2 md:-mt-4">{h.h1b}</span>
         </h1>
         <p class="mt-7 max-w-xl text-ink-soft text-lg leading-snug">{h.lead}</p>
+        <HolidayNotice lang={lang} />
         <div class="mt-8 flex flex-wrap gap-3">
           <a href="#timetables" class="inline-flex items-center gap-2 bg-ink text-paper px-5 py-3 rounded-sm font-mono text-xs uppercase tracking-[0.2em] hover:bg-vermillion">{h.ctaTimetables} <span aria-hidden="true">⟶</span></a>
           <a href={pathFor(lang, slugOf("airport"))} class="inline-flex items-center gap-2 border border-ink px-5 py-3 rounded-sm font-mono text-xs uppercase tracking-[0.2em] hover:bg-ink hover:text-paper">{d.nav.airport}</a>
@@ -176,6 +179,8 @@ const fareLine = ROUTES.map((r) => `${d.routes[r.id].name} ${fareText(r, lang)}`
       ))}
     </div>
   </section>
+
+  <Unlisted lang={lang} />
 
   <!-- About -->
   <section class="bg-paper-deep py-16 md:py-24">

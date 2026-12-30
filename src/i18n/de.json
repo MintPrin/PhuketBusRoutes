@@ -62,7 +62,9 @@
     "offlineSaved": "Offline-Kopie vom {date}. Die Zeiten können sich inzwischen geändert haben; prüf sie noch einmal, wenn du wieder online bist.",
     "offlineTooOld": "Du bist offline, und die gespeicherte Kopie dieser Seite ist älter als {days} Tage. Deshalb zeigen wir keine möglicherweise veralteten Zeiten. Geh online, um den aktuellen Fahrplan zu sehen.",
     "offlineNone": "Du bist offline, und diese Seite wurde noch nicht gespeichert. Öffne die Seite einmal mit Internet; danach funktionieren alle Seiten in deiner Sprache {days} Tage lang offline.",
-    "offlineTip": "Funktioniert offline: Öffne die Seite einmal vor dem Abflug."
+    "offlineTip": "Funktioniert offline: Öffne die Seite einmal vor dem Abflug.",
+    "holidayNotice": "Feiertagsverkehr: Laut Phuket Smart Bus sind die Straßen vom 25. Dezember bis 4. Januar voll, Busse können sich verspäten. Plane mehr Zeit ein.",
+    "route8580": "Hier noch nicht aufgeführt: die Buslinie 8580 der Provinzverwaltung Phuket zwischen Flughafen und Rawai. Sie fährt seit November und hält ab 1. Januar am Flughafen an der Haltestelle für öffentliche Verkehrsmittel. Einen offiziellen Fahrplan oder eine Haltestellenliste haben wir nicht gefunden, deshalb zeigen wir keine Zeiten. Auskunft: {phone}."
   },
   "payment": {
     "cash": "Bargeld",
@@ -115,7 +117,7 @@
   },
   "home": {
     "title": "Phuket Bus Fahrpläne 2026: Flughafenbus, Patong, Altstadt",
-    "description": "Alle 5 Buslinien auf Phuket: Smart Bus, Flughafenbus 8411, Airport Express, Stadt–Patong und die Gratis-Dragon-Line. Fahrpläne, Haltestellen, Preise, Einstieg.",
+    "description": "5 Buslinien auf Phuket: Smart Bus, Flughafenbus 8411, Airport Express, Stadt–Patong und die Gratis-Dragon-Line. Fahrpläne, Haltestellen, Preise, Einstieg.",
     "kicker": "Ein Praxisführer für Busfahrten auf der Insel",
     "h1a": "Phuket,",
     "h1b": "mit dem Bus.",
@@ -345,7 +347,7 @@
       ]
     },
     "map": {
-      "title": "Phuket Buskarte 2026: Alle 5 Linien und Flughafenbusse",
+      "title": "Phuket Buskarte 2026: 5 Linien und Flughafenbusse",
       "description": "Einfache Karte der 5 Buslinien auf Phuket: Smart Bus, Flughafenbus 8411, Airport Express, Stadt–Patong und die Gratis-Dragon-Line. Welcher Bus fährt wohin.",
       "h1": "Buskarte Phuket",
       "intro": "Eine vereinfachte Karte der fünf Linien. Sie zeigt die Reihenfolge der Haltestellen und wo sich die Linien treffen, nicht den genauen Straßenverlauf. Wähl eine Linie für den kompletten Fahrplan.",
@@ -379,9 +381,9 @@
     },
     "airport": {
       "title": "Phuket Flughafen Bus 2026: Patong, Kata, Phuket-Stadt",
-      "description": "Alle 3 Busse ab Flughafen Phuket im Vergleich: Smart Bus {p1fare}, Flughafenbus 8411 nach Phuket-Stadt, Airport Express. Einstieg, erste und letzte Busse.",
+      "description": "3 Busse ab Flughafen Phuket im Vergleich: Smart Bus {p1fare}, Flughafenbus 8411 nach Phuket-Stadt, Airport Express. Einstieg, erste und letzte Busse.",
       "h1": "Flughafenbus Phuket: welchen Bus nehmen?",
-      "intro": "Drei öffentliche Busse fahren am Flughafen Phuket ab. Welcher passt, hängt vom Ziel ab: die Strände an der Westküste, Phuket-Stadt oder mit dem Express nach Patong, Karon und Kata.",
+      "intro": "Dieser Guide behandelt drei öffentliche Busse ab Flughafen Phuket. Welcher passt, hängt vom Ziel ab: die Strände an der Westküste, Phuket-Stadt oder mit dem Express nach Patong, Karon und Kata.",
       "tableTitle": "Die drei Flughafenbusse",
       "colBus": "Bus",
       "colGoes": "Fährt nach",
@@ -394,7 +396,7 @@
       "faq": [
         {
           "q": "Gibt es einen Bus ab Flughafen Phuket?",
-          "a": "Ja, drei: den Smart Bus zu den Stränden an der Westküste, den orangefarbenen 8411 nach Phuket-Stadt und den Airport Bus Express nach Patong, Karon und Kata."
+          "a": "Ja. Wir führen drei auf: den Smart Bus zu den Stränden an der Westküste, den orangefarbenen 8411 nach Phuket-Stadt und den Airport Bus Express nach Patong, Karon und Kata. Außerdem gibt es die neue Linie 8580 nach Rawai; ihren Fahrplan konnten wir noch nicht bestätigen."
         },
         {
           "q": "Welcher Flughafenbus fährt nach Patong?",
@@ -489,7 +491,7 @@
       "title": "Bus Phuket Flughafen nach Phuket-Stadt & Altstadt 2026",
       "description": "Vom Flughafen Phuket nach Phuket-Stadt und in die Altstadt: Bus 8411 für {fare}, ca. {duration}, dann die Gratis-Dragon-Line.",
       "h1": "Vom Flughafen Phuket nach Phuket-Stadt und in die Altstadt",
-      "intro": "Der orangefarbene 8411 ist der einzige öffentliche Bus vom Flughafen nach Phuket-Stadt. Er fährt mitten durch die Insel und erreicht das Bus Terminal 1 in etwa {duration}. Von dort fährt die kostenlose Dragon Line ihre Runde durch die Altstadt.",
+      "intro": "Der orangefarbene 8411 fährt vom Flughafen nach Phuket-Stadt. Er fährt mitten durch die Insel und erreicht das Bus Terminal 1 in etwa {duration}. Von dort fährt die kostenlose Dragon Line ihre Runde durch die Altstadt.",
       "other": "Nach Patong steigst du am Bus Terminal 1 in die Smart Bus Route 2 um ({p4fare}).",
       "faq": [
         {

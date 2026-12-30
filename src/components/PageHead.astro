@@ -1,5 +1,6 @@
 ---
 import { dict, fill, pathFor, type Lang } from "../lib/i18n";
+import HolidayNotice from "./HolidayNotice.astro";
 
 interface Props { lang: Lang; h1: string; intro: string; kicker?: string; checked?: string }
 const { lang, h1, intro, kicker, checked } = Astro.props;
@@ -13,6 +14,7 @@ const d = dict(lang);
     </nav>
     <h1 class="font-display text-[clamp(2.4rem,6.5vw,5.5rem)] leading-[0.95] tracking-tight max-w-5xl">{h1}</h1>
     <p class="mt-6 max-w-2xl text-lg md:text-xl text-ink-soft leading-snug">{intro}</p>
+    <HolidayNotice lang={lang} />
     {checked && <p class="mt-4 label">{fill(d.ui.lastChecked, { date: checked })}</p>}
   </div>
 </section>
