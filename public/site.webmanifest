@@ -2,7 +2,7 @@
 {
   "name": "Phuket Bus Routes",
   "short_name": "PhuketBus",
-  "description": "Complete Phuket bus schedules and route planner",
+  "description": "Phuket bus timetables, stops and fares",
   "icons": [
     {
       "src": "/android-chrome-192x192.png",
@@ -15,8 +15,8 @@
       "type": "image/png"
     }
   ],
-  "theme_color": "#0066CC",
-  "background_color": "#0066CC",
+  "theme_color": "#D3EEF6",
+  "background_color": "#FFF8EA",
   "display": "standalone",
   "start_url": "/"
 }

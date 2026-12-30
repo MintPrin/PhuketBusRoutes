@@ -2,9 +2,9 @@
 var S = document.body.dataset;
 var all = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
 var put = function (el, text) { if (el) { el.textContent = text; el.hidden = !text; } };
-var track = function (name) {
-  // No personal data: the event name only.
-  try { window.gtag && window.gtag("event", name); window.umami && window.umami.track(name); } catch (e) {}
+var track = function (name, umamiToo) {
+  // No personal data: the event name only. Umami has a monthly event cap, so only the driver card goes there.
+  try { window.gtag && window.gtag("event", name); umamiToo && window.umami && window.umami.track(name); } catch (e) {}
 };
 
 function tick() {
@@ -60,7 +60,7 @@ if (dlg && dlg.showModal) {
       dlg.querySelector("[data-d-th]").textContent = b.dataset.driver;
       dlg.querySelector("[data-d-name]").textContent = b.dataset.name;
       dlg.showModal();
-      track("driver_card");
+      track("driver_card", true);
     });
   });
   dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });

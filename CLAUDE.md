@@ -8,7 +8,7 @@ Every route and trip has its own indexable URL. Before October 2026 the site was
 ## Stack
 - **Astro 5** static build (`output: static`, `build.format: file`), no integrations
 - **Tailwind CSS v3** via PostCSS (`tailwind.config.mjs`, `postcss.config.js`)
-- No React, no client framework. Small inline scripts only: nav clock, timetable direction toggle, service worker registration.
+- No React, no client framework, no animation library. One small inline script (`lib/nextbus.mjs` + `lib/client.js`, inlined by `Base.astro`): next departure, Phuket clock, direction tabs, the Thai driver card, language menu. Inline on purpose, so it works on pages saved for offline use.
 - Output: `dist/` (gitignored)
 
 ## Layout
@@ -19,10 +19,12 @@ src/
 ├── lib/
 │   ├── i18n.ts             # LANGS, dict(), fill(), pathFor()/urlFor()
 │   ├── routes.ts           # Route type + helpers (fareText, duration, typicalRide, legRows)
+│   ├── nextbus.mjs         # Pure next-departure logic in Phuket time (UTC+7); tested by `npm test`
+│   ├── client.js           # Page behaviour; reads times from data attributes already in the HTML
 │   ├── content.ts          # pageVars(): every number a page's copy mentions, computed from routes.json
 │   ├── pages.ts            # Page list + slugs
 │   └── seo.ts              # JSON-LD builders (WebPage, BreadcrumbList, FAQPage, BusTrip)
-├── components/             # Nav, Footer, Timetable, StopTimes, Faq, BusMap, Related, PageHead
+├── components/             # Nav, Footer, PageHead, Scene, Timetable, StopTimes, NextBoard, NextBlock, BusArt, Steps, Facts, DriverBtn, Faq, BusMap, Related
 │   └── pages/              # Home, RoutePage, AirportPage, TripPage, TownPage, PatongPage, MapPage
 ├── layouts/Base.astro      # <head>: title, description, canonical, hreflang x8 + x-default, GA4
 └── pages/
@@ -32,6 +34,8 @@ src/
     ├── llms.txt.ts         # /llms.txt for AI assistants, built from routes.json + en.json
     └── sw.js.ts            # Offline service worker, generated per build (see "Offline" below)
 scripts/check-i18n.mjs      # Runs before every build; fails on key/placeholder/number drift
+scripts/check-dist.mjs      # Runs after every build; fails on broken links, missing canonical/hreflang/JSON-LD, missing sw.js/llms.txt/sitemap
+test/nextbus.test.mjs       # `npm test`: next-departure logic, run twice (device in and out of Phuket time)
 scripts/indexnow.mjs        # After a deploy: pings Bing/Yandex/Naver with every sitemap URL (key file in public/)
 scripts/share-cards.py      # Draws public/og/<page-key>.png link-preview cards (Pillow + macOS fonts); run after a route name changes
 public/                     # favicons, robots.txt, site.webmanifest
@@ -47,6 +51,9 @@ Pages: home, 5 route pages, airport hub (`/phuket-airport-bus`), trip pages (`/p
 - Never invent a time, fare or stop. If a fact is unverified, flag it (see P3 `fareUnconfirmed` and its `noteOut`/`noteIn`) instead of guessing. Temporary notices and buses we know of but cannot list live in `src/data/notices.json`.
 - Operator Facebook pages are the real source; official sites lag (P3's site now redirects to ads). The P1 `stopTimes` matrix is transcribed from the operator's "Start 16 January 2026" timetable images.
 - After a data check, update `lastVerified` on the route.
+- Next departure: computed in the browser from `data-times` in the HTML, always in Phuket time, never from the device time zone. Lists that feed it must be confirmed times: a direction flagged `inboundUnverified` and frequency-only routes (Dragon Line) get no countdown. Labels say "next departure" and "scheduled", never "live". After the last bus the page shows the first bus tomorrow.
+- Bus drawings: colours come from `livery` in `routes.json`, which must name its source. A route without `livery` gets a dashed outline and no colour word (P4, P5 today).
+- The site's P1–P5 codes are internal. Do not show them to visitors, except "P3", which is painted on the Express bus.
 
 ## Offline (service worker)
 Travellers often land without data, so `/sw.js` saves every page of the visitor's language on their first online visit. Guards against showing an old timetable:
@@ -72,7 +79,8 @@ Travellers often land without data, so `/sw.js` saves every page of the visitor'
 ```bash
 npm install
 npm run dev          # Astro dev server
-npm run build        # i18n check + astro build → dist/
+npm run build        # i18n check + astro build → dist/ + check of the built pages
+npm test             # next-departure tests
 npm run preview      # Serve dist/ locally
 npm run check:i18n   # Translation drift check only
 npm run indexnow     # After deploy to main: notify Bing/Yandex/Naver of all URLs
@@ -86,9 +94,12 @@ npm run indexnow     # After deploy to main: notify Bing/Yandex/Naver of all URL
 ## History
 - 2025: Replit Express + Vite app; `replit.md` kept as backstory
 - 2026-05-11: moved to Vercel as a static React SPA
+- 2026-12-31: redesign (bright cut-paper look, destination tiles, next departure, bus drawings, Thai driver card, boarding steps); real icon files replaced text placeholders. Last commit before it: `b184c80`
 - 2026-10-15: `/th` had returned 404 since the Vercel move (rewrite never matched under `cleanUrls`); fixed, then rebuilt in Astro with per-route pages and 8 languages
 
 ## Workflow preferences (from owner)
 - Simple, direct language
 - Ask before adding new external deps or reintroducing a backend
 - Mobile-first design preserved
+- Interaction events: only `driver_card` (GA4 + Umami) and `direction` (GA4). Umami's free plan caps events across all of the owner's sites, so add none without asking. No personal data in events.
+- Design tokens live in `tailwind.config.mjs` and `src/styles/global.css`: text never below 15px, tap targets 44px, motion only under `motion-safe`.

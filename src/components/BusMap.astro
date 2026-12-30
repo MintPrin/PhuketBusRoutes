@@ -52,11 +52,11 @@ const color = (id: Route["id"]) => route(id).color;
     <title id="busmap-title">{m.h1}</title>
     <text x="34" y="800" class="fill-ink/25" font-size="22" font-style="italic" transform="rotate(-90 34 800)">{m.sea}</text>
     {LINES.map((l) => (
-      <a href={pathFor(lang, route(l.id).slug)}>
+      <a href={pathFor(lang, route(l.id).slug)} aria-label={d.routes[l.id].name}>
         <path d={path(l.via, l.dx)} fill="none" stroke={color(l.id)} stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
       </a>
     ))}
-    <a href={pathFor(lang, route("P5").slug)}>
+    <a href={pathFor(lang, route("P5").slug)} aria-label={d.routes.P5.name}>
       <circle cx={P.oldtown[0]} cy={P.oldtown[1]} r="22" fill="none" stroke={color("P5")} stroke-width="6" />
       <text x={P.oldtown[0] + 32} y={P.oldtown[1] + 6} font-size="17" class="fill-ink">{m.oldTown}</text>
     </a>
