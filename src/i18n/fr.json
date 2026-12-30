@@ -86,8 +86,7 @@
       "nickname": "la ligne de la ville",
       "summary": "Aéroport → monument des Héroïnes → Central Phuket → Phuket Town → gare routière (Bus Terminal 1)",
       "boarding": "À la sortie du terminal domestique, sur la gauche. Depuis les arrivées internationales, rejoignez à pied le côté domestique.",
-      "noteOut": "Ce bus ne va ni à Patong, ni à Karon, ni à Kata.",
-      "lastBusConflict": "Les horaires de l'exploitant indiquent un bus à 22:30 depuis l'aéroport, mais sa propre FAQ dit que le dernier part à 21:30. Si vous atterrissez tard, ne comptez pas sur celui de 22:30."
+      "noteOut": "Ce bus ne va ni à Patong, ni à Karon, ni à Kata."
     },
     "P3": {
       "name": "Airport Bus Express",
@@ -391,7 +390,7 @@
       "colHours": "Départs de l'aéroport",
       "colBoard": "Où monter",
       "lateTitle": "Vous atterrissez tard ?",
-      "lateText": "Le dernier Smart Bus part de l'aéroport à {p1last}, le dernier 8411 à {p2last} (sa propre FAQ indique 21:30) et le dernier Airport Express à {p3last}. Ensuite, il n'y a plus aucun bus public : il vous faudra un taxi ou une application de VTC.",
+      "lateText": "Le dernier Smart Bus part de l'aéroport à {p1last}, le dernier 8411 à {p2last} et le dernier Airport Express à {p3last}. Ensuite, il n'y a plus aucun bus public : il vous faudra un taxi ou une application de VTC.",
       "destTitle": "Où allez-vous ?",
       "faq": [
         {

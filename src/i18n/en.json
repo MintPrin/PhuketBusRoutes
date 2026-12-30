@@ -86,8 +86,7 @@
       "nickname": "the town line",
       "summary": "Airport → Heroines Monument → Central Phuket → Phuket Town → Bus Terminal 1",
       "boarding": "Outside the domestic terminal exit, on the left. From international arrivals, walk over to the domestic side.",
-      "noteOut": "This bus does not go to Patong, Karon or Kata.",
-      "lastBusConflict": "The operator's timetable shows a 22:30 bus from the airport, but its own FAQ says the last one leaves at 21:30. If you land late, don't count on the 22:30."
+      "noteOut": "This bus does not go to Patong, Karon or Kata."
     },
     "P3": {
       "name": "Airport Bus Express",
@@ -391,7 +390,7 @@
       "colHours": "Leaves the airport",
       "colBoard": "Where to board",
       "lateTitle": "Landing late?",
-      "lateText": "The last Smart Bus leaves the airport at {p1last}, the last 8411 at {p2last} (its own FAQ says 21:30) and the last Airport Express at {p3last}. After that there is no public bus; you will need a taxi or a ride-hailing app.",
+      "lateText": "The last Smart Bus leaves the airport at {p1last}, the last 8411 at {p2last} and the last Airport Express at {p3last}. After that there is no public bus; you will need a taxi or a ride-hailing app.",
       "destTitle": "Where are you going?",
       "faq": [
         {

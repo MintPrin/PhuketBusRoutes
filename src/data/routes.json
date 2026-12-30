@@ -964,8 +964,9 @@
   },
   "routeNumber": "Route 8411",
   "operator": "Phuket Mahanakorn Co., Ltd. (Airport Bus Phuket 8411)",
-  "lastVerified": "2026-10-15",
+  "lastVerified": "2026-12-31",
   "sources": [
+   "https://www.facebook.com/photo?fbid=1600986635394393",
    "https://www.airportbusphuket.com/time-table/",
    "https://www.airportbusphuket.com/price-table/",
    "https://www.airportbusphuket.com/faqs/",
@@ -993,10 +994,7 @@
     "Phuket Bus Terminal 1": 75
    }
   },
-  "airport": true,
-  "flags": [
-   "lastBusConflict"
-  ]
+  "airport": true
  },
  {
   "id": "P3",

@@ -86,8 +86,7 @@
       "nickname": "die Stadtlinie",
       "summary": "Flughafen → Heldinnendenkmal → Central Phuket → Phuket-Stadt → Bus Terminal 1",
       "boarding": "Vor dem Ausgang des Inlandsterminals, auf der linken Seite. Von der internationalen Ankunft gehst du rüber zur Inlandsseite.",
-      "noteOut": "Dieser Bus fährt nicht nach Patong, Karon oder Kata.",
-      "lastBusConflict": "Im Fahrplan des Betreibers steht ein Bus um 22:30 ab Flughafen, laut seinen eigenen FAQ fährt der letzte aber um 21:30. Wenn du spät landest, verlass dich nicht auf den Bus um 22:30."
+      "noteOut": "Dieser Bus fährt nicht nach Patong, Karon oder Kata."
     },
     "P3": {
       "name": "Airport Bus Express",
@@ -391,7 +390,7 @@
       "colHours": "Abfahrt Flughafen",
       "colBoard": "Wo einsteigen",
       "lateTitle": "Späte Landung?",
-      "lateText": "Der letzte Smart Bus fährt um {p1last} ab Flughafen, der letzte 8411 um {p2last} (laut den eigenen FAQ des Betreibers um 21:30) und der letzte Airport Express um {p3last}. Danach fährt kein öffentlicher Bus mehr; du brauchst ein Taxi oder eine Fahrdienst-App.",
+      "lateText": "Der letzte Smart Bus fährt um {p1last} ab Flughafen, der letzte 8411 um {p2last} und der letzte Airport Express um {p3last}. Danach fährt kein öffentlicher Bus mehr; du brauchst ein Taxi oder eine Fahrdienst-App.",
       "destTitle": "Wohin möchtest du?",
       "faq": [
         {
