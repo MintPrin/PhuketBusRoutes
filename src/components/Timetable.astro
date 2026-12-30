@@ -25,7 +25,10 @@ const dirLabel = (k: "outbound" | "inbound") =>
   viaAirport ? (k === "outbound" ? d.ui.fromAirport : d.ui.toAirport) : fill(d.ui.toPlace, { place: endName(k) });
 const noteFor = (k: "outbound" | "inbound") => (k === "outbound" ? rt.noteOut : rt.noteIn) ?? (dirs.length ? undefined : rt.note);
 // Times we could not re-confirm never drive a "next bus" answer.
-const liveOk = (k: "outbound" | "inbound") => !(k === "inbound" && r.flags?.includes("inboundUnverified"));
+// Neither do lists that miss runs starting further down the line (Smart Bus early runs from Kata Palm):
+// "first bus 06:45" would hide the 05:20. Those pages show the full stop-time table instead.
+const liveOk = (k: "outbound" | "inbound") =>
+  !(k === "inbound" && r.flags?.includes("inboundUnverified")) && !r.stopTimes?.[k].rows.some((row) => !row[0]);
 ---
 <article id={r.id} data-route={r.id} class="card overflow-hidden scroll-mt-6">
   <header class="px-4 md:px-7 py-4 flex items-center gap-4 flex-wrap" style={`background:${r.color};color:${onColor(r)}`}>
@@ -99,7 +102,7 @@ const liveOk = (k: "outbound" | "inbound") => !(k === "inbound" && r.flags?.incl
               </li>
             ))}
           </ol>
-          <p class="mt-3 text-[0.9375rem] text-ink-soft">{d.ui.tapStop}{lang !== "th" && <span data-js> {d.ui.driverHint}</span>}</p>
+          <p class="mt-3 text-[0.9375rem] text-ink-soft">{d.ui.tapStop}{lang !== "th" && <span hidden data-driver-hint> {d.ui.driverHint}</span>}</p>
         </div>
       </div>
     );

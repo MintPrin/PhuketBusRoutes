@@ -40,14 +40,14 @@ const fareLine = ROUTES.map((r) => `${d.routes[r.id].name} ${fareText(r, lang)}`
   <section class="relative bg-paper-deep overflow-hidden">
     <Scene />
     <div class="wrap relative pt-3 pb-20 md:pb-28">
-      <h1 class="font-display text-[clamp(3rem,9vw,6rem)] leading-[1] max-w-[11ch]">{h.h1a} <span class="italic">{h.h1b}</span></h1>
-      <p class="mt-3 inline-flex items-center gap-2 bg-white rounded-full shadow-cut-sm px-3 py-1" data-live><span class="w-2.5 h-2.5 rounded-full bg-[#1E8E5A] motion-safe:animate-pulse-ring"></span><b data-clock class="tabular-nums">--:--</b> {d.ui.phuketTime}</p>
+      <h1 class="font-display text-[clamp(2.8rem,9vw,6rem)] leading-[1]"><span class="block">{h.h1a}</span> <span class="block italic">{h.h1b}</span></h1>
+      <p class="mt-3 inline-flex items-center gap-2 bg-white rounded-full shadow-cut-sm px-3 py-1" data-live><span class="w-2.5 h-2.5 rounded-full bg-[#1E8E5A]"></span><b data-clock class="tabular-nums">--:--</b> {d.ui.phuketTime}</p>
     </div>
   </section>
 
   <section class="wrap pt-2 pb-10">
     <h2 class="h2 mt-2 mb-1">{d.ui.whereTo}</h2>
-    <p class="text-ink-soft mb-4">{d.ui.pickPlace}</p>
+    <p class="text-ink-soft mb-4">{d.ui.pickPlace} {d.ui.scheduled}</p>
     <ul class="grid grid-cols-2 lg:grid-cols-4 gap-3">
       {trips.map((t, i) => (
         <li class="motion-safe:animate-rise-in" style={`animation-delay:${i * 40}ms`}>

@@ -15,10 +15,10 @@ const d = dict(lang);
 const st = r.stopTimes![dir];
 const cols = st.stops.map((s, i) => ({ s, i })).filter(({ s }) => !only || only.includes(s));
 const rows = st.rows.filter((row) => cols.every(({ i }) => !only || row[i]));
-// The first column drives "next": rows without a time there are skipped by the script.
-const lead = cols[0].i;
+// Each row counts from its first timed stop, so runs that start further down the line can also be "next".
+const start = (row: (string | null)[]) => cols.map(({ i }) => row[i]).find(Boolean) ?? undefined;
 ---
-<figure class="my-8" data-times={rows.map((row) => row[lead]).filter(Boolean).join(" ")}>
+<figure class="my-8" data-times={rows.map(start).filter(Boolean).join(" ")}>
   <figcaption class="mb-3">
     <h3 class="text-xl md:text-2xl font-extrabold">{title}</h3>
     <span class="text-[0.9375rem] text-ink-soft">{d.ui.stopTimesNote}</span>
@@ -34,7 +34,7 @@ const lead = cols[0].i;
       </thead>
       <tbody>
         {rows.map((row) => (
-          <tr class="border-t border-ink/15" data-t={row[lead] ?? undefined}>
+          <tr class="border-t border-ink/15" data-t={start(row)}>
             {cols.map(({ i }, c) => (
               <td class:list={["px-3 py-2", c === 0 && "font-bold"]}>{row[i] ?? "—"}</td>
             ))}

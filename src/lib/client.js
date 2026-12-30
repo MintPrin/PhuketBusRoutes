@@ -19,7 +19,7 @@ function tick() {
     var arrs = (el.dataset.arrs || "").split(" ");
     put(q("label"), nb.tomorrow ? S.sTomorrow : S.sNext);
     put(q("time"), nb.time);
-    put(q("in"), nb.ended ? "" : nb.wait === 0 ? S.sNow : S.sIn.replace("{n}", nb.wait));
+    put(q("in"), nb.ended ? "" : nb.wait === 0 ? S.sNow : nb.wait > 90 ? "" : S.sIn.replace("{n}", nb.wait));
     put(q("then"), nb.ended ? "" : times.slice(nb.index + 1, nb.index + 3).join(" · "));
     put(q("arr"), arrs[nb.index] || "");
     all("[data-n=thenrow],[data-n=arrrow]", el).forEach(function (row) {
@@ -30,9 +30,10 @@ function tick() {
   });
   // "Leaves next" lists: soonest departure first.
   all("[data-board]").forEach(function (board) {
-    all(":scope > [data-times]", board)
-      .sort(function (a, b) { return a._wait - b._wait; })
-      .forEach(function (row) { board.appendChild(row); });
+    var rows = all(":scope > [data-times]", board);
+    var sorted = rows.slice().sort(function (a, b) { return a._wait - b._wait; });
+    // Only touch the page when the order really changes: moving a card drops keyboard focus.
+    if (sorted.some(function (row, i) { return row !== rows[i]; })) sorted.forEach(function (row) { board.appendChild(row); });
   });
 }
 tick();
@@ -54,8 +55,8 @@ all("[data-route]").forEach(function (card) {
 // "Show the driver": the stop name in Thai, large.
 var dlg = document.getElementById("driver");
 if (dlg && dlg.showModal) {
+  all("[data-driver],[data-driver-hint]").forEach(function (b) { b.hidden = false; });
   all("[data-driver]").forEach(function (b) {
-    b.hidden = false;
     b.addEventListener("click", function () {
       dlg.querySelector("[data-d-th]").textContent = b.dataset.driver;
       dlg.querySelector("[data-d-name]").textContent = b.dataset.name;

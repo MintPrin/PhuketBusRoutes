@@ -7,7 +7,7 @@ interface Props { lang: Lang; current: PageKey }
 const { lang, current } = Astro.props;
 const d = dict(lang);
 const items = [
-  ...ROUTES.map((r) => ({ key: r.id as PageKey, href: pathFor(lang, r.slug), label: `${r.id} · ${d.routes[r.id].name}`, color: r.color })),
+  ...ROUTES.map((r) => ({ key: r.id as PageKey, href: pathFor(lang, r.slug), label: d.routes[r.id].name, color: r.color })),
   { key: "airport" as PageKey, href: pathFor(lang, slugOf("airport")), label: d.nav.airport, color: "#0E1733" },
   { key: "patong" as PageKey, href: pathFor(lang, slugOf("patong")), label: d.home.tripAirportPatong, color: "#0E1733" },
   { key: "kataKaron" as PageKey, href: pathFor(lang, slugOf("kataKaron")), label: d.home.tripAirportKata, color: "#0E1733" },

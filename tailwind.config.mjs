@@ -25,13 +25,11 @@ export default {
         riseIn: { "0%": { transform: "translateY(14px)", opacity: "0" }, "100%": { transform: "none", opacity: "1" } },
         bob: { "0%,100%": { transform: "translateY(0)" }, "50%": { transform: "translateY(-3px)" } },
         drift: { "0%": { transform: "translateX(0)" }, "100%": { transform: "translateX(-120px)" } },
-        pulseRing: { "0%": { boxShadow: "0 0 0 0 rgba(30,142,90,.55)" }, "100%": { boxShadow: "0 0 0 9px rgba(30,142,90,0)" } },
       },
       animation: {
         "rise-in": "riseIn .5s cubic-bezier(.2,.7,.2,1) both",
         bob: "bob 2.4s ease-in-out infinite",
         drift: "drift 9s linear infinite",
-        "pulse-ring": "pulseRing 1.8s ease-out infinite",
       },
     },
   },

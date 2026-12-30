@@ -99,7 +99,7 @@
       "liveGps": "Suivez la position du bus en temps réel dans l'appli ViaBus.",
       "livery": "Bus bleu clair et blanc",
       "steps": [
-        "Marchez jusqu'au terminal domestique et sortez par la porte 3.",
+        "Marchez jusqu'au terminal domestique et sortez par la sortie 3.",
         "Tournez à gauche et cherchez le panneau de bus bleu en face du Café Amazon."
       ]
     },
@@ -126,7 +126,7 @@
       "websiteDown": "L'ancien site de l'exploitant ne fonctionne plus. Sa page Facebook est active (dernière publication en décembre 2026) et c'est là qu'il publie ses horaires.",
       "livery": "Bus blanc marqué P3",
       "steps": [
-        "Sortez par la porte 3 et tournez à gauche.",
+        "Prenez la sortie 3 et tournez à gauche.",
         "Le bus attend sur le parking des bus de l'aéroport, à côté de la rampe."
       ],
       "fareShort": "Le tarif varie selon l'arrêt. Demandez avant de monter."
