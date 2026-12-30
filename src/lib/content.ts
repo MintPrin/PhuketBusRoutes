@@ -76,6 +76,31 @@ export function pageVars(key: PageKey, lang: Lang): Vars {
         inFirst: firstBangla[bangla]!,
         inFirstArr: firstBangla[inRows.stops.indexOf(AIRPORT)]!,
       };
+    case "about":
+      return { ...shared, checked: [p1, p2, p3, p4, p5].map((r) => r.lastVerified).sort().at(-1)! };
+    case "toAirport":
+    case "lastBus": {
+      // Times at one stop of the Smart Bus toward the airport, straight from the operator's matrix.
+      const at = (stop: string) => inRows.rows.map((row) => row[inRows.stops.indexOf(stop)]).filter(Boolean) as string[];
+      const outRows = p1.stopTimes!.outbound;
+      return {
+        ...shared,
+        p2fare: fareText(p2, lang),
+        patongIn: ride(P1_PATONG_IN, AIRPORT, "inbound"),
+        rawaiIn: ride("Rawai Beach", AIRPORT, "inbound"),
+        patongFirst: at(P1_PATONG_IN)[0],
+        patongLast: at(P1_PATONG_IN).at(-1)!,
+        patongLastArr: at(AIRPORT).at(-1)!,
+        kataFirst: at("Kata Palm")[0],
+        rawaiFirst: at("Rawai Beach")[0],
+        rawaiLast: at("Rawai Beach").at(-1)!,
+        townFirst: first(p2, "inbound"),
+        townLast: last(p2, "inbound"),
+        p4inLast: last(p4, "inbound"),
+        p4outLast: last(p4, "outbound"),
+        p1lastRawai: outRows.rows.at(-1)![outRows.stops.indexOf("Rawai Beach")]!,
+      };
+    }
     default:
       if (!isTripKey(key)) return shared;
       return { ...shared, ...tripVars(key, lang) };

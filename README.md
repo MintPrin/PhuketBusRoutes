@@ -28,6 +28,7 @@ npm run dev
 - [Astro](https://astro.build) static site, Tailwind CSS, no client framework
 - Facts in `src/data/routes.json`, copy in `src/i18n/<lang>.json`
 - Each page shows the next scheduled departure in Phuket time, worked out in the browser from the timetable already in the page. Scheduled times only, no live tracking
+- Home page: pick a direction and a place, get the bus, next time and stops in place; the tiles are plain links when scripts are off
 - Works with JavaScript off and offline (service worker saves the visitor's language)
 - Languages: English, Thai, Russian, Simplified Chinese, Korean, Japanese, German, French
 

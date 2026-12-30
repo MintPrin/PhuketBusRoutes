@@ -42,11 +42,9 @@ const facts = [
   description={c.description}
   jsonld={[webPageLd(lang, slug, c.title, c.description, p1.lastVerified), breadcrumbLd(lang, slug, c.h1), faqLd(c.faq)]}
 >
-  <PageHead lang={lang} h1={c.h1} intro={c.intro} checked={p1.lastVerified} />
-
-  <section class="wrap pb-10">
+  <PageHead lang={lang} h1={c.h1} intro={c.intro} checked={p1.lastVerified}>
     <NextBoard lang={lang} rows={rows} title={d.ui.leavingAirport} />
-  </section>
+  </PageHead>
 
   {cfg.to.length > 1 && (
     <section class="wrap pb-10">

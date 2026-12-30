@@ -1,17 +1,24 @@
 ---
-// Temporary operator notice. Hidden by default and shown by script only before `until`,
-// so offline-saved pages and old builds stop showing it on their own.
+// Temporary operator notice, one compact line that opens. Hidden by default and shown by script only
+// before `until`, so offline-saved pages and old builds stop showing it on their own.
 import notices from "../data/notices.json";
 import { dict, type Lang } from "../lib/i18n";
 interface Props { lang: Lang }
 const d = dict(Astro.props.lang);
 const { until, source } = notices.holiday;
 const live = Date.now() < Date.parse(until);
+// Every language writes the notice as "Title: details".
+const [, head, rest] = d.ui.holidayNotice.match(/^(.*?)\s*[:：]\s*(.*)$/s) ?? [, d.ui.holidayNotice, ""];
 ---
 {live && (
-  <p data-until={until} hidden class="mt-4 max-w-2xl note-warn">
-    {d.ui.holidayNotice}{" "}<a href={source} target="_blank" rel="noopener" class="underline">{d.ui.sources}</a>
-  </p>
+  <details data-until={until} hidden class="group max-w-2xl bg-warn rounded-[14px] text-[0.9375rem] leading-snug">
+    <summary class="list-none cursor-pointer flex items-center gap-2 min-h-[44px] px-4 font-bold">
+      <span aria-hidden="true" class="grid place-items-center w-6 h-6 rounded-full bg-ink text-white text-[0.9375rem] font-extrabold">!</span>
+      <span class="flex-1">{head}</span>
+      <span aria-hidden="true" class="text-xl group-open:rotate-45 motion-safe:transition-transform">+</span>
+    </summary>
+    <p class="px-4 pb-3">{rest}{" "}<a href={source} target="_blank" rel="noopener" class="underline">{d.ui.sources}</a></p>
+  </details>
   <script is:inline>
     document.querySelectorAll("[data-until]").forEach((el) => { if (Date.now() < Date.parse(el.dataset.until)) el.hidden = false; });
   </script>

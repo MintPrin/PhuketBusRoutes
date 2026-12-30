@@ -38,6 +38,9 @@ CARDS = {
     "kamalaSurin": (H_["tripAirportKamala"], TRIP, routes["P1"]["color"], "P1"),
     "town": (H_["tripAirportTown"], "Airport bus 8411, then the free Dragon Line", routes["P2"]["color"], "P2"),
     "map": ("Phuket bus map", "5 routes on one simple map", INK, "MAP"),
+    "toAirport": ("Bus to Phuket Airport", "From Patong, Kata, Rawai and Phuket Town", INK, "HKT"),
+    "lastBus": ("Last bus in Phuket", "When each route stops for the night", INK, "P1–P5"),
+    "about": ("About this guide", "Where the timetables come from and how they are checked", INK, "P1–P5"),
 }
 
 

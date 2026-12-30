@@ -8,7 +8,7 @@ Every route and trip has its own indexable URL. Before October 2026 the site was
 ## Stack
 - **Astro 5** static build (`output: static`, `build.format: file`), no integrations
 - **Tailwind CSS v3** via PostCSS (`tailwind.config.mjs`, `postcss.config.js`)
-- No React, no client framework, no animation library. One small inline script (`lib/nextbus.mjs` + `lib/client.js`, inlined by `Base.astro`): next departure, Phuket clock, direction tabs, the Thai driver card, language menu. Inline on purpose, so it works on pages saved for offline use.
+- No React, no client framework, no animation library. One small inline script (`lib/nextbus.mjs` + `lib/client.js`, inlined by `Base.astro`): next departure, Phuket clock, direction tabs, the home place picker, the Thai driver card, language menu. Inline on purpose, so it works on pages saved for offline use.
 - Output: `dist/` (gitignored)
 
 ## Layout
@@ -24,11 +24,11 @@ src/
 │   ├── content.ts          # pageVars(): every number a page's copy mentions, computed from routes.json
 │   ├── pages.ts            # Page list + slugs
 │   └── seo.ts              # JSON-LD builders (WebPage, BreadcrumbList, FAQPage, BusTrip)
-├── components/             # Nav, Footer, PageHead, Scene, Timetable, StopTimes, NextBoard, NextBlock, BusArt, Steps, Facts, DriverBtn, Faq, BusMap, Related
-│   └── pages/              # Home, RoutePage, AirportPage, TripPage, TownPage, PatongPage, MapPage
+├── components/             # Nav, Footer, PageHead, Scene, HomePicker, HolidayNotice, Timetable, StopTimes, NextBoard, NextBlock, BusArt, Steps, Facts, DriverBtn, Faq, BusMap, Related
+│   └── pages/              # Home, RoutePage, AirportPage, TripPage, TownPage, PatongPage, MapPage, ExtraPage (to-airport, last-bus, about)
 ├── layouts/Base.astro      # <head>: title, description, canonical, hreflang x8 + x-default, GA4
 └── pages/
-    ├── [...path].astro     # Generates every language × page (13 pages × 8 = 104)
+    ├── [...path].astro     # Generates every language × page (16 pages × 8 = 128)
     ├── 404.astro
     ├── sitemap.xml.ts      # Sitemap with hreflang alternates
     ├── llms.txt.ts         # /llms.txt for AI assistants, built from routes.json + en.json
@@ -44,7 +44,7 @@ vercel.json                 # framework astro, cleanUrls, host redirects
 
 URLs: English at `/`, `/phuket-smart-bus`; other languages prefixed: `/th`, `/th/phuket-smart-bus`.
 
-Pages: home, 5 route pages, airport hub (`/phuket-airport-bus`), trip pages (`/patong-bus`, `/airport-to-kata-karon`, `/airport-to-rawai`, `/airport-to-kamala-surin`, `/airport-to-phuket-town`), bus map. Smart Bus trip pages read arrival times from the P1 `stopTimes` matrix via `TRIPS` in `lib/pages.ts`.
+Pages: home, 5 route pages, airport hub (`/phuket-airport-bus`), trip pages (`/patong-bus`, `/airport-to-kata-karon`, `/airport-to-rawai`, `/airport-to-kamala-surin`, `/airport-to-phuket-town`), bus map, `/bus-to-phuket-airport`, `/last-bus-phuket`, `/about`. Smart Bus trip pages read arrival times from the P1 `stopTimes` matrix via `TRIPS` in `lib/pages.ts`.
 
 ## Data rules (accuracy is the product)
 - Facts live only in `src/data/routes.json`. Copy pulls numbers in through `{placeholders}` filled by `lib/content.ts`, so a timetable change updates all 8 languages at once.
@@ -52,6 +52,8 @@ Pages: home, 5 route pages, airport hub (`/phuket-airport-bus`), trip pages (`/p
 - Operator Facebook pages are the real source; official sites lag (P3's site now redirects to ads). The P1 `stopTimes` matrix is transcribed from the operator's "Start 16 January 2026" timetable images.
 - After a data check, update `lastVerified` on the route.
 - Next departure: computed in the browser from `data-times` in the HTML, always in Phuket time, never from the device time zone. Lists that feed it must be confirmed times: a direction flagged `inboundUnverified` and frequency-only routes (Dragon Line) get no countdown. Labels say "next departure" and "scheduled", never "live". After the last bus the page shows the first bus tomorrow.
+- Home picker (`HomePicker.astro`): tiles are real links to trip pages; with scripts they open an answer already in the HTML. Every answer is built from `routes.json` (Smart Bus legs from the `stopTimes` matrix). Unverified directions show their note and no countdown.
+- Page order on every page: heading, next departure with boarding and fare, the one-line notice, then the intro (`PageHead` default slot).
 - Bus drawings: colours come from `livery` in `routes.json`, which must name its source. A route without `livery` gets a dashed outline and no colour word (P4, P5 today).
 - The site's P1–P5 codes are internal. Do not show them to visitors, except "P3", which is painted on the Express bus.
 
@@ -95,11 +97,12 @@ npm run indexnow     # After deploy to main: notify Bing/Yandex/Naver of all URL
 - 2025: Replit Express + Vite app; `replit.md` kept as backstory
 - 2026-05-11: moved to Vercel as a static React SPA
 - 2026-12-31: redesign (bright cut-paper look, destination tiles, next departure, bus drawings, Thai driver card, boarding steps); real icon files replaced text placeholders. Last commit before it: `b184c80`
+- 2026-12-31 (later the same day): home place picker with directions and in-place answers, next departure first on every page, hero scene redrawn, three new pages (to the airport, last bus, about). Commit before this round: `baafdae`
 - 2026-10-15: `/th` had returned 404 since the Vercel move (rewrite never matched under `cleanUrls`); fixed, then rebuilt in Astro with per-route pages and 8 languages
 
 ## Workflow preferences (from owner)
 - Simple, direct language
 - Ask before adding new external deps or reintroducing a backend
 - Mobile-first design preserved
-- Interaction events: only `driver_card` (GA4 + Umami) and `direction` (GA4). Umami's free plan caps events across all of the owner's sites, so add none without asking. No personal data in events.
+- Interaction events: only `driver_card` and `place_pick` (GA4 + Umami) and `direction` (GA4). Umami's free plan caps events across all of the owner's sites, so add none without asking. No personal data in events.
 - Design tokens live in `tailwind.config.mjs` and `src/styles/global.css`: text never below 15px, tap targets 44px, motion only under `motion-safe`.

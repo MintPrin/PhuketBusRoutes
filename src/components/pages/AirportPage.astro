@@ -38,7 +38,9 @@ const dests: { label: string; key: PageKey; ids: string }[] = [
   description={c.description}
   jsonld={[webPageLd(lang, slug, c.title, c.description, modified), breadcrumbLd(lang, slug, c.h1), faqLd(c.faq)]}
 >
-  <PageHead lang={lang} h1={c.h1} intro={c.intro} checked={modified} />
+  <PageHead lang={lang} h1={c.h1} intro={c.intro} checked={modified}>
+    <NextBoard lang={lang} rows={buses.map((r) => ({ route: r, times: r.schedules.outbound!.times }))} title={d.ui.leavingAirport} />
+  </PageHead>
 
   <section class="wrap pb-10">
     <h2 class="h2 mb-4">{c.destTitle}</h2>
@@ -50,10 +52,6 @@ const dests: { label: string; key: PageKey; ids: string }[] = [
         </a></li>
       ))}
     </ul>
-  </section>
-
-  <section class="wrap pb-10">
-    <NextBoard lang={lang} rows={buses.map((r) => ({ route: r, times: r.schedules.outbound!.times }))} title={d.ui.leavingAirport} />
   </section>
 
   <section class="wrap pb-10">

@@ -12,7 +12,10 @@
     "patong": "Patong",
     "language": "Language",
     "home": "Home",
-    "airport": "Airport bus"
+    "airport": "Airport bus",
+    "about": "About",
+    "toAirport": "To the airport",
+    "lastBus": "Last bus"
   },
   "ui": {
     "route": "Route",
@@ -80,7 +83,9 @@
     "driverHint": "Tap “ไทย” beside a stop to show its name in Thai to the driver.",
     "driverExplain": "The card says in Thai: “I would like to get off at this stop. Please tell me when we get there. Thank you.”",
     "close": "Close",
-    "allTimes": "All departures"
+    "allTimes": "All departures",
+    "fromTown": "From Phuket Town",
+    "fullPage": "All times and stops"
   },
   "payment": {
     "cash": "Cash",
@@ -197,7 +202,8 @@
     "patong": "Patong",
     "karon": "Karon",
     "kata": "Kata",
-    "rawai": "Rawai"
+    "rawai": "Rawai",
+    "airport": "Airport"
   },
   "pages": {
     "P1": {
@@ -528,6 +534,85 @@
         {
           "q": "Is there a later bus if I land at night?",
           "a": "No. The Smart Bus runs later ({p1last}), but it goes to the west-coast beaches, not to town."
+        }
+      ]
+    },
+    "about": {
+      "title": "About Phuket Bus Routes: How We Check Timetables",
+      "description": "Who is behind Phuket Bus Routes, where each timetable comes from, when it was last checked and what \"unconfirmed\" means on this site.",
+      "h1": "About this guide and how we check it",
+      "intro": "Phuket Bus Routes is an independent guide, not run by any bus company. Every time, fare and stop comes from the operators' own timetables and Facebook pages, and each page shows the date it was last checked.",
+      "methodTitle": "How we check",
+      "methodText": "We read the operator's newest timetable, compare it with what the site shows, and change the site only when the operator's own source says so. All times are scheduled times. We do not track buses.",
+      "unsureTitle": "When we are not sure",
+      "unsureText": "If we cannot confirm a time, fare or stop, the page says so and shows no countdown for it. We would rather show less than guess.",
+      "sourcesTitle": "Where each route's information comes from",
+      "whoTitle": "Who makes it",
+      "whoText": "It is a personal project, not a company, and it is not connected to any bus operator.",
+      "faq": [
+        {
+          "q": "Is Phuket Bus Routes an official site?",
+          "a": "No. It is an independent guide, not run by any bus company. Check the operator's page before an important trip."
+        },
+        {
+          "q": "How often are the timetables checked?",
+          "a": "Each page shows its own last-checked date. The newest check on the site was on {checked}."
+        },
+        {
+          "q": "Does the site show where the bus is right now?",
+          "a": "No. All times are scheduled times from the operators. For the Smart Bus, the ViaBus app shows where the bus is."
+        }
+      ]
+    },
+    "toAirport": {
+      "title": "Bus to Phuket Airport 2027: From Patong, Kata, Rawai, Phuket Town",
+      "description": "Buses to Phuket Airport: Smart Bus from Rawai, Kata, Karon, Patong, Kamala and Surin ({p1fare}), and bus 8411 from Phuket Town. First and last buses, where to wait.",
+      "h1": "Bus to Phuket Airport: where to wait and when",
+      "intro": "Two buses with confirmed timetables go to Phuket Airport: the Smart Bus up the west coast and the orange 8411 from Phuket Town. Find your stop above to see the next bus and when it reaches the airport.",
+      "allowTitle": "How early to leave",
+      "allowText": "The Smart Bus takes about {patongIn} from Patong and about {rawaiIn} from Rawai. These are scheduled times and traffic can add more, so take a bus that reaches the airport well before check-in closes.",
+      "faq": [
+        {
+          "q": "Which bus goes from Patong to Phuket Airport?",
+          "a": "The Smart Bus. Wait at the Bangla Police Box stop. The first bus leaves at {patongFirst} and the last at {patongLast}, and the ride takes about {patongIn}. The fare is {p1fare}."
+        },
+        {
+          "q": "What time is the first bus to Phuket Airport?",
+          "a": "From Phuket Town, bus 8411 starts at {townFirst}. On the west coast the first Smart Bus leaves Kata Palm at {kataFirst} and passes Patong at {patongFirst}. From Rawai the first bus is at {rawaiFirst}."
+        },
+        {
+          "q": "What time is the last bus to Phuket Airport?",
+          "a": "The last Smart Bus leaves Rawai at {rawaiLast} and passes Patong at {patongLast}. The last 8411 leaves Phuket Town at {townLast}. After that you need a taxi or a ride-hailing app."
+        },
+        {
+          "q": "Is there a bus from Phuket Town to the airport?",
+          "a": "Yes, the orange 8411 from Phuket Bus Terminal 1. It runs from {townFirst} to {townLast} and costs {p2fare}."
+        }
+      ]
+    },
+    "lastBus": {
+      "title": "Last Bus in Phuket 2027: Airport, Patong, Phuket Town",
+      "description": "Last bus times in Phuket: from the airport at {p1last} (Smart Bus), {p2last} (8411) and {p3last} (Express). Last buses to the airport and between Phuket Town and Patong.",
+      "h1": "Last bus in Phuket: when each route stops",
+      "intro": "Most Phuket buses stop early in the evening. The latest bus from the airport is the Smart Bus at {p1last}. This page lists the last scheduled departure on every route, in both directions.",
+      "afterTitle": "After the last bus",
+      "afterText": "There is no night bus on the routes listed here. After the last departure you need a taxi or a ride-hailing app.",
+      "faq": [
+        {
+          "q": "What time is the last bus from Phuket Airport?",
+          "a": "{p1last} for the Smart Bus to the west-coast beaches. The last 8411 to Phuket Town leaves at {p2last} and the last Airport Bus Express at {p3last}."
+        },
+        {
+          "q": "What time is the last bus from Patong to the airport?",
+          "a": "The last Smart Bus passes the Bangla Police Box stop in Patong at {patongLast} and reaches the airport at about {patongLastArr}."
+        },
+        {
+          "q": "What time is the last bus between Patong and Phuket Town?",
+          "a": "The last bus from Patong to Phuket Town leaves the Patong Beach bus stop at {p4inLast}. The last bus from Phuket Town to Patong leaves Bus Terminal 1 at {p4outLast}."
+        },
+        {
+          "q": "Is there a night bus in Phuket?",
+          "a": "Not on the routes listed here. The latest scheduled bus is the {p1last} Smart Bus from the airport, which reaches Rawai at about {p1lastRawai}."
         }
       ]
     }

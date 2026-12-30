@@ -75,3 +75,31 @@ if (menu) {
   });
   document.addEventListener("click", function (e) { if (menu.open && !menu.contains(e.target)) menu.open = false; });
 }
+
+// Home picker: direction buttons swap the tile list; a tile opens its answer in place (it stays a link without scripts).
+var picker = document.querySelector("[data-picker]");
+if (picker) {
+  var modeBtns = all("[data-mode]", picker);
+  var openAnswer = function (id) {
+    all("[data-answer]", picker).forEach(function (a) { a.hidden = a.id !== id; });
+    all("[data-pick]", picker).forEach(function (t) { t.dataset.pick === id ? t.setAttribute("aria-current", "true") : t.removeAttribute("aria-current"); });
+  };
+  modeBtns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      modeBtns.forEach(function (m) { m.setAttribute("aria-pressed", String(m === b)); });
+      all("[data-mode-panel]", picker).forEach(function (p) { p.hidden = p.dataset.modePanel !== b.dataset.mode; });
+      openAnswer("");
+      track("direction");
+    });
+  });
+  picker.addEventListener("click", function (e) {
+    var t = e.target.closest && e.target.closest("[data-pick]");
+    var el = t && document.getElementById(t.dataset.pick);
+    if (!el || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+    e.preventDefault();
+    openAnswer(el.id);
+    el.focus({ preventScroll: true });
+    el.scrollIntoView({ block: "nearest" });
+    track("place_pick", true);
+  });
+}

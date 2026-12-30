@@ -41,11 +41,9 @@ const sections = [
   description={c.description}
   jsonld={[webPageLd(lang, slug, c.title, c.description, modified), breadcrumbLd(lang, slug, c.h1), faqLd(c.faq)]}
 >
-  <PageHead lang={lang} h1={c.h1} intro={c.intro} checked={modified} />
-
-  <section class="wrap pb-10">
+  <PageHead lang={lang} h1={c.h1} intro={c.intro} checked={modified}>
     <NextBoard lang={lang} rows={board} title={d.ui.leavingAirport} />
-  </section>
+  </PageHead>
 
   <section class="wrap pb-6 grid md:grid-cols-3 gap-4">
     {sections.map((s) => (

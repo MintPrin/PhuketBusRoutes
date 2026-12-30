@@ -6,8 +6,9 @@ import MapPage from "../components/pages/MapPage.astro";
 import TripPage from "../components/pages/TripPage.astro";
 import AirportPage from "../components/pages/AirportPage.astro";
 import TownPage from "../components/pages/TownPage.astro";
+import ExtraPage from "../components/pages/ExtraPage.astro";
 import { LANGS, type Lang } from "../lib/i18n";
-import { PAGES, isRouteKey, isTripKey, type PageKey } from "../lib/pages";
+import { PAGES, isExtraKey, isRouteKey, isTripKey, type PageKey } from "../lib/pages";
 
 export function getStaticPaths() {
   return LANGS.flatMap(({ code }) =>
@@ -27,3 +28,4 @@ const { lang, key } = Astro.props as { lang: Lang; key: PageKey };
 {key === "airport" && <AirportPage lang={lang} />}
 {key === "town" && <TownPage lang={lang} />}
 {isTripKey(key) && <TripPage lang={lang} trip={key} />}
+{isExtraKey(key) && <ExtraPage lang={lang} page={key} />}

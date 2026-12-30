@@ -5,6 +5,7 @@ import Timetable from "../Timetable.astro";
 import StopTimes from "../StopTimes.astro";
 import Facts from "../Facts.astro";
 import Steps from "../Steps.astro";
+import NextBoard from "../NextBoard.astro";
 import DriverBtn from "../DriverBtn.astro";
 import Faq from "../Faq.astro";
 import Related from "../Related.astro";
@@ -59,7 +60,11 @@ const facts = [
     ...busTripLd(r, lang, rt.name),
   ]}
 >
-  <PageHead lang={lang} h1={c.h1} intro={c.intro} kicker={rt.name} checked={r.lastVerified} />
+  <PageHead lang={lang} h1={c.h1} intro={c.intro} kicker={rt.name} checked={r.lastVerified}>
+    {r.schedules.outbound
+      ? <NextBoard lang={lang} rows={[{ route: r, times: r.schedules.outbound.times }]} title={r.airport ? d.ui.leavingAirport : fill(d.ui.toPlace, { place: stopName(r.stops.at(-1)!, lang) })} />
+      : <Facts facts={facts} />}
+  </PageHead>
 
   <section class="wrap pb-12">
     <Timetable route={r} lang={lang} level="h2" />
@@ -67,7 +72,7 @@ const facts = [
 
   <section class="wrap pb-10 grid gap-8 lg:grid-cols-12">
     <div class="lg:col-span-7">
-      <Facts facts={facts} />
+      {r.schedules.outbound && <Facts facts={facts} />}
       {id === "P1" && <p class="mt-4 text-ink-soft">{d.routes.P1.liveGps}</p>}
     </div>
     {r.airport && <div class="lg:col-span-5"><Steps lang={lang} route={r} /></div>}

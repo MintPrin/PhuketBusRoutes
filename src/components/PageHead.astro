@@ -3,26 +3,27 @@ import { dict, fill, pathFor, type Lang } from "../lib/i18n";
 import HolidayNotice from "./HolidayNotice.astro";
 import Scene from "./Scene.astro";
 
+// Order on the page: heading, the answer (default slot), then the notice and the longer intro.
 interface Props { lang: Lang; h1: string; intro: string; kicker?: string; checked?: string }
 const { lang, h1, intro, kicker, checked } = Astro.props;
 const d = dict(lang);
 ---
 <section class="relative bg-paper-deep overflow-hidden">
   <Scene small />
-  <div class="wrap relative pt-2 pb-16 md:pb-20">
+  <div class="wrap relative pt-1 pb-[76px]">
     <nav aria-label="Breadcrumb" class="label">
       <a href={pathFor(lang, "")} class="inline-flex items-center min-h-[44px] underline underline-offset-4">{d.nav.home}</a> <span aria-hidden="true">/</span> <span>{kicker ?? h1}</span>
     </nav>
-    <h1 class="mt-2 font-display text-[clamp(2.1rem,5.6vw,4rem)] leading-[1.05] max-w-4xl">{h1}</h1>
+    <h1 class="font-display text-[clamp(1.9rem,5vw,3.6rem)] leading-[1.05] md:max-w-[62%]">{h1}</h1>
   </div>
 </section>
-<section class="wrap pt-2 pb-8">
-  <slot name="art" />
-  <p class="max-w-2xl text-lg md:text-xl text-ink-soft leading-snug">{intro}</p>
-  <HolidayNotice lang={lang} />
-  <p class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-[0.9375rem] text-ink-soft">
+<section class="wrap pb-8">
+  <p class="mb-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-[0.9375rem] text-ink-soft">
     <span data-live class="inline-flex items-center gap-2 bg-white rounded-full shadow-cut-sm px-3 py-1 text-ink"><span class="w-2.5 h-2.5 rounded-full bg-[#1E8E5A]"></span><b data-clock class="tabular-nums">--:--</b> {d.ui.phuketTime}</span>
     <span>{d.ui.scheduled}</span>
-    {checked && <span>{fill(d.ui.lastChecked, { date: checked })}</span>}
   </p>
+  <slot />
+  <div class="mt-5"><HolidayNotice lang={lang} /></div>
+  <p class="mt-5 max-w-2xl text-lg text-ink-soft leading-snug">{intro}</p>
+  {checked && <p class="mt-2 text-[0.9375rem] text-ink-soft">{fill(d.ui.lastChecked, { date: checked })}</p>}
 </section>

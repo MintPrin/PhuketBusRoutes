@@ -1,0 +1,123 @@
+---
+// Three small pages built only from routes.json: buses to the airport, last buses, and how the guide is checked.
+import Base from "../../layouts/Base.astro";
+import PageHead from "../PageHead.astro";
+import NextBlock from "../NextBlock.astro";
+import StopTimes from "../StopTimes.astro";
+import BusArt from "../BusArt.astro";
+import Faq from "../Faq.astro";
+import Related from "../Related.astro";
+import { dict, fill, pathFor, type Lang } from "../../lib/i18n";
+import { ROUTES, fareText, findStop, first, inboundStops, last, legRows, mapsUrl, route, stopAlt, stopName, type Route, type Stop } from "../../lib/routes";
+import { slugOf, type ExtraKey } from "../../lib/pages";
+import { pageCopy, pageVars, AIRPORT } from "../../lib/content";
+import { breadcrumbLd, faqLd, webPageLd } from "../../lib/seo";
+
+interface Props { lang: Lang; page: ExtraKey }
+const { lang, page } = Astro.props;
+const d = dict(lang);
+const c = pageCopy(page, lang) as ReturnType<typeof pageCopy> & Record<string, string>;
+const v = pageVars(page, lang);
+const slug = slugOf(page);
+const p1 = route("P1"), p2 = route("P2"), p3 = route("P3");
+const modified = ROUTES.map((r) => r.lastVerified).sort().at(-1)!;
+const name = (r: Route) => d.routes[r.id].name;
+const altLang = lang === "th" ? "en" : "th";
+
+// To the airport: one card per stop that has confirmed times, in the order the bus passes them.
+type Wait = { route: Route; stop: Stop; times: string[]; arrs?: string[] };
+const waits: Wait[] = page !== "toAirport" ? [] : [
+  ...p1.stopTimes!.inbound.stops.filter((s) => s !== AIRPORT).map((s) => {
+    const leg = legRows(p1, "inbound", s, AIRPORT);
+    return { route: p1, stop: findStop(p1, s), times: leg.map((x) => x[0]), arrs: leg.map((x) => x[1]) };
+  }),
+  { route: p2, stop: inboundStops(p2)[0], times: p2.schedules.inbound!.times },
+];
+// Last bus: last scheduled departure from each end of each route.
+const ends = (r: Route) => [
+  { from: r.stops[0], to: r.stops.at(-1)!, time: last(r, "outbound"), ok: true },
+  ...(r.schedules.inbound ? [{ from: inboundStops(r)[0], to: inboundStops(r).at(-1)!, time: last(r, "inbound"), ok: !r.flags?.includes("inboundUnverified") }] : []),
+];
+const host = (u: string) => new URL(u).hostname.replace(/^www\./, "");
+---
+<Base lang={lang} slug={slug} title={c.title} description={c.description}
+  jsonld={[webPageLd(lang, slug, c.title, c.description, modified), breadcrumbLd(lang, slug, c.h1), faqLd(c.faq)]}>
+  <PageHead lang={lang} h1={c.h1} intro={c.intro} checked={modified}>
+    {page === "toAirport" && (
+      <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 items-start">
+        {waits.map((w, i) => (
+          <li data-times={w.times.join(" ")} data-arrs={w.arrs?.join(" ")} class="card p-4 grid gap-2 motion-safe:animate-lay" style={`--i:${i};border-left:10px solid ${w.route.color}`}>
+            <div>
+              <a class="u inline-flex items-center min-h-[44px] font-extrabold text-lg leading-tight" href={mapsUrl(w.stop)} target="_blank" rel="noopener">{stopName(w.stop, lang)}</a>
+              <span class="block text-ink-soft" lang={altLang}>{stopAlt(w.stop, lang)}</span>
+              <span class="block text-[0.9375rem]">{name(w.route)} · {fareText(w.route, lang)}</span>
+            </div>
+            <NextBlock lang={lang} times={w.times} arrLabel={w.arrs && stopName(findStop(p1, AIRPORT), lang)} />
+          </li>
+        ))}
+      </ul>
+    )}
+    {page === "lastBus" && (
+      <ul class="grid gap-3 md:grid-cols-2 items-start">
+        {ROUTES.map((r, i) => (
+          <li class="card p-4 motion-safe:animate-lay" style={`--i:${i};border-left:10px solid ${r.color}`}>
+            <div class="flex items-center gap-3 mb-2"><BusArt route={r} size={48} /><a class="u inline-flex items-center min-h-[44px] font-extrabold text-lg" href={pathFor(lang, r.slug)}>{name(r)}</a></div>
+            {r.frequency
+              ? <p><span class="label block">{fill(d.ui.every, { n: r.frequency.every })}</span><b class="text-2xl tabular-nums">{r.frequency.start}–{r.frequency.end}</b></p>
+              : <dl class="grid gap-2">{ends(r).map((e) => (
+                  <div class="flex items-baseline justify-between gap-3 border-t-2 border-dashed border-ink/20 pt-2">
+                    <dt class="leading-snug">{stopName(e.from, lang)} → {stopName(e.to, lang)}{!e.ok && <span class="block text-[0.9375rem] font-bold">{d.ui.unconfirmed}</span>}</dt>
+                    <dd class="text-2xl font-extrabold tabular-nums"><span class="sr-only">{d.ui.last} </span>{e.time}</dd>
+                  </div>
+                ))}</dl>}
+          </li>
+        ))}
+      </ul>
+    )}
+  </PageHead>
+
+  {page === "toAirport" && (
+    <>
+      <section class="wrap pb-8"><div class="max-w-3xl">
+        <h2 class="text-xl font-extrabold mb-2">{name(p3)}</h2>
+        <p class="note-warn">{d.routes.P3.noteIn}</p>
+        <p class="mt-2"><a class="u font-bold inline-flex items-center min-h-[44px]" href={pathFor(lang, p3.slug)}>{d.ui.fullPage}</a></p>
+        <h2 class="mt-6 text-xl font-extrabold mb-2">{c.allowTitle}</h2>
+        <p class="text-lg text-ink-soft leading-snug">{fill(c.allowText, v)}</p>
+      </div></section>
+      <section class="wrap pb-6"><StopTimes route={p1} lang={lang} dir="inbound" title={`${name(p1)}: ${d.trip.backTitle}`} /></section>
+    </>
+  )}
+  {page === "lastBus" && (
+    <section class="wrap pb-8"><div class="max-w-3xl">
+      <h2 class="text-xl font-extrabold mb-2">{c.afterTitle}</h2>
+      <p class="text-lg text-ink-soft leading-snug">{c.afterText}</p>
+      <p class="mt-3 note-warn">{name(p3)}: {d.routes.P3.noteIn}</p>
+    </div></section>
+  )}
+  {page === "about" && (
+    <section class="wrap pb-8"><div class="grid gap-6 max-w-3xl">
+      {[[c.methodTitle, c.methodText], [c.unsureTitle, c.unsureText], [c.whoTitle, c.whoText]].map(([t, x]) => (
+        <div><h2 class="text-xl font-extrabold mb-1">{t}</h2><p class="text-lg text-ink-soft leading-snug">{x}</p></div>
+      ))}
+      <div>
+        <h2 class="text-xl font-extrabold mb-2">{c.sourcesTitle}</h2>
+        <ul class="grid gap-3">
+          {ROUTES.map((r) => (
+            <li class="card p-4" style={`border-left:10px solid ${r.color}`}>
+              <a class="u inline-flex items-center min-h-[44px] font-extrabold text-lg" href={pathFor(lang, r.slug)}>{name(r)}</a>
+              <p class="text-[0.9375rem]"><span class="label">{d.ui.operator}</span> {r.operator}</p>
+              <p class="text-[0.9375rem]">{fill(d.ui.lastChecked, { date: r.lastVerified })}</p>
+              <ul class="mt-1 flex flex-wrap gap-x-4">
+                {r.sources.map((u, i) => <li><a class="u inline-flex items-center min-h-[44px]" href={u} target="_blank" rel="noopener" aria-label={`${name(r)}: ${d.ui.sources} ${i + 1}, ${host(u)}`}>{host(u)} {i + 1}</a></li>)}
+              </ul>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div></section>
+  )}
+
+  <Faq lang={lang} faq={c.faq} />
+  <Related lang={lang} current={page} />
+</Base>

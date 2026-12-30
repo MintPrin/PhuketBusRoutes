@@ -1,17 +1,22 @@
 ---
-// Cut-paper sky for page heads: sun, hills, sea. Decoration only.
+// Cut-paper sky for page heads: sun and hills on the right, three rows of waves along the bottom.
+// The waves are a repeating pattern and the hills a fixed-size picture, so nothing is cropped at any width.
 interface Props { small?: boolean }
 const { small = false } = Astro.props;
+const wave = (id: string, fill: string, dx: number, y: number, amp: number) =>
+  ({ id, fill, dx, d: `M0 ${y}q25 ${-amp} 50 0t50 0V80H0z` });
+const waves = [wave("wv-a", "#A6DEE8", -20, 22, 16), wave("wv-b", "#6CC3D5", -45, 38, 16), wave("wv-c", "#FFF8EA", -10, 58, 14)];
 ---
-<div aria-hidden="true" class="absolute inset-0 pointer-events-none">
-  <span class:list={["absolute right-[9%] rounded-full bg-sun motion-safe:animate-bob", small ? "top-[18%] w-16 h-16 md:w-24 md:h-24" : "top-[20%] w-24 h-24 md:w-36 md:h-36"]} style="box-shadow:0 4px 0 rgba(14,23,51,.12)"></span>
-  <svg class="absolute bottom-0 left-0 w-full h-[70%]" viewBox="0 0 400 140" preserveAspectRatio="xMidYMax slice">
-    <path d="M60 110c40-70 110-78 150-40 30-34 100-30 150 40z" fill="#C6E4C4" />
-    <path d="M150 112c40-44 96-46 130-18 22-16 62-12 90 18z" fill="#A5D8AB" />
-    <g class="motion-safe:animate-drift">
-      <path d="M-20 108q30-16 60 0t60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0v40H-20z" fill="#A6DEE8" />
-      <path d="M-20 122q30-14 60 0t60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0v30H-20z" fill="#6CC3D5" />
-    </g>
-    <path d="M0 136q25-12 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0v10H0z" fill="#FFF8EA" />
+<div aria-hidden="true" class="absolute inset-0 overflow-hidden pointer-events-none">
+  <svg viewBox="0 0 420 200" class:list={["absolute right-0 bottom-0 h-auto", small ? "hidden md:block w-[min(36vw,460px)]" : "w-[min(58vw,720px)]"]} style="filter:drop-shadow(0 3px 2.5px rgba(14,23,51,.2))">
+    <circle class="motion-safe:animate-bob" cx="336" cy="66" r="36" fill="#FFD25E" />
+    <path d="M20 170C70 88 140 66 194 98c34-44 104-52 150 0 30 24 60 46 80 60v52H20z" fill="#C4E6C4" />
+    <path d="M120 180c40-58 104-70 146-40 40-34 104-26 158 30v40H120z" fill="#8FCFA0" />
+  </svg>
+  <svg class="absolute bottom-0 left-0 h-[68px] w-[calc(100%+100px)] motion-safe:animate-drift" preserveAspectRatio="none">
+    <defs>
+      {waves.map((w) => <pattern id={w.id} x={w.dx} width="100" height="80" patternUnits="userSpaceOnUse"><path d={w.d} fill={w.fill} /></pattern>)}
+    </defs>
+    {waves.map((w) => <rect width="100%" height="68" fill={`url(#${w.id})`} style="filter:drop-shadow(0 -2px 2px rgba(14,23,51,.10))" />)}
   </svg>
 </div>

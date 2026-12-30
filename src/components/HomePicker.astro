@@ -1,0 +1,183 @@
+---
+// Home: pick a direction and a place, get the bus, the next time and the stops on the spot.
+// Tiles are real links to the trip pages (crawlers, scripts off); the script opens the answer in place instead.
+import { dict, fill, pathFor, type Lang } from "../lib/i18n";
+import { fareText, findStop, legRows, mapsUrl, route, stopName, stopAlt, type Route, type Stop } from "../lib/routes";
+import { slugOf, type PageKey } from "../lib/pages";
+import { AIRPORT, P1_PATONG_IN, P1_PATONG_OUT } from "../lib/content";
+import BusArt from "./BusArt.astro";
+import NextBlock from "./NextBlock.astro";
+import DriverBtn from "./DriverBtn.astro";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = dict(lang);
+const alt = dict(lang === "th" ? "en" : "th");
+const p1 = route("P1"), p2 = route("P2"), p3 = route("P3"), p4 = route("P4"), p5 = route("P5");
+const copy = (id: string) => (d.routes as unknown as Record<string, Record<string, string>>)[id];
+const T1 = "Phuket Bus Terminal 1";
+
+type Bus = { route: Route; times?: string[]; arrs?: string[]; board?: Stop; getOff?: Stop; note?: string };
+type Place = { id: string; name: string; th: string; art: [string, string, string]; page: PageKey; buses: Bus[] };
+
+// Smart Bus legs come from its stop-time matrix, so every time shown is a time the operator printed for that stop.
+const p1Out = (to: string): Bus => {
+  const leg = legRows(p1, "outbound", AIRPORT, to);
+  return { route: p1, times: leg.map((x) => x[0]), arrs: leg.map((x) => x[1]), getOff: findStop(p1, to) };
+};
+const p1In = (from: string): Bus => {
+  const leg = legRows(p1, "inbound", from, AIRPORT);
+  return { route: p1, times: leg.map((x) => x[0]), arrs: leg.map((x) => x[1]), board: findStop(p1, from), getOff: findStop(p1, AIRPORT) };
+};
+const expressOut: Bus = { route: p3, times: p3.schedules.outbound!.times };
+// The Express return timetable is unverified: say so instead of counting down to it.
+const expressIn: Bus = { route: p3, note: d.routes.P3.noteIn };
+const dragon: Bus = { route: p5 };
+const a = d.areas, at = alt.areas, m = d.pages.map, mt = alt.pages.map;
+const art = {
+  patong: ["beach", "#FFCBD6", "#6CC3D5"], karon: ["beach", "#FFE3B0", "#3AA3BD"], kata: ["beach", "#DCD0F7", "#6CC3D5"],
+  rawai: ["hill", "#A5D8AB", "#3AA3BD"], kamala: ["hill", "#FFCBD6", "#6CC3D5"], surin: ["beach", "#A5D8AB", "#6CC3D5"],
+  town: ["town", "#FFE3B0", "#FF9A80"], oldtown: ["town", "#FFCBD6", "#DCD0F7"], airport: ["plane", "#DCD0F7", "#6CC3D5"],
+} as Record<string, [string, string, string]>;
+const place = (id: string, page: PageKey, buses: Bus[]): Place => ({
+  id, page, buses, art: art[id],
+  name: id === "town" ? m.areaTown : id === "oldtown" ? m.areaOldTown : (a as Record<string, string>)[id],
+  th: id === "town" ? mt.areaTown : id === "oldtown" ? mt.areaOldTown : (at as Record<string, string>)[id],
+});
+const townIn: Bus = { route: p2, times: p2.schedules.inbound!.times, board: findStop(p2, T1), getOff: findStop(p2, AIRPORT) };
+
+const modes: { id: string; label: string; places: Place[] }[] = [
+  { id: "from", label: d.ui.fromAirport, places: [
+    place("patong", "patong", [p1Out(P1_PATONG_OUT), expressOut]),
+    place("karon", "kataKaron", [p1Out("Karon Circle"), expressOut]),
+    place("kata", "kataKaron", [p1Out("Kata Night Plaza"), expressOut]),
+    place("rawai", "rawai", [p1Out("Rawai Beach")]),
+    place("kamala", "kamalaSurin", [p1Out("Kubor Kamala")]),
+    place("surin", "kamalaSurin", [p1Out("Surin Beach")]),
+    place("town", "town", [{ route: p2, times: p2.schedules.outbound!.times, getOff: findStop(p2, T1) }]),
+    place("oldtown", "P5", [{ route: p2, times: p2.schedules.outbound!.times, getOff: findStop(p2, T1) }, dragon]),
+  ] },
+  { id: "to", label: d.ui.toAirport, places: [
+    place("patong", "toAirport", [p1In(P1_PATONG_IN), expressIn]),
+    place("karon", "toAirport", [p1In("Karon Circle"), expressIn]),
+    place("kata", "toAirport", [p1In("Kata Night Plaza"), expressIn]),
+    place("rawai", "toAirport", [{ ...p1In("Rawai Beach"), note: d.routes.P1.noteIn }]),
+    place("kamala", "toAirport", [p1In("Kubor Kamala")]),
+    place("surin", "toAirport", [p1In("Surin Beach")]),
+    place("town", "P2", [townIn]),
+  ] },
+  { id: "town", label: d.ui.fromTown, places: [
+    place("patong", "P4", [{ route: p4, times: p4.schedules.outbound!.times, getOff: findStop(p4, "Patong Beach Bus Stop") }]),
+    place("airport", "P2", [townIn]),
+    place("oldtown", "P5", [dragon]),
+  ] },
+];
+const airportBuses = [p1, p2, p3];
+const tileArt: Record<string, (x: string, y: string) => string> = {
+  beach: (x, y) => `<circle cx="46" cy="16" r="11" fill="#FFD25E"/><path d="M0 34q8-8 16 0t16 0 16 0 16 0v14H0z" fill="${x}"/><path d="M-8 41q8-8 16 0t16 0 16 0 16 0 16 0v8H-8z" fill="${y}"/>`,
+  hill: (x, y) => `<path d="M4 40C16 8 34 8 44 26c8-10 18-6 24 14z" fill="${x}"/><path d="M-8 41q8-8 16 0t16 0 16 0 16 0 16 0v8H-8z" fill="${y}"/>`,
+  town: (x, y) => `<path d="M4 48V22l10-9 10 9v26z" fill="${x}"/><path d="M24 48V16l10-9 10 9v32z" fill="${y}"/><path d="M44 48V24l9-8 9 8v24z" fill="${x}"/><path d="M10 48V34a4 4 0 018 0v14zM30 48V30a4 4 0 018 0v18zM49 48V36a4 4 0 018 0v12z" fill="#fff"/>`,
+  plane: (x, y) => `<path d="M6 26l52-18-16 36-10-12z" fill="${x}"/><path d="M6 26l26 6 26-24z" fill="${y}"/>`,
+};
+const stopLine = (s: Stop) => ({ name: stopName(s, lang), other: stopAlt(s, lang) });
+---
+<div data-picker class="grid gap-x-8 gap-y-4 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:items-start">
+  <!-- Next from the airport. Phones show the soonest bus only; the script keeps the soonest first. -->
+  <section class="lg:col-start-2 lg:row-start-2" aria-labelledby="next-airport">
+    <h2 id="next-airport" class="label mb-1.5">{d.ui.leavingAirport}</h2>
+    <ul data-board class="grid gap-2 max-lg:[&>li:not(:first-child)]:hidden">
+      {airportBuses.map((r) => (
+        <li data-times={r.schedules.outbound!.times.join(" ")} class="card !rounded-[14px] px-3 py-1.5 flex items-center gap-3" style={`border-left:8px solid ${r.color}`}>
+          <BusArt route={r} size={44} />
+          <a href={pathFor(lang, r.slug)} class="flex-1 min-w-0 inline-flex items-center min-h-[44px] font-bold leading-tight underline decoration-2 underline-offset-4">{copy(r.id).name}</a>
+          <span data-live class="text-right leading-tight">
+            <b data-n="time" class="block text-2xl font-extrabold tabular-nums"></b>
+            <span data-n="in" hidden class="text-[0.9375rem] font-bold"></span>
+            <span data-n="label" class="sr-only"></span>
+          </span>
+          <span data-static class="tabular-nums text-right leading-tight">{r.schedules.outbound!.times[0]}–{r.schedules.outbound!.times.at(-1)}</span>
+        </li>
+      ))}
+    </ul>
+    <p class="mt-2 max-lg:hidden"><a class="u inline-flex items-center min-h-[44px] font-bold" href={pathFor(lang, slugOf("airport"))}>{d.pages.airport.h1}</a></p>
+  </section>
+
+  <section class="lg:col-start-1 lg:row-start-1 lg:row-span-2" aria-labelledby="where-to">
+    <h2 id="where-to" class="h2 mb-1">{d.ui.whereTo}</h2>
+    <p class="text-ink-soft mb-3 max-sm:sr-only">{d.ui.pickPlace}</p>
+    <div data-js class="flex flex-wrap gap-2 mb-3" role="group" aria-labelledby="where-to">
+      {modes.map((mo, i) => (
+        <button type="button" data-mode={mo.id} aria-pressed={String(i === 0)} class="min-h-[44px] px-4 rounded-full font-bold bg-white shadow-cut-sm aria-pressed:bg-ink aria-pressed:text-white motion-safe:transition-colors">{mo.label}</button>
+      ))}
+    </div>
+    {modes.map((mo, i) => (
+      <ul data-mode-panel={mo.id} hidden={i > 0} class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+        {mo.places.map((p, j) => (
+          <li class="motion-safe:animate-lay" style={`--i:${j}`}>
+            <a href={pathFor(lang, slugOf(p.page))} data-pick={`${mo.id}-${p.id}`} class="tile card relative block h-full min-h-[84px] p-3 pr-12 no-underline overflow-hidden motion-safe:transition-transform hover:-translate-y-0.5 hover:-rotate-[0.6deg] active:translate-y-px aria-[current]:!bg-sun">
+              <span class="keep relative z-10 block font-extrabold text-lg leading-tight">{p.name}</span>
+              <span class="relative z-10 block text-[0.9375rem] text-ink-soft leading-snug" lang={lang === "th" ? "en" : "th"}>{p.th}</span>
+              <svg aria-hidden="true" viewBox="0 0 64 48" width="66" height="50" class="absolute -right-0.5 -bottom-1.5" style="filter:drop-shadow(0 2px 1.5px rgba(14,23,51,.22))" set:html={tileArt[p.art[0]](p.art[1], p.art[2])} />
+            </a>
+          </li>
+        ))}
+        {i === 0 && (
+          <li class="motion-safe:animate-lay" style="--i:8">
+            <a href={pathFor(lang, slugOf("map"))} class="card flex items-center h-full min-h-[84px] p-3 no-underline !bg-sun font-extrabold text-lg leading-tight motion-safe:transition-transform hover:-translate-y-0.5">{d.home.ctaMap}</a>
+          </li>
+        )}
+      </ul>
+    ))}
+  </section>
+
+  <div class="lg:col-start-2 lg:row-start-1 empty:hidden" data-js>
+    {modes.map((mo) => mo.places.map((p) => (
+      <section id={`${mo.id}-${p.id}`} data-answer hidden tabindex="-1" aria-label={`${mo.label}: ${p.name}`} class="grid gap-3 scroll-mt-4 outline-none">
+        <h3 class="leading-tight"><span class="label block">{mo.label}</span> <span class="font-display text-[2rem]">{p.name}</span></h3>
+        {p.buses.map((b, k) => {
+          const r = b.route, rt = copy(r.id);
+          const board = b.board && stopLine(b.board), off = b.getOff && stopLine(b.getOff);
+          return (
+            <article data-times={b.times?.join(" ")} data-arrs={b.arrs?.join(" ")} class="card overflow-hidden motion-safe:animate-lay" style={`--i:${k};border-left:10px solid ${r.color}`}>
+              <div class="p-4 grid gap-3">
+                <div class="flex items-center gap-3">
+                  <BusArt route={r} size={52} />
+                  <div>
+                    <b class="block text-lg font-extrabold leading-tight">{rt.name}</b>
+                    {rt.livery && <span class="text-[0.9375rem] text-ink-soft leading-snug">{d.ui.lookFor}: {rt.livery}</span>}
+                  </div>
+                </div>
+                {b.times
+                  ? <NextBlock lang={lang} times={b.times} arrLabel={b.arrs && off ? off.name : undefined} />
+                  : r.frequency && <p class="text-[1.75rem] font-extrabold leading-tight tabular-nums">{fill(d.ui.every, { n: r.frequency.every })} <span class="block text-lg font-bold">{r.frequency.start}–{r.frequency.end}</span></p>}
+                {b.note && <p class="note-warn !m-0">{b.note}</p>}
+                <div class="relative grid gap-3 pl-7 border-t-2 border-dashed border-ink/20 pt-3">
+                  {off && <span aria-hidden="true" class="absolute left-[9px] top-6 bottom-5 w-1 rounded bg-ink/15"><i class="absolute inset-0 rounded origin-top motion-safe:animate-draw" style={`background:${r.color}`}></i><i class="absolute -left-1 -top-1 w-3 h-3 rounded-full bg-white border-[3px] border-ink"></i><i class="absolute -left-1 -bottom-1 w-3 h-3 rounded-full bg-ink"></i><i class="absolute -left-[7px] -mt-2 w-[18px] h-3 rounded-[4px] border-2 border-ink top-full motion-safe:animate-ride" style={`background:${r.livery?.body ?? "#FFF8EA"}`}></i></span>}
+                  <div>
+                    <span class="label block">{d.ui.boarding}</span>
+                    {board
+                      ? <a class="u inline-flex items-center min-h-[44px] font-bold text-lg" href={mapsUrl(b.board!)} target="_blank" rel="noopener">{board.name}</a>
+                      : <span>{rt.boarding}</span>}
+                    {board && <span class="block text-ink-soft" lang={lang === "th" ? "en" : "th"}>{board.other}</span>}
+                  </div>
+                  {off && (
+                    <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+                      <span><span class="label block">{d.ui.getOff}</span><b class="text-lg">{off.name}</b><span class="block text-ink-soft" lang={lang === "th" ? "en" : "th"}>{off.other}</span></span>
+                      <DriverBtn lang={lang} stop={b.getOff!} full />
+                    </div>
+                  )}
+                </div>
+                <p class="flex flex-wrap items-center justify-between gap-x-4 border-t-2 border-dashed border-ink/20 pt-2">
+                  <span><span class="label">{d.ui.fare}</span> <b>{fareText(r, lang)}</b></span>
+                  <a class="u inline-flex items-center min-h-[44px] font-bold" href={pathFor(lang, r.slug)}>{d.ui.fullPage}</a>
+                </p>
+                {rt.fareShort && <p class="-mt-2 text-[0.9375rem] text-ink-soft">{rt.fareShort}</p>}
+              </div>
+            </article>
+          );
+        })}
+        <p class="text-[0.9375rem] text-ink-soft">{d.ui.scheduled} <a class="u inline-flex items-center min-h-[44px] font-bold" href={pathFor(lang, slugOf(p.page))}>{d.ui.fullPage}</a></p>
+      </section>
+    )))}
+  </div>
+</div>

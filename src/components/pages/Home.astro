@@ -5,9 +5,9 @@ import Base from "../../layouts/Base.astro";
 import Timetable from "../Timetable.astro";
 import Scene from "../Scene.astro";
 import BusArt from "../BusArt.astro";
-import NextBoard from "../NextBoard.astro";
+import HomePicker from "../HomePicker.astro";
 import { dict, fill, pathFor, type Lang } from "../../lib/i18n";
-import { ROUTES, fareText, first, last, route } from "../../lib/routes";
+import { ROUTES, fareText, first, last } from "../../lib/routes";
 import { slugOf } from "../../lib/pages";
 import { websiteLd, webPageLd } from "../../lib/seo";
 
@@ -17,17 +17,6 @@ const d = dict(lang);
 const h = d.home;
 const modified = ROUTES.map((r) => r.lastVerified).sort().at(-1)!;
 
-const trips = [
-  { label: h.tripAirportPatong, href: pathFor(lang, slugOf("patong")), id: "P1", also: d.routes.P3.name },
-  { label: h.tripAirportKata, href: pathFor(lang, slugOf("kataKaron")), id: "P1", also: d.routes.P3.name },
-  { label: h.tripAirportRawai, href: pathFor(lang, slugOf("rawai")), id: "P1" },
-  { label: h.tripAirportKamala, href: pathFor(lang, slugOf("kamalaSurin")), id: "P1" },
-  { label: h.tripAirportTown, href: pathFor(lang, slugOf("town")), id: "P2" },
-  { label: h.tripTownPatong, href: pathFor(lang, slugOf("P4")), id: "P4" },
-  { label: h.tripOldTown, href: pathFor(lang, slugOf("P5")), id: "P5" },
-] as const;
-const busNames: Record<string, string> = { P1: d.routes.P1.name, P2: d.routes.P2.name, P4: d.routes.P4.name, P5: d.routes.P5.name };
-const airportBuses = (["P1", "P2", "P3"] as const).map(route);
 const fareLine = ROUTES.map((r) => `${d.routes[r.id].name} ${fareText(r, lang)}`).join(" · ");
 ---
 <Base
@@ -39,36 +28,15 @@ const fareLine = ROUTES.map((r) => `${d.routes[r.id].name} ${fareText(r, lang)}`
 >
   <section class="relative bg-paper-deep overflow-hidden">
     <Scene />
-    <div class="wrap relative pt-3 pb-20 md:pb-28">
-      <h1 class="font-display text-[clamp(2.8rem,9vw,6rem)] leading-[1]"><span class="block">{h.h1a}</span> <span class="block italic">{h.h1b}</span></h1>
-      <p class="mt-3 inline-flex items-center gap-2 bg-white rounded-full shadow-cut-sm px-3 py-1" data-live><span class="w-2.5 h-2.5 rounded-full bg-[#1E8E5A]"></span><b data-clock class="tabular-nums">--:--</b> {d.ui.phuketTime}</p>
+    <div class="wrap relative pt-1 pb-[72px] md:pt-3 md:pb-24">
+      <h1 class="font-display text-[clamp(2.5rem,8vw,5.5rem)] leading-[1] max-md:max-w-[55%]"><span class="md:block">{h.h1a}</span> <span class="italic md:block">{h.h1b}</span></h1>
+      <p class="mt-2 inline-flex items-center gap-2 bg-white rounded-full shadow-cut-sm px-3 py-1" data-live><span class="w-2.5 h-2.5 rounded-full bg-[#1E8E5A]"></span><b data-clock class="tabular-nums">--:--</b> {d.ui.phuketTime}</p>
     </div>
   </section>
 
-  <section class="wrap pt-2 pb-10">
-    <h2 class="h2 mt-2 mb-1">{d.ui.whereTo}</h2>
-    <p class="text-ink-soft mb-4">{d.ui.pickPlace} {d.ui.scheduled}</p>
-    <ul class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-      {trips.map((t, i) => (
-        <li class="motion-safe:animate-rise-in" style={`animation-delay:${i * 40}ms`}>
-          <a href={t.href} class="card relative block h-full min-h-[92px] p-3.5 no-underline overflow-hidden motion-safe:transition-transform hover:-translate-y-0.5 hover:-rotate-[0.4deg] active:translate-y-px" style={`border-bottom:8px solid ${route(t.id as "P1").color}`}>
-            <span class="keep block font-extrabold text-lg leading-tight">{t.label}</span>
-            <span class="block mt-1 text-[0.9375rem] text-ink-soft leading-snug">{busNames[t.id]}{"also" in t && ` · ${t.also}`}</span>
-          </a>
-        </li>
-      ))}
-      <li class="motion-safe:animate-rise-in" style="animation-delay:280ms">
-        <a href={pathFor(lang, slugOf("map"))} class="card block h-full min-h-[92px] p-3.5 no-underline !bg-sun motion-safe:transition-transform hover:-translate-y-0.5">
-          <span class="block font-extrabold text-lg leading-tight">{h.ctaMap}</span>
-        </a>
-      </li>
-    </ul>
-  </section>
-
-  <section class="wrap pb-12">
-    <div class="mb-6"><HolidayNotice lang={lang} /></div>
-    <NextBoard lang={lang} rows={airportBuses.map((r) => ({ route: r, times: r.schedules.outbound!.times }))} title={d.ui.leavingAirport} />
-    <p class="mt-3"><a class="u inline-flex items-center min-h-[44px] font-bold" href={pathFor(lang, slugOf("airport"))}>{d.pages.airport.h1}</a></p>
+  <section class="wrap pt-1 pb-12">
+    <HomePicker lang={lang} />
+    <div class="mt-6"><HolidayNotice lang={lang} /></div>
   </section>
 
   <!-- Roster -->
@@ -143,6 +111,7 @@ const fareLine = ROUTES.map((r) => `${d.routes[r.id].name} ${fareText(r, lang)}`
       <h3 class="mt-5 label">{d.ui.sources}</h3>
       <p class="text-ink-soft">{h.sourcesText}</p>
       <p class="mt-3 text-[0.9375rem] text-ink-soft">{fill(d.ui.lastChecked, { date: modified })}</p>
+      <p class="mt-2"><a class="u inline-flex items-center min-h-[44px] font-bold" href={pathFor(lang, slugOf("about"))}>{d.pages.about.h1}</a></p>
     </div>
   </section>
 </Base>
