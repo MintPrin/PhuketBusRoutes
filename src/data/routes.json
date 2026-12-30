@@ -1300,36 +1300,36 @@
     "th": "ลานจอด PKCD"
    },
    {
-    "en": "Luang Phor Road",
-    "th": "ถนนหลวงพ่อ"
+    "en": "Limelight Phuket",
+    "th": "ไลม์ไลท์ภูเก็ต"
    },
    {
     "en": "Old Town Intersection",
     "th": "แยกเมืองเก่า"
    },
    {
-    "en": "Queen Sirikit Public Park",
-    "th": "สวนสาธารณะสิริกิติ์"
-   },
-   {
     "en": "Government Savings Bank",
     "th": "ธนาคารออมสิน"
    },
    {
-    "en": "Pearl Hotel",
-    "th": "โรงแรมเพิร์ล"
+    "en": "Phuket Bus Terminal 1",
+    "th": "บขส.1"
    },
    {
     "en": "Royal Phuket City Hotel",
     "th": "โรงแรมรอยัลภูเก็ตซิตี้"
    },
    {
-    "en": "Surin Circle Clock Tower",
-    "th": "หอนาฬิกาวงเวียนสุรินทร์"
+    "en": "Pearl Hotel",
+    "th": "โรงแรมเพิร์ล"
    },
    {
     "en": "McDonald's",
     "th": "แม็คโดนัลด์"
+   },
+   {
+    "en": "Surin Circle Clock Tower",
+    "th": "หอนาฬิกาวงเวียนสุรินทร์"
    },
    {
     "en": "Municipal Parking",
@@ -1340,8 +1340,8 @@
     "th": "ธนาคารกรุงศรี"
    },
    {
-    "en": "Islamic Bank",
-    "th": "ธนาคารอิสลาม"
+    "en": "Suriyadet Circle",
+    "th": "วงเวียนสุริยเดช"
    },
    {
     "en": "Downtown Market",
@@ -1358,17 +1358,14 @@
    {
     "en": "Mongkolnimit Temple",
     "th": "วัดมงคลนิมิตร"
-   },
-   {
-    "en": "Limelight Phuket",
-    "th": "ไลม์ไลท์ภูเก็ต"
    }
   ],
   "schedules": {},
   "routeNumber": "Smart Bus Route 3 / Dragon Line",
   "operator": "Phuket Smart Bus Co., Ltd. with Phuket City Development (PKCD)",
-  "lastVerified": "2026-10-15",
+  "lastVerified": "2026-12-31",
   "sources": [
+   "https://www.facebook.com/photo/?fbid=2090090832384910",
    "https://www.facebook.com/photo/?fbid=1956430052417656&set=a.749694716424535",
    "https://www.facebook.com/PhuketSmartBus"
   ],
