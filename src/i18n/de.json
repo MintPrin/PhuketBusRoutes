@@ -75,10 +75,10 @@
     "whereTo": "Wohin?",
     "pickPlace": "Ziel wählen und Bus, Abfahrtszeit und Haltestelle sehen.",
     "leavingAirport": "Nächste Abfahrten am Flughafen",
-    "lookFor": "Achten Sie auf",
+    "lookFor": "Achte auf",
     "getOff": "Aussteigen an",
     "showDriver": "Dem Fahrer zeigen",
-    "driverHint": "Tippen Sie neben einer Haltestelle auf „ไทย“, um dem Fahrer den Namen auf Thai zu zeigen.",
+    "driverHint": "Tippe neben einer Haltestelle auf „ไทย“, um dem Fahrer den Namen auf Thai zu zeigen.",
     "driverExplain": "Auf der Karte steht auf Thai: „Ich möchte an dieser Haltestelle aussteigen. Bitte sagen Sie mir Bescheid, wenn wir dort sind. Vielen Dank.“",
     "close": "Schließen",
     "allTimes": "Alle Abfahrten"
@@ -100,8 +100,8 @@
       "liveGps": "In der ViaBus-App siehst du, wo der Bus gerade ist.",
       "livery": "Hellblau-weißer Bus",
       "steps": [
-        "Gehen Sie zum Inlandsterminal und nehmen Sie Ausgang 3.",
-        "Biegen Sie links ab und suchen Sie das blaue Busschild gegenüber vom Café Amazon."
+        "Geh zum Inlandsterminal und nimm Ausgang 3.",
+        "Geh nach links und such das blaue Busschild gegenüber vom Café Amazon."
       ]
     },
     "P2": {
@@ -112,8 +112,8 @@
       "noteOut": "Dieser Bus fährt nicht nach Patong, Karon oder Kata.",
       "livery": "Orangefarbener Bus",
       "steps": [
-        "Von der internationalen Ankunft gehen Sie zuerst zur Inlandsseite hinüber.",
-        "Verlassen Sie das Inlandsterminal. Der Bus hält links."
+        "Von der internationalen Ankunft gehst du zuerst zur Inlandsseite hinüber.",
+        "Verlass das Inlandsterminal. Der Bus hält links."
       ]
     },
     "P3": {
@@ -127,10 +127,10 @@
       "websiteDown": "Die alte Website des Betreibers funktioniert nicht mehr. Die Facebook-Seite ist aktiv (letzter Beitrag im Dezember 2026), dort stehen auch die Fahrpläne.",
       "livery": "Weißer Bus mit der Aufschrift P3",
       "steps": [
-        "Nehmen Sie Ausgang 3 und biegen Sie links ab.",
+        "Nimm Ausgang 3 und geh nach links.",
         "Der Bus wartet auf dem Busparkplatz des Flughafens neben der Rampe."
       ],
-      "fareShort": "Der Fahrpreis hängt von der Haltestelle ab. Fragen Sie vor dem Einsteigen."
+      "fareShort": "Der Fahrpreis hängt von der Haltestelle ab. Frag vor dem Einsteigen."
     },
     "P4": {
       "name": "Smart Bus Route 2",

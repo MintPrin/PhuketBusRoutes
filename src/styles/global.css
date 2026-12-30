@@ -75,3 +75,5 @@ dialog::backdrop { background: rgba(14, 23, 51, 0.6); }
 h1, h2 { text-wrap: balance; }
 :lang(ja) h1, :lang(ja) h2 { word-break: auto-phrase; }
 :lang(ko) h1, :lang(ko) h2 { word-break: keep-all; }
+/* Thai has no spaces inside words; break short headings and labels only at spaces. */
+:lang(th) :is(h1, h2, h3, .keep) { word-break: keep-all; overflow-wrap: anywhere; }

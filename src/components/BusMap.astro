@@ -47,7 +47,8 @@ const LABELS: { k: K; text: string; side: "l" | "r"; major?: boolean }[] = [
 const color = (id: Route["id"]) => route(id).color;
 ---
 <figure class="card overflow-hidden">
-  <svg viewBox="0 0 760 940" class="w-full h-auto max-h-[85vh]" role="img" aria-labelledby="busmap-title">
+  <div class="overflow-x-auto" tabindex="0" role="group" aria-labelledby="busmap-title">
+  <svg viewBox="0 0 760 940" class="w-full min-w-[600px] h-auto md:max-h-[85vh]" role="img" aria-labelledby="busmap-title">
     <title id="busmap-title">{m.h1}</title>
     <text x="34" y="800" class="fill-ink/25" font-size="22" font-style="italic" transform="rotate(-90 34 800)">{m.sea}</text>
     {LINES.map((l) => (
@@ -74,6 +75,7 @@ const color = (id: Route["id"]) => route(id).color;
     ))}
     <text x="720" y="920" text-anchor="end" font-size="14" class="fill-ink/50">{m.notToScale}</text>
   </svg>
+  </div>
   <figcaption class="bg-paper-deep px-4 py-2 flex flex-wrap gap-x-5">
     {(["P1", "P2", "P3", "P4", "P5"] as const).map((id) => (
       <a href={pathFor(lang, route(id).slug)} class="inline-flex items-center gap-2 min-h-[44px] text-[0.9375rem] font-bold no-underline hover:underline">

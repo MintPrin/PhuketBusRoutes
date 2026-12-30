@@ -6,7 +6,7 @@ import BusArt from "./BusArt.astro";
 import NextBlock from "./NextBlock.astro";
 import DriverBtn from "./DriverBtn.astro";
 
-export interface Row { route: Route; times: string[]; arrs?: string[]; getOff?: Stop }
+export interface Row { route: Route; times: string[]; arrs?: string[]; arrStop?: Stop; getOff?: Stop }
 interface Props { lang: Lang; rows: Row[]; title: string; level?: "h2" | "h3"; from?: string }
 const { lang, rows, title, level: H = "h2", from } = Astro.props;
 const d = dict(lang);
@@ -16,7 +16,7 @@ const copy = (id: string) => (d.routes as unknown as Record<string, Record<strin
   <H class="text-xl font-extrabold mb-1">{title}</H>
   {from && <p class="text-ink-soft mb-3">{from}</p>}
   <ul data-board class="grid gap-4 lg:grid-cols-2 items-start">
-    {rows.map(({ route: r, times, arrs, getOff }) => {
+    {rows.map(({ route: r, times, arrs, arrStop, getOff }) => {
       const rt = copy(r.id);
       return (
         <li data-times={times.join(" ")} data-arrs={arrs?.join(" ")} class="card overflow-hidden motion-safe:animate-rise-in" style={`border-left:10px solid ${r.color}`}>
@@ -24,11 +24,11 @@ const copy = (id: string) => (d.routes as unknown as Record<string, Record<strin
             <div class="flex items-center gap-3">
               <BusArt route={r} />
               <div>
-                <a href={pathFor(lang, r.slug)} class="text-lg font-extrabold underline decoration-2 underline-offset-4 leading-tight">{rt.name}</a>
+                <a href={pathFor(lang, r.slug)} class="inline-flex items-center min-h-[44px] text-lg font-extrabold underline decoration-2 underline-offset-4 leading-tight">{rt.name}</a>
                 {rt.livery && <p class="text-[0.9375rem] text-ink-soft leading-snug">{d.ui.lookFor}: {rt.livery}</p>}
               </div>
             </div>
-            <NextBlock lang={lang} times={times} arrLabel={getOff && arrs ? stopName(getOff, lang) : undefined} />
+            <NextBlock lang={lang} times={times} arrLabel={arrStop && arrs ? stopName(arrStop, lang) : undefined} />
             <dl class="grid gap-2 border-t-2 border-dashed border-ink/20 pt-3 text-[0.9375rem]">
               <div class="grid grid-cols-[7em_1fr] gap-2">
                 <dt class="label">{d.ui.fare}</dt>

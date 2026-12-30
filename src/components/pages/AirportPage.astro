@@ -61,7 +61,7 @@ const dests: { label: string; key: PageKey; ids: string }[] = [
     <div class="grid lg:grid-cols-3 gap-4">
       {buses.map((r) => (
         <article class="card overflow-hidden flex flex-col">
-          <h3 class="px-5 py-3 text-xl font-extrabold" style={`background:${r.color};color:${onColor(r)}`}><a href={pathFor(lang, r.slug)} class="underline decoration-2 underline-offset-4">{d.routes[r.id].name}</a></h3>
+          <h3 class="px-5 py-3 text-xl font-extrabold" style={`background:${r.color};color:${onColor(r)}`}><a href={pathFor(lang, r.slug)} class="inline-flex items-center min-h-[44px] underline decoration-2 underline-offset-4">{d.routes[r.id].name}</a></h3>
           <dl class="p-5 grid gap-3">
             <div><dt class="label">{c.colGoes}</dt><dd>{d.routes[r.id].summary}</dd></div>
             <div><dt class="label">{c.colFare}</dt><dd><b>{fareText(r, lang)}</b>{fareShort(r.id) && <span class="block text-[0.9375rem]">{fareShort(r.id)}</span>}</dd></div>

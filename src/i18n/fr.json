@@ -73,12 +73,12 @@
     "scheduled": "Horaires prévus, pas de suivi en temps réel.",
     "phuketTime": "heure de Phuket",
     "whereTo": "Où allez-vous ?",
-    "pickPlace": "Choisissez un lieu pour voir le bus, l’heure et l’arrêt.",
-    "leavingAirport": "Prochains départs de l’aéroport",
+    "pickPlace": "Choisissez un lieu pour voir le bus, l'heure et l'arrêt.",
+    "leavingAirport": "Prochains départs de l'aéroport",
     "lookFor": "Repérez",
     "getOff": "Descendez à",
     "showDriver": "Montrer au chauffeur",
-    "driverHint": "Touchez « ไทย » à côté d’un arrêt pour montrer son nom en thaï au chauffeur.",
+    "driverHint": "Touchez « ไทย » à côté d'un arrêt pour montrer son nom en thaï au chauffeur.",
     "driverExplain": "La carte dit en thaï : « Je voudrais descendre à cet arrêt. Merci de me prévenir quand nous y serons. »",
     "close": "Fermer",
     "allTimes": "Tous les départs"
@@ -100,7 +100,7 @@
       "liveGps": "Suivez la position du bus en temps réel dans l'appli ViaBus.",
       "livery": "Bus bleu clair et blanc",
       "steps": [
-        "Marchez jusqu’au terminal domestique et sortez par la porte 3.",
+        "Marchez jusqu'au terminal domestique et sortez par la porte 3.",
         "Tournez à gauche et cherchez le panneau de bus bleu en face du Café Amazon."
       ]
     },
@@ -113,7 +113,7 @@
       "livery": "Bus orange",
       "steps": [
         "Depuis les arrivées internationales, rejoignez d’abord le côté domestique.",
-        "Sortez du terminal domestique. Le bus s’arrête sur la gauche."
+        "Sortez du terminal domestique. Le bus s'arrête sur la gauche."
       ]
     },
     "P3": {
@@ -128,9 +128,9 @@
       "livery": "Bus blanc marqué P3",
       "steps": [
         "Sortez par la porte 3 et tournez à gauche.",
-        "Le bus attend sur le parking des bus de l’aéroport, à côté de la rampe."
+        "Le bus attend sur le parking des bus de l'aéroport, à côté de la rampe."
       ],
-      "fareShort": "Le tarif varie selon l’arrêt. Demandez avant de monter."
+      "fareShort": "Le tarif varie selon l'arrêt. Demandez avant de monter."
     },
     "P4": {
       "name": "Smart Bus ligne 2",

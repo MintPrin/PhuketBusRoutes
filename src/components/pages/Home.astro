@@ -52,7 +52,7 @@ const fareLine = ROUTES.map((r) => `${d.routes[r.id].name} ${fareText(r, lang)}`
       {trips.map((t, i) => (
         <li class="motion-safe:animate-rise-in" style={`animation-delay:${i * 40}ms`}>
           <a href={t.href} class="card relative block h-full min-h-[92px] p-3.5 no-underline overflow-hidden motion-safe:transition-transform hover:-translate-y-0.5 hover:-rotate-[0.4deg] active:translate-y-px" style={`border-bottom:8px solid ${route(t.id as "P1").color}`}>
-            <span class="block font-extrabold text-lg leading-tight">{t.label}</span>
+            <span class="keep block font-extrabold text-lg leading-tight">{t.label}</span>
             <span class="block mt-1 text-[0.9375rem] text-ink-soft leading-snug">{busNames[t.id]}{"also" in t && ` · ${t.also}`}</span>
           </a>
         </li>

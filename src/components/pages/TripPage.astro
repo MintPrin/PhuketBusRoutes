@@ -26,7 +26,7 @@ const dest = cfg.to[cfg.to.length - 1];
 const leg = legRows(p1, "outbound", AIRPORT, dest);
 // The Express names Karon and Kata in its timetable; it does not serve the other trip pages.
 const rows: Row[] = [
-  { route: p1, times: leg.map((x) => x[0]), arrs: leg.map((x) => x[1]), getOff: findStop(p1, dest) },
+  { route: p1, times: leg.map((x) => x[0]), arrs: leg.map((x) => x[1]), arrStop: findStop(p1, dest), getOff: cfg.to.length === 1 ? findStop(p1, dest) : undefined },
   ...(trip === "kataKaron" ? [{ route: route("P3"), times: route("P3").schedules.outbound!.times }] : []),
 ];
 const facts = [
