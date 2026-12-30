@@ -60,7 +60,7 @@ const noteFor = (k: "outbound" | "inbound") => (k === "outbound" ? rt.noteOut : 
     const note = noteFor(k);
     return (
       <div data-dir-panel={k} hidden={i > 0} class="grid lg:grid-cols-12 gap-x-8 gap-y-10 p-5 md:p-8">
-        <div class="lg:col-span-5">
+        <div class="order-2 lg:order-none lg:col-span-5">
           <div class="flex items-center justify-between mb-3">
             <div class="label">⟁ {d.ui.stops} · {stops.length}</div>
           </div>
