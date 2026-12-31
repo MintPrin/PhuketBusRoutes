@@ -5,7 +5,7 @@ import { dict, fill, pathFor, type Lang } from "../lib/i18n";
 import { fareText, findStop, legRows, mapsUrl, route, stopName, stopAlt, type Route, type Stop } from "../lib/routes";
 import { slugOf, type PageKey } from "../lib/pages";
 import { AIRPORT, P1_PATONG_IN, P1_PATONG_OUT } from "../lib/content";
-import { PLACE_IDS, placeName, placeNames, searchStops } from "../lib/places";
+import { PLACE_IDS, distanceText, placeName, placeNames, searchSights, searchStops } from "../lib/places";
 import BusArt from "./BusArt.astro";
 import NextBlock from "./NextBlock.astro";
 import DriverBtn from "./DriverBtn.astro";
@@ -28,7 +28,7 @@ const p1Out = (to: string): Bus => {
 };
 const p1In = (from: string): Bus => {
   const leg = legRows(p1, "inbound", from, AIRPORT);
-  return { route: p1, times: leg.map((x) => x[0]), arrs: leg.map((x) => x[1]), board: findStop(p1, from), getOff: findStop(p1, AIRPORT) };
+  return { route: p1, times: leg.map((x) => x[0]), arrs: leg.map((x) => x[1]), board: findStop(p1, from, "inbound"), getOff: findStop(p1, AIRPORT) };
 };
 const expressOut: Bus = { route: p3, times: p3.schedules.outbound!.times };
 // The Express return timetable is unverified: say so instead of counting down to it.
@@ -46,7 +46,7 @@ const place = (id: string, page: PageKey, buses: Bus[]): Place => ({
   name: id === "town" ? m.areaTown : id === "oldtown" ? m.areaOldTown : (a as Record<string, string>)[id],
   th: id === "town" ? mt.areaTown : id === "oldtown" ? mt.areaOldTown : (at as Record<string, string>)[id],
 });
-const townIn: Bus = { route: p2, times: p2.schedules.inbound!.times, board: findStop(p2, T1), getOff: findStop(p2, AIRPORT) };
+const townIn: Bus = { route: p2, times: p2.schedules.inbound!.times, board: findStop(p2, T1, "inbound"), getOff: findStop(p2, AIRPORT) };
 
 const modes: { id: string; label: string; places: Place[] }[] = [
   { id: "from", label: d.ui.fromAirport, places: [
@@ -133,6 +133,14 @@ const stopLine = (s: Stop) => ({ name: stopName(s, lang), other: stopAlt(s, lang
           <a href={`${pathFor(lang, r.slug)}#${anchor}`} class={rowClass} style={`border-left:8px solid ${r.color}`}>
             <span class="min-w-0"><b class="block text-lg leading-tight">{stopName(stop, lang)}</b><span class="block text-[0.9375rem] text-ink-soft leading-snug" lang={lang === "th" ? "en" : "th"}>{stopAlt(stop, lang)}</span></span>
             <span class="shrink-0 max-w-[45%] text-right text-[0.9375rem] font-bold leading-tight">{copy(r.id).name}</span>
+          </a>
+        </li>
+      ))}
+      {searchSights.map((s) => (
+        <li hidden data-names={s.names.join("|")}>
+          <a href={`${pathFor(lang, s.route.slug)}#${s.anchor}`} class={rowClass} style={`border-left:8px solid ${s.walkable ? s.route.color : "#C9C2B2"}`}>
+            <span class="min-w-0"><b class="block text-lg leading-tight">{lang === "th" && s.th ? s.th : s.en}</b><span class="block text-[0.9375rem] text-ink-soft leading-snug">{fill(s.walkable ? d.ui.sightNear : d.ui.sightFar, { stop: stopName(s.stop, lang), dist: distanceText(s.metres, lang) })}</span></span>
+            {s.walkable && <span class="shrink-0 max-w-[35%] text-right text-[0.9375rem] font-bold leading-tight">{copy(s.route.id).name}</span>}
           </a>
         </li>
       ))}

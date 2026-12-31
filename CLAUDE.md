@@ -15,6 +15,7 @@ Every route and trip has its own indexable URL. Before October 2026 the site was
 ```
 src/
 ├── data/routes.json        # Single source of truth for facts: stops, times, fares, passes, boarding flags
+├── data/sights.json        # Sights and hotels the home search knows, with locations
 ├── i18n/<lang>.json        # All copy. en.json is the source; others must match its keys/placeholders/numbers
 ├── lib/
 │   ├── i18n.ts             # LANGS, dict(), fill(), pathFor()/urlFor()
@@ -56,8 +57,10 @@ Pages: home, 5 route pages, airport hub (`/phuket-airport-bus`), trip pages (`/p
 - After a data check, update `lastVerified` on the route.
 - Next departure: computed in the browser from `data-times` in the HTML, always in Phuket time, never from the device time zone. Lists that feed it must be confirmed times: a direction flagged `inboundUnverified` and frequency-only routes (Dragon Line) get no countdown. Labels say "next departure" and "scheduled", never "live". After the last bus the page shows the first bus tomorrow.
 - Home picker (`HomePicker.astro`): tiles are real links to trip pages; with scripts they open an answer already in the HTML. Every answer is built from `routes.json` (Smart Bus legs from the `stopTimes` matrix). Unverified directions show their note and no countdown.
-- Home search (`lib/search.mjs`, `lib/places.ts`): spelling guesses show only when nothing matches as typed, and never open by themselves. `SPELLINGS` holds other spellings of the same names only; never map a hotel or sight to a stop without a source. What visitors type is not tracked or sent.
+- Home search (`lib/search.mjs`, `lib/places.ts`): spelling guesses show only when nothing matches as typed, and never open by themselves. `SPELLINGS` holds other spellings of the same names only. Hotels and sights live in `data/sights.json` with their OpenStreetMap location and id; the nearest stop and distance are computed at build, never typed in. Over 1 km the row says there is no stop nearby. OpenStreetMap must stay credited (home page, sources).
+- Stop pins: `pin` (and `pinBack` for the other side of the road) in `routes.json`. P1, P4, P5 come from the operator tracker (`https://smartbus.phuket.cloud/api/stops`), P2 from Phuket OneMap (`https://onemap.phuket.cloud`, 2025 map). No source, no pin: the link then searches the name (all of P3, plus Thalang, Boat Lagoon and Phuket Town on P2, Suriyadet Circle and Downtown Market on P5).
 - Home answers live in the address hash. Phones: opening one adds a history entry so Back returns to the tiles. Set the hash, never `pushState`/`replaceState` (Umami counts those as page views).
+- "Report a mistake" (`Feedback.astro`): posts to Web3Forms, which emails the owner. No server, no address on the page. The key in `data/site.json` is public by design; empty key = no form.
 - Page order on every page: heading, next departure with boarding and fare, the one-line notice, then the intro (`PageHead` default slot).
 - Bus drawings: colours come from `livery` in `routes.json`, which must name its source. A route without `livery` gets a dashed outline and no colour word (P4, P5 today).
 - The site's P1–P5 codes are internal. Do not show them to visitors, except "P3", which is painted on the Express bus.
@@ -109,5 +112,5 @@ npm run indexnow     # After deploy to main: notify Bing/Yandex/Naver of all URL
 - Simple, direct language
 - Ask before adding new external deps or reintroducing a backend
 - Mobile-first design preserved
-- Interaction events: only `driver_card` and `place_pick` (GA4 + Umami) and `direction` (GA4). Umami's free plan caps events across all of the owner's sites, so add none without asking. No personal data in events.
+- Interaction events: only `driver_card` and `place_pick` (GA4 + Umami) and `direction`, `search_none` (GA4). `search_none` carries the search text that found nothing, only if it is 3 to 40 letters with no digits or @. Umami's free plan caps events across all of the owner's sites, so add none without asking. No personal data in events.
 - Design tokens live in `tailwind.config.mjs` and `src/styles/global.css`: text never below 15px, tap targets 44px, motion only under `motion-safe`.

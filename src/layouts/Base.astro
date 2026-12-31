@@ -1,6 +1,7 @@
 ---
 import "../styles/global.css";
 import Nav from "../components/Nav.astro";
+import Feedback from "../components/Feedback.astro";
 import Footer from "../components/Footer.astro";
 import { LANGS, SITE, langMeta, urlFor, dict, type Lang } from "../lib/i18n";
 import { PAGES } from "../lib/pages";
@@ -80,6 +81,7 @@ const ui = d.ui;
     <main id="main">
       <slot />
     </main>
+    <Feedback lang={lang} />
     <Footer lang={lang} slug={slug} />
     {lang !== "th" && (
       <dialog id="driver" lang="th" aria-labelledby="driver-stop" class="w-[min(92vw,30rem)] rounded-card p-0 bg-white text-ink shadow-cut">

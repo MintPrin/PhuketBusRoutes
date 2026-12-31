@@ -111,6 +111,7 @@ const fareLine = ROUTES.map((r) => `${d.routes[r.id].name} ${fareText(r, lang)}`
       <p class="mt-3 text-xl leading-snug">{h.aboutQuote}</p>
       <h3 class="mt-5 label">{d.ui.sources}</h3>
       <p class="text-ink-soft">{h.sourcesText}</p>
+      <p class="text-ink-soft">{d.ui.mapCredit} <a class="u" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a></p>
       <p class="mt-3 text-[0.9375rem] text-ink-soft">{fill(d.ui.lastChecked, { date: modified })}</p>
       <p class="mt-2"><a class="u inline-flex items-center min-h-[44px] font-bold" href={pathFor(lang, slugOf("about"))}>{d.pages.about.h1}</a></p>
     </div>

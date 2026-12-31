@@ -1,7 +1,8 @@
 import data from "../data/routes.json";
 import { dict, fill, type Lang } from "./i18n";
 
-export type Stop = { en: string; th: string };
+/** `pin` is [lat, lon] from the operator or city stop map; `pinBack` is the same stop across the road, for the return direction. No pin = no source. */
+export type Stop = { en: string; th: string; pin?: [number, number]; pinBack?: [number, number] };
 type Fare =
   | { type: "flat"; amount: number }
   | { type: "distance"; min: number; max: number; steps: number[] }
@@ -37,7 +38,7 @@ export type Route = {
   livery?: { body: string; band?: string; stripes?: string[]; mark?: string; source: string };
 };
 
-export const ROUTES = data as Route[];
+export const ROUTES = data as unknown as Route[];
 export const route = (id: Route["id"]) => ROUTES.find((r) => r.id === id)!;
 
 /** Text colour that stays readable on a route's line colour. */
@@ -45,9 +46,13 @@ export const onColor = (r: Route) => (r.id === "P3" || r.id === "P5" ? "#FFFFFF"
 
 export const stopName = (s: Stop, lang: Lang) => (lang === "th" ? s.th : s.en);
 export const stopAlt = (s: Stop, lang: Lang) => (lang === "th" ? s.en : s.th);
-export const findStop = (r: Route, en: string): Stop =>
-  [...r.stops, ...(r.stopsInbound ?? [])].find((s) => s.en === en) ?? { en, th: en };
-export const inboundStops = (r: Route) => r.stopsInbound ?? [...r.stops].reverse();
+export const inboundStops = (r: Route): Stop[] =>
+  r.stopsInbound ?? [...r.stops].reverse().map((s) => ({ ...s, pin: s.pinBack ?? s.pin }));
+/** Pass the direction when the stop's pin matters: each direction boards on its own side of the road. */
+export const findStop = (r: Route, en: string, dir: Dir = "outbound"): Stop => {
+  const lists = [r.stops, inboundStops(r)];
+  return (dir === "outbound" ? lists : lists.reverse()).flat().find((s) => s.en === en) ?? { en, th: en };
+};
 
 export function duration(min: number, lang: Lang): string {
   const ui = dict(lang).ui;
@@ -107,5 +112,6 @@ export const totalDepartures = () =>
 
 export const totalStops = () => ROUTES.reduce((n, r) => n + r.stops.length, 0);
 
+/** Exact pin when we have a source for it, otherwise a search for the name. */
 export const mapsUrl = (s: Stop) =>
-  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${s.en}, Phuket`)}`;
+  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.pin ? s.pin.join(",") : `${s.en}, Phuket`)}`;

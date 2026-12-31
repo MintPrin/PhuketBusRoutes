@@ -1,5 +1,5 @@
 import { SITE, dict, urlFor, type Lang } from "./i18n";
-import type { Route } from "./routes";
+import { inboundStops, type Route } from "./routes";
 
 export type QA = { q: string; a: string };
 type LD = Record<string, unknown>;
@@ -45,8 +45,8 @@ export function busTripLd(r: Route, lang: Lang, name: string): LD[] {
   return (["outbound", "inbound"] as const)
     .filter((k) => r.schedules[k])
     .map((k) => {
-      const stops = k === "outbound" ? r.stops : (r.stopsInbound ?? [...r.stops].reverse());
-      const stopLd = (i: number) => ({ "@type": "BusStop", name: lang === "th" ? stops[i].th : stops[i].en });
+      const stops = k === "outbound" ? r.stops : (inboundStops(r));
+      const stopLd = (i: number) => ({ "@type": "BusStop", name: lang === "th" ? stops[i].th : stops[i].en, ...(stops[i].pin && { geo: { "@type": "GeoCoordinates", latitude: stops[i].pin![0], longitude: stops[i].pin![1] } }) });
       return {
         "@context": "https://schema.org",
         "@type": "BusTrip",

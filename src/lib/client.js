@@ -175,10 +175,22 @@ if (picker) {
   window.addEventListener("popstate", function (e) { swiped = !!e.hasUAVisualTransition; });
   window.addEventListener("hashchange", function () { follow(false); swiped = false; });
 
-  // Search: every place and stop is already in the page; typing only shows the ones that fit. Nothing typed is sent anywhere.
+  // Search: every place and stop is already in the page; typing only shows the ones that fit. Only a search that finds nothing is counted.
   var list = picker.querySelector("[data-search-list]"), rows = all("li", list);
   var names = rows.map(function (li) { return li.dataset.names.split("|"); });
   var count = picker.querySelector("[data-search-count]"), none = picker.querySelector("[data-search-none]");
+  // Searches that find nothing show which places people miss. GA4 only (free, no cap), never Umami.
+  // Letters only and short, so an email address, phone number or booking code never leaves the page.
+  var missTimer, missed = {};
+  var countMiss = function (term) {
+    clearTimeout(missTimer);
+    term = term.trim().toLowerCase();
+    if (term.length < 3 || term.length > 40 || !/^[\p{L}\p{M}\s'’.-]+$/u.test(term) || missed[term]) return;
+    missTimer = setTimeout(function () {
+      missed[term] = true;
+      try { window.gtag && window.gtag("event", "search_none", { search_term: term }); } catch (e) {}
+    }, 1500);
+  };
   var look = function () {
     var on = !!plain(box.value);
     var hits = on ? search(box.value, names, 6) : [];
@@ -187,6 +199,7 @@ if (picker) {
     hits.forEach(function (i) { list.appendChild(rows[i]); });
     list.hidden = !hits.length;
     none.hidden = !on || !!hits.length;
+    countMiss(on && !hits.length ? box.value : "");
     count.textContent = hits.length ? count.dataset.searchCount.replace("#", hits.length) : on ? none.firstChild.textContent : "";
   };
   box.addEventListener("input", look);
@@ -196,4 +209,30 @@ if (picker) {
     if (a) { e.preventDefault(); a.focus(); }
   });
   look(); // the browser may bring back typed text after a reload
+}
+
+// "Report a mistake": stays on the page; the text is kept if sending fails.
+var fb = document.querySelector("[data-feedback]");
+if (fb) {
+  fb.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var status = document.querySelector("[data-feedback-status]"), send = fb.querySelector("button");
+    status.textContent = "";
+    send.disabled = true;
+    // Airport wifi can hang for ever: give up after 15 seconds so the visitor can try again.
+    var stop = new AbortController(), timer = setTimeout(function () { stop.abort(); }, 15000);
+    fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      signal: stop.signal,
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({
+        access_key: fb.dataset.feedback, from_name: "Phuket Bus Routes", subject: "Mistake report: " + location.pathname,
+        message: fb.message.value, page: location.origin + location.pathname, language: fb.dataset.lang, botcheck: fb.botcheck.checked,
+      }),
+    }).then(function (r) { return r.json(); }).then(function (r) {
+      if (!r.success) throw new Error(r.message);
+      fb.hidden = true;
+      status.textContent = fb.dataset.thanks;
+    }).catch(function () { status.textContent = fb.dataset.fail; }).then(function () { clearTimeout(timer); send.disabled = false; });
+  });
 }

@@ -1,5 +1,6 @@
-// What the home search can find: the picker's places first, then every stop on every route.
-import { LANGS, dict, type Lang } from "./i18n";
+// What the home search can find: the picker's places first, then every stop on every route, then sights and hotels.
+import sights from "../data/sights.json";
+import { LANGS, dict, langMeta, type Lang } from "./i18n";
 import { ROUTES, inboundStops, type Route, type Stop } from "./routes";
 
 export const PLACE_IDS = ["patong", "karon", "kata", "rawai", "kamala", "surin", "town", "oldtown", "airport"] as const;
@@ -10,7 +11,7 @@ export const placeName = (id: PlaceId, lang: Lang): string => {
   return id === "town" ? d.pages.map.areaTown : id === "oldtown" ? d.pages.map.areaOldTown : d.areas[id];
 };
 
-// Other spellings of the same names only. Never map a hotel or sight to a stop here: that is a new fact and needs a source.
+// Other spellings of the same names only. Hotels and sights go in data/sights.json with their location.
 const SPELLINGS: Partial<Record<PlaceId, string[]>> = {
   patong: ["Pa Tong", "Ptong", "Hat Patong", "ปาตอง", "หาดป่าตอง"],
   karon: ["Ka Ron", "Garon", "Hat Karon", "หาดกะรน", "การน"],
@@ -28,13 +29,34 @@ export const placeNames = (id: PlaceId) => [...new Set([...LANGS.map((l) => plac
 export const stopAnchor = (r: Route, dir: "outbound" | "inbound", i: number) => `${r.slug}-${dir === "outbound" ? "out" : "in"}-${i + 1}`;
 
 const placeEn = new Set([...PLACE_IDS.map((id) => placeName(id, "en")), "Phuket International Airport"]);
-/** Every stop once per route, with the anchor of its line on the route page. Stops named like a place are left to the place. */
-export const searchStops: { route: Route; stop: Stop; anchor: string }[] = ROUTES.flatMap((route) => {
-  const seen = new Set<string>();
-  return (["outbound", "inbound"] as const).flatMap((dir) =>
-    (dir === "outbound" ? route.stops : inboundStops(route)).flatMap((stop, i) => {
-      if (seen.has(stop.en) || placeEn.has(stop.en)) return [];
-      seen.add(stop.en);
-      return [{ route, stop, anchor: stopAnchor(route, dir, i) }];
-    }));
+type StopLine = { route: Route; stop: Stop; anchor: string };
+/** Every stop in each direction, with the anchor of its line on the route page. */
+const stopLines: StopLine[] = ROUTES.flatMap((route) =>
+  (["outbound", "inbound"] as const).flatMap((dir) =>
+    (dir === "outbound" ? route.stops : inboundStops(route)).map((stop, i) => ({ route, stop, anchor: stopAnchor(route, dir, i) }))));
+/** The search list: each stop once per route. Stops named like a place are left to the place. */
+export const searchStops = stopLines.filter(({ route, stop }, i) =>
+  !placeEn.has(stop.en) && stopLines.findIndex((x) => x.route === route && x.stop.en === stop.en) === i);
+
+/** Straight-line metres; exact enough at island size. */
+export function metresBetween([a, b]: [number, number], [c, d]: [number, number]): number {
+  const rad = Math.PI / 180;
+  return 6371000 * Math.hypot((c - a) * rad, (d - b) * rad * Math.cos(a * rad));
+}
+/** Beyond this we say there is no stop nearby instead of sending someone on a long walk. */
+const WALKABLE = 1000;
+// Where you can get off. Smart Bus counts only stops served coming from the airport: some Patong stops are for the way back only.
+const dropOffs = stopLines.filter(({ route, anchor, stop }) => stop.pin && !(route.id === "P1" && anchor.includes("-in-")));
+
+type Sight = { en: string; th: string; also?: string[]; at: [number, number]; osm: string };
+export const searchSights = (sights as unknown as Sight[]).map((s) => {
+  const [near] = dropOffs.map((x) => ({ ...x, metres: metresBetween(s.at, x.stop.pin!) })).sort((a, b) => a.metres - b.metres);
+  return { ...s, ...near, walkable: near.metres <= WALKABLE, names: [s.en, s.th, ...(s.also ?? [])].filter(Boolean) };
 });
+
+/** "250 m" or "1.7 km", in the page's language. Rounded: these are straight lines to the middle of a place. */
+export function distanceText(metres: number, lang: Lang): string {
+  const near = metres < 950;
+  return new Intl.NumberFormat(langMeta(lang).htmlLang, { style: "unit", unit: near ? "meter" : "kilometer", maximumFractionDigits: near ? 0 : 1 })
+    .format(near ? Math.max(50, Math.round(metres / 50) * 50) : metres / 1000);
+}

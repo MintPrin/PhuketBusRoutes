@@ -29,7 +29,7 @@ type Wait = { route: Route; stop: Stop; times: string[]; arrs?: string[] };
 const waits: Wait[] = page !== "toAirport" ? [] : [
   ...p1.stopTimes!.inbound.stops.filter((s) => s !== AIRPORT).map((s) => {
     const leg = legRows(p1, "inbound", s, AIRPORT);
-    return { route: p1, stop: findStop(p1, s), times: leg.map((x) => x[0]), arrs: leg.map((x) => x[1]) };
+    return { route: p1, stop: findStop(p1, s, "inbound"), times: leg.map((x) => x[0]), arrs: leg.map((x) => x[1]) };
   }),
   { route: p2, stop: inboundStops(p2)[0], times: p2.schedules.inbound!.times },
 ];
