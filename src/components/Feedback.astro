@@ -1,24 +1,20 @@
 ---
-// "Report a mistake": sends to the owner's inbox through Web3Forms, so no server and no address on the page.
-// The key in data/site.json is public by design. No key, no form.
-import site from "../data/site.json";
+// "Report a mistake": posts to api/report.js, which passes it to the owner's Telegram.
 import { dict, type Lang } from "../lib/i18n";
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const ui = dict(lang).ui;
 ---
-{site.feedbackKey && (
-  <section data-js class="wrap py-6">
-    <details class="card px-4 max-w-[640px]">
-      <summary class="list-none cursor-pointer flex items-center min-h-[56px] font-bold text-lg underline decoration-2 underline-offset-4">{ui.fbTitle}</summary>
-      <form data-feedback={site.feedbackKey} data-lang={lang} data-thanks={ui.fbThanks} data-fail={ui.fbFail} class="grid gap-3 pb-4">
-        <label for="fb-text" class="label">{ui.fbLabel}</label>
-        <textarea id="fb-text" name="message" required minlength="5" maxlength="1000" rows="4" aria-describedby="fb-hint" class="w-full px-4 py-3 bg-white rounded-[14px] border-2 border-ink text-lg"></textarea>
-        <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
-        <p id="fb-hint" class="text-[0.9375rem] text-ink-soft">{ui.fbHint}</p>
-        <button class="btn justify-self-start">{ui.fbSend}</button>
-      </form>
-      <p data-feedback-status role="status" class="font-bold empty:hidden pb-4"></p>
-    </details>
-  </section>
-)}
+<section data-js class="wrap py-6">
+  <details class="card px-4 max-w-[640px]">
+    <summary class="list-none cursor-pointer flex items-center min-h-[56px] font-bold text-lg underline decoration-2 underline-offset-4">{ui.fbTitle}</summary>
+    <form data-feedback data-lang={lang} data-thanks={ui.fbThanks} data-fail={ui.fbFail} data-links={ui.fbLinks} data-busy={ui.fbBusy} class="grid gap-3 pb-4">
+      <label for="fb-text" class="label">{ui.fbLabel}</label>
+      <textarea id="fb-text" name="message" required minlength="5" maxlength="1000" rows="4" aria-describedby="fb-hint" class="w-full px-4 py-3 bg-white rounded-[14px] border-2 border-ink text-lg"></textarea>
+      <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
+      <p id="fb-hint" class="text-[0.9375rem] text-ink-soft">{ui.fbHint}</p>
+      <button class="btn justify-self-start">{ui.fbSend}</button>
+    </form>
+    <p data-feedback-status role="status" class="font-bold empty:hidden pb-4"></p>
+  </details>
+</section>

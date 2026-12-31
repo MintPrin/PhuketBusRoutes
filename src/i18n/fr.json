@@ -86,6 +86,8 @@
     "fbSend": "Envoyer",
     "fbThanks": "Merci. Nous allons vérifier.",
     "fbFail": "Échec de l'envoi. Vérifiez votre connexion et réessayez.",
+    "fbLinks": "Retirez l'adresse web, puis renvoyez le message.",
+    "fbBusy": "Trop de messages en ce moment. Réessayez dans 10 minutes.",
     "whereTo": "Où allez-vous ?",
     "pickPlace": "Choisissez un lieu pour voir le bus, l'heure et l'arrêt.",
     "leavingAirport": "Prochains départs de l'aéroport",

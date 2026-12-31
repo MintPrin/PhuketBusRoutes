@@ -60,7 +60,7 @@ Pages: home, 5 route pages, airport hub (`/phuket-airport-bus`), trip pages (`/p
 - Home search (`lib/search.mjs`, `lib/places.ts`): spelling guesses show only when nothing matches as typed, and never open by themselves. `SPELLINGS` holds other spellings of the same names only. Hotels and sights live in `data/sights.json` with their OpenStreetMap location and id; the nearest stop and distance are computed at build, never typed in. Over 1 km the row says there is no stop nearby. OpenStreetMap must stay credited (home page, sources).
 - Stop pins: `pin` (and `pinBack` for the other side of the road) in `routes.json`. P1, P4, P5 come from the operator tracker (`https://smartbus.phuket.cloud/api/stops`), P2 from Phuket OneMap (`https://onemap.phuket.cloud`, 2025 map). The tracker and OneMap share the same coordinates and both can be outdated, so they count as ONE source: a pin stays only if OpenStreetMap shows the stop or its namesake beside it, or the operator's Facebook map does (checked 2026-12-31). Where they disagree with an operator's Facebook post on times, stops or routes, Facebook wins. No support, no pin: the link then searches the name (all of P3, Thalang, Boat Lagoon and Phuket Town on P2, PTT Kathu on P4, Suriyadet Circle and Downtown Market on P5).
 - Home answers live in the address hash. Phones: opening one adds a history entry so Back returns to the tiles. Set the hash, never `pushState`/`replaceState` (Umami counts those as page views).
-- "Report a mistake" (`Feedback.astro`): posts to Web3Forms, which emails the owner. No server, no address on the page. The key in `data/site.json` is public by design; empty key = no form.
+- "Report a mistake" (`Feedback.astro`): posts to `api/report.js`, a small Vercel function that passes it to the owner's private Telegram bot. It stores nothing. `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` live only in the Vercel project settings; this repo is public, so never write them here. Limits: 3 reports per visitor and 20 in total per 10 minutes, no links, 1,000 characters.
 - Page order on every page: heading, next departure with boarding and fare, the one-line notice, then the intro (`PageHead` default slot).
 - Bus drawings: colours come from `livery` in `routes.json`, which must name its source. A route without `livery` gets a dashed outline and no colour word (P4, P5 today).
 - The site's P1–P5 codes are internal. Do not show them to visitors, except "P3", which is painted on the Express bus.
@@ -82,7 +82,7 @@ Travellers often land without data, so `/sw.js` saves every page of the visitor'
 
 ## Hard restrictions
 - **NEVER** edit `dist/**` — generated output
-- **NEVER** reintroduce a server or real API endpoints — static-only on Vercel
+- **NEVER** reintroduce a server or real API endpoints — static-only on Vercel. The one exception, approved by Mint on 2026-12-31, is `api/report.js`
 - **NEVER** invoke Replit-specific commands or flows
 
 ## Dev commands
