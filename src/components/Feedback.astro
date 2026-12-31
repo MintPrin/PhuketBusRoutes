@@ -1,14 +1,26 @@
 ---
-// "Report a mistake": posts to api/report.js, which passes it to the owner's Telegram.
+// "Report a mistake" and other feedback: posts to api/report.js, which passes it to the owner's Telegram.
 import { dict, type Lang } from "../lib/i18n";
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const ui = dict(lang).ui;
+const kinds = { time: ui.fbKindTime, fare: ui.fbKindFare, stop: ui.fbKindStop, idea: ui.fbKindIdea, other: ui.fbKindOther };
 ---
 <section data-js class="wrap py-6">
   <details class="card px-4 max-w-[640px]">
-    <summary class="list-none cursor-pointer flex items-center min-h-[56px] font-bold text-lg underline decoration-2 underline-offset-4">{ui.fbTitle}</summary>
+    <summary class="list-none cursor-pointer flex items-center min-h-[56px] py-3 font-bold text-lg underline decoration-2 underline-offset-4">{ui.fbTitle}</summary>
     <form data-feedback data-lang={lang} data-thanks={ui.fbThanks} data-fail={ui.fbFail} data-links={ui.fbLinks} data-busy={ui.fbBusy} class="grid gap-3 pb-4">
+      <fieldset>
+        <legend class="label mb-2">{ui.fbKind}</legend>
+        <div class="flex flex-wrap gap-2">
+          {Object.entries(kinds).map(([value, text]) => (
+            <label class="cursor-pointer">
+              <input type="radio" name="kind" value={value} class="peer sr-only" />
+              <span class="inline-flex items-center min-h-[44px] px-4 rounded-full border-2 border-ink bg-white font-bold text-[0.9375rem] peer-checked:bg-ink peer-checked:text-white peer-checked:before:content-['✓'] peer-checked:before:mr-1.5 peer-focus-visible:outline peer-focus-visible:outline-[3px] peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ink">{text}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
       <label for="fb-text" class="label">{ui.fbLabel}</label>
       <textarea id="fb-text" name="message" required minlength="5" maxlength="1000" rows="4" aria-describedby="fb-hint" class="w-full px-4 py-3 bg-white rounded-[14px] border-2 border-ink text-lg"></textarea>
       <label for="fb-email" class="label">{ui.fbEmail}</label>

@@ -227,7 +227,7 @@ if (fb) {
       method: "POST",
       signal: stop.signal,
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ message: fb.message.value, email: fb.email.value, page: location.pathname, view: location.hash, took: Date.now() - opened, language: fb.dataset.lang, botcheck: fb.botcheck.checked }),
+      body: JSON.stringify({ kind: fb.kind.value, message: fb.message.value, email: fb.email.value, page: location.pathname, view: location.hash, took: Date.now() - opened, language: fb.dataset.lang, botcheck: fb.botcheck.checked }),
     }).then(function (r) {
       if (r.status === 422) { status.textContent = fb.dataset.links; return; }
       if (r.status === 429) { status.textContent = fb.dataset.busy; return; }

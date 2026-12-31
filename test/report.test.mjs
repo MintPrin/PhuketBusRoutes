@@ -17,12 +17,13 @@ const post = async (body, headers = {}) => {
   }));
   return r.status;
 };
-const make = (o = {}) => ({ message: `The 08:15 bus left at 08:30. Fare was 100.50 (${++n})`, email: "", page: "/th/phuket-smart-bus", view: "#to-patong", language: "th", botcheck: false, took: 9000, ...o });
+const make = (o = {}) => ({ kind: "time", message: `The 08:15 bus left at 08:30. Fare was 100.50 (${++n})`, email: "", page: "/th/phuket-smart-bus", view: "#to-patong", language: "th", botcheck: false, took: 9000, ...o });
 
 test("a report reaches Telegram with page, time, language, device and email, but no IP address", async () => {
   assert.equal(await post(make({ email: "a.b+c@mail.example" }), { "user-agent": "iPhone Mobile" }), 200);
   const { text, chat_id } = sent[0];
   assert.equal(chat_id, "42");
+  assert.match(text, /^<b>🕐 Wrong time<\/b>\n/);
   assert.match(text, /The 08:15 bus/);
   assert.match(text, /https:\/\/phuketbusroutes\.com\/th\/phuket-smart-bus#to-patong\n/);
   assert.match(text, /Sent:<\/b> \w{3}, \d+ \w+ \d{4}, \d\d:\d\d \(Phuket time\)/);
@@ -33,7 +34,7 @@ test("a report reaches Telegram with page, time, language, device and email, but
 });
 
 test("a visitor cannot add formatting or hidden characters", async () => {
-  assert.equal(await post(make({ message: "<b>bold</b> & \u202Eevil\u200B\u0000 text</blockquote>" })), 200);
+  assert.equal(await post(make({ kind: undefined, message: "<b>bold</b> & \u202Eevil\u200B\u0000 text</blockquote>" })), 200);
   assert.ok(sent[0].text.includes("<blockquote>&lt;b&gt;bold&lt;/b&gt; &amp; evil text&lt;/blockquote&gt;</blockquote>"));
 });
 
@@ -63,8 +64,9 @@ test("junk never reaches Telegram", async () => {
   }
 });
 
-test("a made-up page or language is not passed on", async () => {
-  assert.equal(await post(make({ page: "//evil.example", view: "#<a>", language: "__proto__" })), 200);
+test("a made-up topic, page or language is not passed on", async () => {
+  assert.equal(await post(make({ kind: "toString", page: "//evil.example", view: "#<a>", language: "__proto__" })), 200);
+  assert.match(sent[0].text, /^<b>🚌 New message/);
   assert.match(sent[0].text, /Page:<\/b> unknown\n/);
   assert.doesNotMatch(sent[0].text, /evil|<a>|proto/);
 });
