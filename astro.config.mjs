@@ -5,4 +5,5 @@ export default defineConfig({
   site: "https://phuketbusroutes.com",
   trailingSlash: "never",
   build: { format: "file" },
+  compressHTML: true, // Astro 7 changed the default, which drops spaces between inline words and links
 });
