@@ -66,7 +66,6 @@
     "offlineNone": "Vous êtes hors ligne et cette page n'a pas encore été enregistrée. Ouvrez le site une fois en ligne : ensuite, toutes les pages dans votre langue fonctionnent hors ligne pendant {days} jours.",
     "offlineTip": "Fonctionne hors ligne : ouvrez le site une fois avant votre vol.",
     "holidayNotice": "Trafic des fêtes : selon Phuket Smart Bus, les routes sont chargées du 25 décembre au 4 janvier et les bus peuvent avoir du retard. Prévoyez de la marge.",
-    "route8580": "Pas encore dans ce guide : la ligne de bus 8580 de l'administration provinciale de Phuket, entre l'aéroport et Rawai. À partir du 1 janvier, elle se prend à l'aéroport au point de prise en charge des transports publics. Nous n'avons trouvé ni horaires officiels ni liste d'arrêts, donc nous n'affichons aucun horaire. Renseignements : {phone}.",
     "nextDeparture": "Prochain départ",
     "inMin": "dans {n} min",
     "leavingNow": "départ imminent",
@@ -171,16 +170,25 @@
       "summary": "Boucle gratuite dans la vieille ville de Phuket, au départ du parking PKCD",
       "boarding": "Départ du parking PKCD (PKCD Parking), dans la vieille ville de Phuket. Vous pouvez monter à n'importe quel arrêt signalé de la boucle.",
       "note": "Gratuit, toutes les 30 minutes de 07:00 à 19:00, d'après le plan de ligne de l'exploitant. L'ordre des arrêts est approximatif."
+    },
+    "P6": {
+      "name": "Bus aéroport 8580",
+      "nickname": "la ligne du centre de l'île",
+      "summary": "Aéroport → Thalang → IKEA → Central Phuket → Wat Chalong → Rawai",
+      "boarding": "Dans l'aéroport, au point de prise en charge des transports publics. L'exploitant ne précise pas la sortie la plus proche : demandez au personnel de l'aéroport.",
+      "noteOut": "Ce bus ne va ni à Patong, ni à Karon, ni à Kata. Nous n'avons confirmé que le paiement par QR : si vous voulez payer en espèces, demandez d'abord au chauffeur.",
+      "livery": "Bus bleu foncé à bandes blanches, avec l'inscription Airport - Rawai",
+      "fareShort": "Le tarif dépend de la distance."
     }
   },
   "home": {
     "title": "Bus Phuket 2027 : horaires, aéroport, Patong, vieille ville",
-    "description": "5 lignes de bus de Phuket : Smart Bus, bus aéroport 8411, Airport Express, Town–Patong et Dragon Line gratuite. Horaires, arrêts, tarifs, où monter.",
+    "description": "6 lignes de bus de Phuket : Smart Bus, bus aéroport 8411 et 8580, Airport Express, Town–Patong et Dragon Line gratuite. Horaires, arrêts, tarifs, où monter.",
     "h1a": "Phuket,",
     "h1b": "en bus.",
-    "lead": "Cinq lignes, avec leurs arrêts, horaires et tarifs.",
+    "lead": "Six lignes, avec leurs arrêts, horaires et tarifs.",
     "ctaMap": "Voir le plan des bus",
-    "rosterTitleA": "Cinq bus,",
+    "rosterTitleA": "Six bus,",
     "rosterTitleB": "une île.",
     "rosterLead": "Choisissez une ligne pour voir tous ses arrêts et tous ses départs.",
     "tripAirportPatong": "Aéroport → Patong",
@@ -199,7 +207,7 @@
     "fareCardLabel": "Tarifs",
     "payCardLabel": "Paiement",
     "payCardValue": "Espèces + QR",
-    "payCardText": "Toutes les lignes payantes acceptent les espèces et le QR (PromptPay). Le Smart Bus accepte aussi les cartes Visa et Mastercard sans contact.",
+    "payCardText": "Les lignes payantes acceptent les espèces et le QR (PromptPay), sauf le bus 8580, pour lequel nous n'avons confirmé que le QR. Le Smart Bus accepte aussi les cartes Visa et Mastercard sans contact.",
     "bagCardLabel": "Bagages",
     "bagCardText": "Les valises normales voyagent gratuitement.",
     "aboutTitle": "À propos",
@@ -358,6 +366,34 @@
         }
       ]
     },
+    "P6": {
+      "title": "Bus aéroport 8580 Phuket–Rawai : horaires, arrêts, tarif 2027",
+      "description": "Bus 8580 de l'aéroport de Phuket à Central Phuket, Chalong et Rawai : {fare}, départs {first}–{last}. Horaires dans les deux sens et tous les arrêts.",
+      "h1": "Bus aéroport 8580 : de l'aéroport de Phuket à Chalong et Rawai",
+      "intro": "Le 8580 est un bus électrique de l'administration provinciale de Phuket. Il descend de l'aéroport par le centre de l'île, via Thalang, IKEA, Central Phuket et Wat Chalong, jusqu'à Rawai. Le premier bus part de l'aéroport à {first} et le dernier à {last}.",
+      "faq": [
+        {
+          "q": "Combien coûte le bus 8580 ?",
+          "a": "{fare}. Depuis l'aéroport : {s0}฿ jusqu'à Mueang Mai, {s1}฿ jusqu'à Thalang, Tha Ruea et au carrefour Darasamut, près de Central Phuket, {s2}฿ jusqu'à Nakok, {s3}฿ jusqu'à Chalong et {s4}฿ jusqu'à Rawai."
+        },
+        {
+          "q": "Où prendre le 8580 à l'aéroport de Phuket ?",
+          "a": "{boarding}"
+        },
+        {
+          "q": "À quelle heure partent le premier et le dernier bus ?",
+          "a": "Depuis l'aéroport : premier à {first}, dernier à {last}. Depuis Rawai : premier à {inFirst}, dernier à {inLast}."
+        },
+        {
+          "q": "Le 8580 va-t-il à Patong, Karon ou Kata ?",
+          "a": "Non, il passe par l'intérieur de l'île. Pour ces plages, prenez le Smart Bus à l'aéroport ({p1fare})."
+        },
+        {
+          "q": "Est-ce le même bus que le Phuket Smart Bus ?",
+          "a": "Non. Le 8580 appartient à l'administration provinciale de Phuket, dont l'application s'appelle PPAO Smart Bus. Le Phuket Smart Bus est le bus bleu clair qui longe les plages de la côte ouest."
+        }
+      ]
+    },
     "patong": {
       "title": "Bus Patong 2027 : aéroport–Patong et Patong–Phuket Town",
       "description": "Bus pour Patong : Smart Bus depuis l'aéroport ({p1fare}, environ {p1time}), Airport Express, bus à {p4fare} vers Phuket Town.",
@@ -391,10 +427,10 @@
       ]
     },
     "map": {
-      "title": "Plan des bus de Phuket 2027 : 5 lignes et bus aéroport",
-      "description": "Un plan simple des 5 lignes de bus de Phuket : Smart Bus, bus aéroport 8411, Airport Express, Town–Patong et Dragon Line gratuite. Quel bus va où.",
+      "title": "Plan des bus de Phuket 2027 : 6 lignes et bus aéroport",
+      "description": "Un plan simple des 6 lignes de bus de Phuket : Smart Bus, bus aéroport 8411 et 8580, Airport Express, Town–Patong et Dragon Line gratuite. Quel bus va où.",
       "h1": "Plan des bus de Phuket",
-      "intro": "Un plan simplifié des cinq lignes. Il montre l'ordre des arrêts et les points de correspondance, pas le tracé exact des routes. Choisissez une ligne pour voir tous ses horaires.",
+      "intro": "Un plan simplifié des six lignes. Il montre l'ordre des arrêts et les points de correspondance, pas le tracé exact des routes. Choisissez une ligne pour voir tous ses horaires.",
       "sea": "Mer d'Andaman",
       "notToScale": "Pas à l'échelle",
       "oldTown": "Vieille ville",
@@ -419,28 +455,28 @@
         },
         {
           "q": "Les bus de Phuket roulent-ils la nuit ?",
-          "a": "Le dernier Smart Bus part de l'aéroport à {p1last}. Les autres lignes s'arrêtent entre 19:00 et 22:30."
+          "a": "Le dernier Smart Bus part de l'aéroport à {p1last}. Les autres lignes s'arrêtent entre 18:15 et 22:30."
         }
       ]
     },
     "airport": {
       "title": "Bus aéroport Phuket 2027 : lequel pour Patong, Kata, Town ?",
-      "description": "3 bus de l'aéroport de Phuket comparés : Smart Bus {p1fare}, bus 8411 pour Phuket Town, Airport Express. Où monter, premier et dernier bus.",
+      "description": "4 bus de l'aéroport de Phuket comparés : Smart Bus {p1fare}, 8411 pour Phuket Town, Airport Express, 8580 pour Rawai. Où monter, premier et dernier bus.",
       "h1": "Bus de l'aéroport de Phuket : lequel prendre ?",
-      "intro": "Trois bus de ce guide partent de l'aéroport de Phuket. Prenez le Smart Bus pour les plages de la côte ouest, le 8411 orange pour Phuket Town, ou l'Airport Bus Express pour Patong, Karon et Kata.",
-      "tableTitle": "Les trois bus de l'aéroport",
+      "intro": "Quatre bus de ce guide partent de l'aéroport de Phuket. Prenez le Smart Bus pour les plages de la côte ouest, le 8411 orange pour Phuket Town, l'Airport Bus Express pour Patong, Karon et Kata, ou le 8580 bleu foncé pour Rawai via Central Phuket et Chalong.",
+      "tableTitle": "Les quatre bus de l'aéroport",
       "colBus": "Bus",
       "colGoes": "Dessert",
       "colFare": "Tarif",
       "colHours": "Départs de l'aéroport",
       "colBoard": "Où monter",
       "lateTitle": "Vous atterrissez tard ?",
-      "lateText": "Le dernier Smart Bus part de l'aéroport à {p1last}, le dernier 8411 à {p2last} et le dernier Airport Express à {p3last}. Ensuite, aucun des bus de ce guide ne circule : il vous faudra un taxi ou une application de VTC.",
+      "lateText": "Le dernier Smart Bus part de l'aéroport à {p1last}, le dernier 8580 à {p6last}, le dernier 8411 à {p2last} et le dernier Airport Express à {p3last}. Ensuite, aucun des bus de ce guide ne circule : il vous faudra un taxi ou une application de VTC.",
       "destTitle": "Où allez-vous ?",
       "faq": [
         {
           "q": "Y a-t-il un bus depuis l'aéroport de Phuket ?",
-          "a": "Oui. Nous en présentons trois : le Smart Bus vers les plages de la côte ouest, le 8411 orange vers Phuket Town, et l'Airport Bus Express vers Patong, Karon et Kata. Il existe aussi une nouvelle ligne, la 8580 vers Rawai, dont nous n'avons pas encore confirmé les horaires."
+          "a": "Oui. Nous en présentons quatre : le Smart Bus vers les plages de la côte ouest, le 8411 orange vers Phuket Town, l'Airport Bus Express vers Patong, Karon et Kata, et le 8580 vers Rawai via Central Phuket et Chalong."
         },
         {
           "q": "Quel bus de l'aéroport va à Patong ?",
@@ -452,7 +488,7 @@
         },
         {
           "q": "D'où partent les bus à l'aéroport de Phuket ?",
-          "a": "Les trois partent du côté du terminal domestique. Le Smart Bus et l'Express se prennent près de la sortie 3. Depuis les arrivées internationales, rejoignez à pied le côté domestique."
+          "a": "Le 8580 se prend dans l'aéroport, au point de prise en charge des transports publics. Les trois autres partent du côté du terminal domestique. Le Smart Bus et l'Express se prennent près de la sortie 3. Depuis les arrivées internationales, rejoignez à pied le côté domestique."
         }
       ]
     },
@@ -486,7 +522,7 @@
       "description": "Smart Bus de l'aéroport de Phuket à Rawai Beach : {p1fare}, environ {destTime}. Départs et arrivées, le retour et les bus vers le cap Phromthep.",
       "h1": "De l'aéroport de Phuket à Rawai en bus",
       "intro": "Rawai est le terminus du Smart Bus. Il part de l'aéroport environ toutes les 30 minutes, coûte {p1fare} et met environ {destTime} jusqu'à Rawai Beach.",
-      "other": "Les bus de 14:00, 15:00 et 16:00 au départ de l'aéroport continuent après Rawai jusqu'au cap Phromthep (Phromthep Cape).",
+      "other": "Les bus de 14:00, 15:00 et 16:00 au départ de l'aéroport continuent après Rawai jusqu'au cap Phromthep (Phromthep Cape). Le bus 8580 relie aussi l'aéroport à Rawai ({p6fare}), mais par l'intérieur de l'île, via Central Phuket et Chalong, et non le long des plages.",
       "faq": [
         {
           "q": "Combien coûte le bus de l'aéroport de Phuket à Rawai ?",
@@ -502,7 +538,7 @@
         },
         {
           "q": "À quelle heure part le premier bus de Rawai vers l'aéroport ?",
-          "a": "Le premier Smart Bus part de {backStop} à {backFirst} et arrive à l'aéroport à {backFirstArr}."
+          "a": "Le premier Smart Bus part de {backStop} à {backFirst} et arrive à l'aéroport à {backFirstArr}. Le 8580 commence plus tôt : son premier bus part de Rawai à {p6inFirst}."
         }
       ]
     },
@@ -587,7 +623,7 @@
       "title": "Bus pour l'aéroport de Phuket 2027 : Patong, Kata, Rawai, Town",
       "description": "Bus pour l'aéroport de Phuket : Smart Bus depuis Rawai, Kata, Karon, Patong, Kamala et Surin ({p1fare}), et bus 8411 depuis Phuket Town. Premier et dernier bus, où attendre.",
       "h1": "Bus pour l'aéroport de Phuket : où attendre et quand",
-      "intro": "Deux bus aux horaires confirmés vont à l'aéroport de Phuket : le Smart Bus, qui remonte la côte ouest, et le 8411 orange depuis Phuket Town. Trouvez votre arrêt ci-dessus pour voir le prochain bus et son heure d'arrivée à l'aéroport.",
+      "intro": "Trois bus aux horaires confirmés vont à l'aéroport de Phuket : le Smart Bus, qui remonte la côte ouest, le 8411 orange depuis Phuket Town et le 8580 depuis Rawai via Chalong. Trouvez votre arrêt ci-dessus pour voir le prochain bus et son heure d'arrivée à l'aéroport.",
       "allowTitle": "Combien de temps prévoir",
       "allowText": "Le Smart Bus met environ {patongIn} depuis Patong et environ {rawaiIn} depuis Rawai. Ce sont des horaires prévus et la circulation peut rallonger le trajet : prenez un bus qui arrive à l'aéroport bien avant la fin de l'enregistrement.",
       "faq": [
@@ -597,7 +633,7 @@
         },
         {
           "q": "À quelle heure part le premier bus pour l'aéroport de Phuket ?",
-          "a": "Depuis Phuket Town, le bus 8411 commence à {townFirst}. Sur la côte ouest, le premier Smart Bus part de Kata Palm à {kataFirst} et passe à Patong à {patongFirst}. Depuis Rawai, le premier bus est à {rawaiFirst}."
+          "a": "Depuis Phuket Town, le bus 8411 commence à {townFirst}. Sur la côte ouest, le premier Smart Bus part de Kata Palm à {kataFirst} et passe à Patong à {patongFirst}. Depuis Rawai, le premier bus est le 8580 de {p6inFirst}."
         },
         {
           "q": "À quelle heure part le dernier bus pour l'aéroport de Phuket ?",
@@ -619,7 +655,7 @@
       "faq": [
         {
           "q": "À quelle heure part le dernier bus de l'aéroport de Phuket ?",
-          "a": "À {p1last} pour le Smart Bus vers les plages de la côte ouest. Le dernier 8411 pour Phuket Town part à {p2last} et le dernier Airport Bus Express à {p3last}."
+          "a": "À {p1last} pour le Smart Bus vers les plages de la côte ouest. Le dernier 8411 pour Phuket Town part à {p2last} et le dernier Airport Bus Express à {p3last}. Le dernier 8580 pour Rawai part à {p6last}."
         },
         {
           "q": "À quelle heure part le dernier bus de Patong vers l'aéroport ?",

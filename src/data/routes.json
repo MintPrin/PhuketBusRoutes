@@ -1485,5 +1485,301 @@
    "start": "07:00",
    "end": "19:00"
   }
+ },
+ {
+  "id": "P6",
+  "slug": "airport-bus-8580",
+  "color": "#35B083",
+  "stops": [
+   {
+    "en": "Phuket International Airport",
+    "th": "สนามบินภูเก็ต"
+   },
+   {
+    "en": "Sugar Marina Hotel",
+    "th": "โรงแรมชูการ์ มารีน่า"
+   },
+   {
+    "en": "Opposite Thalang Technical College",
+    "th": "ตรงข้ามวิทยาลัยเทคนิคถลาง"
+   },
+   {
+    "en": "Mueang Mai Highway Police Box",
+    "th": "ป้อมตำรวจทางหลวงเมืองใหม่"
+   },
+   {
+    "en": "Phuket Agricultural Research and Development Center",
+    "th": "ศูนย์วิจัยและพัฒนาการเกษตรภูเก็ต"
+   },
+   {
+    "en": "Opposite Thalang Public Health Office",
+    "th": "ตรงข้ามสำนักงานสาธารณสุขอำเภอถลาง"
+   },
+   {
+    "en": "Thalang District Office",
+    "th": "ที่ว่าการอำเภอถลาง"
+   },
+   {
+    "en": "Opposite Wat Phra Nang Sang",
+    "th": "ตรงข้ามวัดถลางพระนางสร้าง"
+   },
+   {
+    "en": "Lotus's Thalang",
+    "th": "โลตัสถลาง"
+   },
+   {
+    "en": "Mae Som Pong Market",
+    "th": "ตลาดแม่สมปอง"
+   },
+   {
+    "en": "Provincial Electricity Authority Thalang",
+    "th": "การไฟฟ้าส่วนภูมิภาคอำเภอถลาง"
+   },
+   {
+    "en": "Heroines Monument Police Box",
+    "th": "ป้อมตำรวจอนุสาวรีย์"
+   },
+   {
+    "en": "Supalai Lake Ville Koh Kaew",
+    "th": "ศุภาลัยเลควิลล์ เกาะแก้ว"
+   },
+   {
+    "en": "Phuket Muslim Wittaya School",
+    "th": "โรงเรียนมุสลิมวิทยาภูเก็ต"
+   },
+   {
+    "en": "Premium Outlet",
+    "th": "พรีเมี่ยมเอ้าท์เล็ท"
+   },
+   {
+    "en": "IKEA",
+    "th": "อีเกีย"
+   },
+   {
+    "en": "Krungsri Bank Bypass",
+    "th": "ธนาคารกรุงศรี บายพาส"
+   },
+   {
+    "en": "Opposite Big C Phuket",
+    "th": "ตรงข้ามบิ๊กซีภูเก็ต"
+   },
+   {
+    "en": "Baan & Beyond",
+    "th": "บ้านแอนด์บียอนด์"
+   },
+   {
+    "en": "Kajonkiat Pattana School",
+    "th": "โรงเรียนขจรเกียรติพัฒนา"
+   },
+   {
+    "en": "Wat Chalong (in front of The Cycle shop)",
+    "th": "วัดฉลอง (หน้าร้านเดอะไซเคิ้ล)"
+   },
+   {
+    "en": "Opposite PPAO Mueang Phuket School",
+    "th": "ตรงข้ามโรงเรียน อบจ.เมืองภูเก็ต"
+   },
+   {
+    "en": "Opposite Soi Saiyuan",
+    "th": "ตรงข้ามซอยใสยวน"
+   },
+   {
+    "en": "Opposite Phuket Seashell Museum",
+    "th": "ตรงข้ามพิพิธภัณฑ์หอย"
+   },
+   {
+    "en": "Ban Rawai",
+    "th": "บ้านราไวย์"
+   }
+  ],
+  "stopsInbound": [
+   {
+    "en": "Ban Rawai",
+    "th": "บ้านราไวย์"
+   },
+   {
+    "en": "Phuket Seashell Museum",
+    "th": "พิพิธภัณฑ์หอย"
+   },
+   {
+    "en": "Soi Saiyuan",
+    "th": "ซอยใสยวน"
+   },
+   {
+    "en": "Ban Bang Khonthi Mosque",
+    "th": "มัสยิดบ้านบางคนที"
+   },
+   {
+    "en": "PPAO Mueang Phuket School",
+    "th": "รร.อบจ.เมืองภูเก็ต"
+   },
+   {
+    "en": "Opposite Wat Chalong",
+    "th": "ตรงข้ามวัดฉลอง"
+   },
+   {
+    "en": "Ban Nakok",
+    "th": "บ้านนากก"
+   },
+   {
+    "en": "Khwang Road",
+    "th": "ถนนขวาง"
+   },
+   {
+    "en": "Dibuk Hospital",
+    "th": "โรงพยาบาลดีบุก"
+   },
+   {
+    "en": "Central Phuket",
+    "th": "เซ็นทรัลภูเก็ต"
+   },
+   {
+    "en": "Big C Phuket",
+    "th": "บิ๊กซี ภูเก็ต"
+   },
+   {
+    "en": "Wat Samkong",
+    "th": "วัดสามกอง"
+   },
+   {
+    "en": "Gems Gallery",
+    "th": "เจมส์แกลอรี่"
+   },
+   {
+    "en": "Pornthip Shop",
+    "th": "ร้านพรทิพย์"
+   },
+   {
+    "en": "Opposite IKEA",
+    "th": "ตรงข้ามอิเกีย"
+   },
+   {
+    "en": "Opposite Phuket Muslim Wittaya School",
+    "th": "ตรงข้ามโรงเรียนมุสลิมวิทยา"
+   },
+   {
+    "en": "Lard Ploen Jai Market",
+    "th": "หลาดเพลินใจ"
+   },
+   {
+    "en": "Robinson Thalang",
+    "th": "โรบินสันถลาง"
+   },
+   {
+    "en": "Thai Watsadu",
+    "th": "ไทวัสดุ"
+   },
+   {
+    "en": "Sinsuk Thani Village",
+    "th": "หมู่บ้านสินสุขธานี"
+   },
+   {
+    "en": "Ban Lipon School",
+    "th": "โรงเรียนบ้านลิพอน"
+   },
+   {
+    "en": "Makro Thalang",
+    "th": "แม็คโครถลาง"
+   },
+   {
+    "en": "Wat Phra Nang Sang",
+    "th": "วัดถลางพระนางสร้าง"
+   },
+   {
+    "en": "Thalang Public Health Office",
+    "th": "สำนักงานสาธารณสุขอำเภอถลาง"
+   },
+   {
+    "en": "Mueang Thalang School",
+    "th": "โรงเรียนเมืองถลาง"
+   },
+   {
+    "en": "Opposite Mueang Mai Highway Police Box",
+    "th": "ตรงข้ามป้อมตำรวจทางหลวงเมืองใหม่"
+   },
+   {
+    "en": "Thalang Technical College",
+    "th": "วิทยาลัยเทคนิคถลาง"
+   },
+   {
+    "en": "Phuket International Airport",
+    "th": "สนามบินภูเก็ต"
+   }
+  ],
+  "schedules": {
+   "outbound": {
+    "times": [
+     "05:45",
+     "06:45",
+     "07:45",
+     "08:45",
+     "09:15",
+     "10:15",
+     "11:15",
+     "11:45",
+     "12:15",
+     "12:45",
+     "13:45",
+     "14:45",
+     "15:15",
+     "16:15",
+     "17:15",
+     "18:15"
+    ]
+   },
+   "inbound": {
+    "times": [
+     "06:15",
+     "07:15",
+     "08:15",
+     "08:45",
+     "09:15",
+     "09:45",
+     "10:45",
+     "11:45",
+     "12:15",
+     "13:15",
+     "14:15",
+     "14:45",
+     "15:15",
+     "15:45",
+     "16:45",
+     "17:45"
+    ]
+   }
+  },
+  "routeNumber": "Route 8580",
+  "operator": "Phuket Provincial Administrative Organization (PPAO Smart Bus)",
+  "lastVerified": "2026-12-31",
+  "sources": [
+   "https://www.facebook.com/profile.php?id=61583712075048",
+   "https://smartbus.phuketpao.go.th/",
+   "https://www.facebook.com/photo/?fbid=1537066938516596",
+   "https://www.facebook.com/photo/?fbid=1552353983588738&set=pcb.1552356636921806",
+   "https://mgronline.com/south/detail/9690000105089"
+  ],
+  "facebook": "https://www.facebook.com/profile.php?id=61583712075048",
+  "website": "https://smartbus.phuketpao.go.th/",
+  "fare": {
+   "type": "distance",
+   "min": 40,
+   "max": 120,
+   "steps": [
+    40,
+    60,
+    80,
+    100,
+    120
+   ]
+  },
+  "payment": [
+   "qr"
+  ],
+  "airport": true,
+  "livery": {
+   "body": "#2C4FA3",
+   "band": "#FFFFFF",
+   "source": "https://www.facebook.com/photo/?fbid=1552353983588738&set=pcb.1552356636921806"
+  }
  }
 ]

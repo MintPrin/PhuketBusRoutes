@@ -13,6 +13,7 @@ Independent guide to Phuket's public buses: timetables, stops, fares and where t
 | P3 | Airport Bus Express: Airport → Kathu → Patong → Karon → Kata | 100–120฿, varies by stop |
 | P4 | Smart Bus Route 2: Bus Terminal 1 → Kathu → Patong | 50฿ flat |
 | P5 | Dragon Line: free loop around Phuket Old Town | Free |
+| P6 | Airport Bus 8580: Airport – Central Phuket – Wat Chalong – Rawai | 40–120฿ by distance |
 
 ## Quick start
 

@@ -28,7 +28,7 @@ const CARDS = {
   rawai: [H.tripAirportRawai, TRIP, "P1"],
   kamalaSurin: [H.tripAirportKamala, TRIP, "P1"],
   town: [H.tripAirportTown, "Airport bus 8411, then the free Dragon Line", "P2"],
-  map: ["Phuket bus map", "5 routes on one simple map"],
+  map: ["Phuket bus map", "6 routes on one simple map"],
   toAirport: ["Bus to Phuket Airport", "From Patong, Kata, Rawai and Phuket Town"],
   lastBus: ["Last bus in Phuket", "When each route stops for the night"],
   about: ["About this guide", "Where the timetables come from and how they are checked"],

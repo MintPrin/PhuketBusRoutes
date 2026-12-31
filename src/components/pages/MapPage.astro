@@ -3,7 +3,6 @@ import Base from "../../layouts/Base.astro";
 import PageHead from "../PageHead.astro";
 import BusMap from "../BusMap.astro";
 import Faq from "../Faq.astro";
-import Unlisted from "../Unlisted.astro";
 import Related from "../Related.astro";
 import { dict, pathFor, type Lang } from "../../lib/i18n";
 import { ROUTES, route, type Route } from "../../lib/routes";
@@ -20,11 +19,11 @@ const modified = ROUTES.map((r) => r.lastVerified).sort().at(-1)!;
 const WHERE: [string, Route["id"][], string?][] = [
   [c.areaPatong, ["P1", "P3", "P4"], slugOf("patong")],
   [c.areaKataKaron, ["P1", "P3"], slugOf("kataKaron")],
-  [c.areaRawai, ["P1"], slugOf("rawai")],
+  [c.areaRawai, ["P1", "P6"], slugOf("rawai")],
   [c.areaKamalaSurin, ["P1"], slugOf("kamalaSurin")],
   [c.areaTown, ["P2", "P4"], slugOf("town")],
   [c.areaOldTown, ["P5"], slugOf("P5")],
-  [c.areaCentral, ["P2"]],
+  [c.areaCentral, ["P2", "P6"]],
 ];
 ---
 <Base
@@ -61,7 +60,6 @@ const WHERE: [string, Route["id"][], string?][] = [
       <p class="mt-4"><a class="u inline-flex items-center min-h-[44px]" href={pathFor(lang, slugOf("patong"))}>{d.pages.patong.h1}</a></p>
     </div>
   </section>
-  <Unlisted lang={lang} />
   <Faq lang={lang} faq={c.faq} />
   <Related lang={lang} current="map" />
 </Base>

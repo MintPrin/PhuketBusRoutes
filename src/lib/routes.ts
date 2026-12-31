@@ -12,7 +12,7 @@ type Fare =
 type Dir = "outbound" | "inbound";
 
 export type Route = {
-  id: "P1" | "P2" | "P3" | "P4" | "P5";
+  id: "P1" | "P2" | "P3" | "P4" | "P5" | "P6";
   slug: string;
   color: string;
   stops: Stop[];
@@ -114,4 +114,4 @@ export const totalStops = () => ROUTES.reduce((n, r) => n + r.stops.length, 0);
 
 /** Exact pin when we have a source for it, otherwise a search for the name. */
 export const mapsUrl = (s: Stop) =>
-  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.pin ? s.pin.join(",") : `${s.en}, Phuket`)}`;
+  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.pin ? s.pin.join(",") : `${s.en.replace(/^Opposite /, "")}, Phuket`)}`;

@@ -13,7 +13,7 @@ const P = {
   airport: [210, 110], baankhian: [250, 270], thalang: [330, 270], cherng: [190, 350], heroines: [370, 350],
   surin: [130, 420], kamala: [140, 480], boat: [440, 440], bypass: [470, 520], central: [405, 630],
   kathu: [300, 555], andamanda: [430, 570], patong: [190, 600], town: [500, 645], bt1: [565, 605],
-  karon: [180, 700], kata: [195, 760], rawai: [270, 860], oldtown: [560, 700],
+  karon: [180, 700], kata: [195, 760], chalong: [345, 780], rawai: [270, 860], oldtown: [560, 700],
 } as const;
 type K = keyof typeof P;
 
@@ -22,10 +22,11 @@ const LINES: { id: Route["id"]; via: K[]; dx: number }[] = [
   { id: "P3", via: ["airport", "heroines", "boat", "kathu", "patong", "karon", "kata"], dx: 5 },
   { id: "P2", via: ["airport", "thalang", "heroines", "boat", "bypass", "central", "town", "bt1"], dx: 0 },
   { id: "P4", via: ["bt1", "andamanda", "kathu", "patong"], dx: 0 },
+  { id: "P6", via: ["airport", "thalang", "heroines", "boat", "bypass", "central", "chalong", "rawai"], dx: 11 },
 ];
 const path = (via: K[], dx: number) => via.map((k, i) => `${i ? "L" : "M"}${P[k][0] + dx} ${P[k][1]}`).join(" ");
 
-const p1 = route("P1"), p2 = route("P2"), p3 = route("P3"), p4 = route("P4");
+const p1 = route("P1"), p2 = route("P2"), p3 = route("P3"), p4 = route("P4"), p6 = route("P6");
 const name = (r: Route, en: string) => stopName(findStop(r, en), lang);
 const LABELS: { k: K; text: string; side: "l" | "r"; major?: boolean }[] = [
   { k: "airport", text: name(p1, "Phuket International Airport"), side: "r", major: true },
@@ -42,6 +43,7 @@ const LABELS: { k: K; text: string; side: "l" | "r"; major?: boolean }[] = [
   { k: "bt1", text: name(p4, "Phuket Bus Terminal 1"), side: "r" },
   { k: "karon", text: d.areas.karon, side: "l", major: true },
   { k: "kata", text: d.areas.kata, side: "l", major: true },
+  { k: "chalong", text: name(p6, "Wat Chalong (in front of The Cycle shop)").split(" (")[0], side: "r" },
   { k: "rawai", text: d.areas.rawai, side: "r", major: true },
 ];
 const color = (id: Route["id"]) => route(id).color;
@@ -77,7 +79,7 @@ const color = (id: Route["id"]) => route(id).color;
   </svg>
   </div>
   <figcaption class="bg-paper-deep px-4 py-2 flex flex-wrap gap-x-5">
-    {(["P1", "P2", "P3", "P4", "P5"] as const).map((id) => (
+    {(["P1", "P2", "P3", "P4", "P5", "P6"] as const).map((id) => (
       <a href={pathFor(lang, route(id).slug)} class="inline-flex items-center gap-2 min-h-[44px] text-[0.9375rem] font-bold no-underline hover:underline">
         <span class="inline-block w-6 h-2 rounded border border-ink" style={`background:${color(id)}`}></span>{d.routes[id].name}
       </a>

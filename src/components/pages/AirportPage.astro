@@ -4,7 +4,6 @@ import PageHead from "../PageHead.astro";
 import Faq from "../Faq.astro";
 import NextBoard from "../NextBoard.astro";
 import Steps from "../Steps.astro";
-import Unlisted from "../Unlisted.astro";
 import Related from "../Related.astro";
 import { dict, fill, pathFor, type Lang } from "../../lib/i18n";
 import { fareText, first, last, onColor, route } from "../../lib/routes";
@@ -19,14 +18,14 @@ const h = d.home;
 const c = pageCopy("airport", lang) as ReturnType<typeof pageCopy> & Record<string, string>;
 const v = pageVars("airport", lang);
 const slug = slugOf("airport");
-const buses = (["P1", "P2", "P3"] as const).map(route);
+const buses = (["P1", "P2", "P3", "P6"] as const).map(route);
 const modified = buses.map((r) => r.lastVerified).sort().at(-1)!;
 const fareShort = (id: string) => (d.routes as Record<string, Record<string, unknown>>)[id].fareShort as string | undefined;
-const names = (...ids: ("P1" | "P2" | "P3")[]) => ids.map((id) => d.routes[id].name).join(" · ");
+const names = (...ids: ("P1" | "P2" | "P3" | "P6")[]) => ids.map((id) => d.routes[id].name).join(" · ");
 const dests: { label: string; key: PageKey; ids: string }[] = [
   { label: h.tripAirportPatong, key: "patong", ids: names("P1", "P3") },
   { label: h.tripAirportKata, key: "kataKaron", ids: names("P1", "P3") },
-  { label: h.tripAirportRawai, key: "rawai", ids: names("P1") },
+  { label: h.tripAirportRawai, key: "rawai", ids: names("P1", "P6") },
   { label: h.tripAirportKamala, key: "kamalaSurin", ids: names("P1") },
   { label: h.tripAirportTown, key: "town", ids: names("P2") },
 ];
@@ -56,7 +55,7 @@ const dests: { label: string; key: PageKey; ids: string }[] = [
 
   <section class="wrap pb-10">
     <h2 class="h2 mb-4">{c.tableTitle}</h2>
-    <div class="grid lg:grid-cols-3 gap-4">
+    <div class="grid lg:grid-cols-2 gap-4">
       {buses.map((r) => (
         <article class="card overflow-hidden flex flex-col">
           <h3 class="px-5 py-3 text-xl font-extrabold" style={`background:${r.color};color:${onColor(r)}`}><a href={pathFor(lang, r.slug)} class="inline-flex items-center min-h-[44px] underline decoration-2 underline-offset-4">{d.routes[r.id].name}</a></h3>
@@ -79,7 +78,6 @@ const dests: { label: string; key: PageKey; ids: string }[] = [
     </div>
   </section>
 
-  <Unlisted lang={lang} />
   <Faq lang={lang} faq={c.faq} />
   <Related lang={lang} current="airport" />
 </Base>

@@ -12,6 +12,7 @@ export const PAGES: Page[] = [
   { key: "P3", slug: "phuket-airport-bus-express" },
   { key: "P4", slug: "smart-bus-town-patong" },
   { key: "P5", slug: "dragon-line-free-bus" },
+  { key: "P6", slug: "airport-bus-8580" },
   { key: "airport", slug: "phuket-airport-bus" },
   { key: "patong", slug: "patong-bus" },
   { key: "kataKaron", slug: "airport-to-kata-karon" },
@@ -27,7 +28,7 @@ export const PAGES: Page[] = [
 export const slugOf = (key: PageKey) => PAGES.find((p) => p.key === key)!.slug;
 export const isTripKey = (key: PageKey): key is TripKey => key === "kataKaron" || key === "rawai" || key === "kamalaSurin";
 export const isExtraKey = (key: PageKey): key is ExtraKey => key === "toAirport" || key === "lastBus" || key === "about";
-export const isRouteKey = (key: PageKey): key is Route["id"] => /^P[1-5]$/.test(key);
+export const isRouteKey = (key: PageKey): key is Route["id"] => /^P[1-6]$/.test(key);
 
 /** P1 trip pages: which columns of the Smart Bus stop-time matrix each one shows (English stop names). */
 export const TRIPS: Record<TripKey, { to: string[]; back: string[] }> = {

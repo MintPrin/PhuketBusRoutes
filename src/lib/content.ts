@@ -12,7 +12,7 @@ const P1_PATONG_IN = "Bangla Police Box Patong";
 /** Every number a page's copy can mention, computed from routes.json so no language can drift. */
 export function pageVars(key: PageKey, lang: Lang): Vars {
   const d = dict(lang);
-  const p1 = route("P1"), p2 = route("P2"), p3 = route("P3"), p4 = route("P4"), p5 = route("P5");
+  const p1 = route("P1"), p2 = route("P2"), p3 = route("P3"), p4 = route("P4"), p5 = route("P5"), p6 = route("P6");
   const dur = (m: number) => duration(m, lang);
   const ride = (from: string, to: string, dir: "outbound" | "inbound" = "outbound") => dur(typicalRide(p1, dir, from, to));
   const inRows = p1.stopTimes!.inbound;
@@ -29,6 +29,9 @@ export function pageVars(key: PageKey, lang: Lang): Vars {
     p3last: last(p3, "outbound"),
     p3fare: fareText(p3, lang),
     every: p5.frequency!.every,
+    p6fare: fareText(p6, lang),
+    p6last: last(p6, "outbound"),
+    p6inFirst: first(p6, "inbound"),
   };
   const times = (r: typeof p1): Vars => ({
     fare: fareText(r, lang),
@@ -69,6 +72,10 @@ export function pageVars(key: PageKey, lang: Lang): Vars {
       return { ...shared, ...times(p4), duration: shared.p4time, passes: passesText(p4, lang) };
     case "P5":
       return { ...shared, ...times(p5), ...p5.frequency! };
+    case "P6": {
+      const [s0, s1, s2, s3, s4] = (p6.fare as { steps: number[] }).steps;
+      return { ...shared, ...times(p6), s0, s1, s2, s3, s4 };
+    }
     case "patong":
       return {
         ...shared,
@@ -77,7 +84,7 @@ export function pageVars(key: PageKey, lang: Lang): Vars {
         inFirstArr: firstBangla[inRows.stops.indexOf(AIRPORT)]!,
       };
     case "about":
-      return { ...shared, checked: [p1, p2, p3, p4, p5].map((r) => r.lastVerified).sort().at(-1)! };
+      return { ...shared, checked: [p1, p2, p3, p4, p5, p6].map((r) => r.lastVerified).sort().at(-1)! };
     case "toAirport":
     case "lastBus": {
       // Times at one stop of the Smart Bus toward the airport, straight from the operator's matrix.
@@ -92,7 +99,6 @@ export function pageVars(key: PageKey, lang: Lang): Vars {
         patongLast: at(P1_PATONG_IN).at(-1)!,
         patongLastArr: at(AIRPORT).at(-1)!,
         kataFirst: at("Kata Palm")[0],
-        rawaiFirst: at("Rawai Beach")[0],
         rawaiLast: at("Rawai Beach").at(-1)!,
         townFirst: first(p2, "inbound"),
         townLast: last(p2, "inbound"),

@@ -19,7 +19,7 @@ const d = dict(lang);
 const c = pageCopy(page, lang) as ReturnType<typeof pageCopy> & Record<string, string>;
 const v = pageVars(page, lang);
 const slug = slugOf(page);
-const p1 = route("P1"), p2 = route("P2"), p3 = route("P3");
+const p1 = route("P1"), p2 = route("P2"), p3 = route("P3"), p6 = route("P6");
 const modified = ROUTES.map((r) => r.lastVerified).sort().at(-1)!;
 const name = (r: Route) => d.routes[r.id].name;
 const altLang = lang === "th" ? "en" : "th";
@@ -32,6 +32,7 @@ const waits: Wait[] = page !== "toAirport" ? [] : [
     return { route: p1, stop: findStop(p1, s, "inbound"), times: leg.map((x) => x[0]), arrs: leg.map((x) => x[1]) };
   }),
   { route: p2, stop: inboundStops(p2)[0], times: p2.schedules.inbound!.times },
+  { route: p6, stop: inboundStops(p6)[0], times: p6.schedules.inbound!.times },
 ];
 // Last bus: last scheduled departure from each end of each route.
 const ends = (r: Route) => [

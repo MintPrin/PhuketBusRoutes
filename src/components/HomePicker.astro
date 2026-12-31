@@ -14,7 +14,7 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const d = dict(lang);
 const alt = dict(lang === "th" ? "en" : "th");
-const p1 = route("P1"), p2 = route("P2"), p3 = route("P3"), p4 = route("P4"), p5 = route("P5");
+const p1 = route("P1"), p2 = route("P2"), p3 = route("P3"), p4 = route("P4"), p5 = route("P5"), p6 = route("P6");
 const copy = (id: string) => (d.routes as unknown as Record<string, Record<string, string>>)[id];
 const T1 = "Phuket Bus Terminal 1";
 
@@ -53,7 +53,7 @@ const modes: { id: string; label: string; places: Place[] }[] = [
     place("patong", "patong", [p1Out(P1_PATONG_OUT), expressOut]),
     place("karon", "kataKaron", [p1Out("Karon Circle"), expressOut]),
     place("kata", "kataKaron", [p1Out("Kata Night Plaza"), expressOut]),
-    place("rawai", "rawai", [p1Out("Rawai Beach")]),
+    place("rawai", "rawai", [p1Out("Rawai Beach"), { route: p6, times: p6.schedules.outbound!.times, getOff: findStop(p6, "Ban Rawai") }]),
     place("kamala", "kamalaSurin", [p1Out("Kubor Kamala")]),
     place("surin", "kamalaSurin", [p1Out("Surin Beach")]),
     place("town", "town", [{ route: p2, times: p2.schedules.outbound!.times, getOff: findStop(p2, T1) }]),
@@ -63,7 +63,7 @@ const modes: { id: string; label: string; places: Place[] }[] = [
     place("patong", "toAirport", [p1In(P1_PATONG_IN), expressIn]),
     place("karon", "toAirport", [p1In("Karon Circle"), expressIn]),
     place("kata", "toAirport", [p1In("Kata Night Plaza"), expressIn]),
-    place("rawai", "toAirport", [{ ...p1In("Rawai Beach"), note: d.routes.P1.noteIn }]),
+    place("rawai", "toAirport", [{ ...p1In("Rawai Beach"), note: d.routes.P1.noteIn }, { route: p6, times: p6.schedules.inbound!.times, board: findStop(p6, "Ban Rawai", "inbound"), getOff: findStop(p6, AIRPORT) }]),
     place("kamala", "toAirport", [p1In("Kubor Kamala")]),
     place("surin", "toAirport", [p1In("Surin Beach")]),
     place("town", "P2", [townIn]),
@@ -74,7 +74,7 @@ const modes: { id: string; label: string; places: Place[] }[] = [
     place("oldtown", "P5", [dragon]),
   ] },
 ];
-const airportBuses = [p1, p2, p3];
+const airportBuses = [p1, p2, p3, p6];
 const tileArt: Record<string, (x: string, y: string) => string> = {
   beach: (x, y) => `<circle cx="46" cy="16" r="11" fill="#FFD25E"/><path d="M0 34q8-8 16 0t16 0 16 0 16 0v14H0z" fill="${x}"/><path d="M-8 41q8-8 16 0t16 0 16 0 16 0 16 0v8H-8z" fill="${y}"/>`,
   hill: (x, y) => `<path d="M4 40C16 8 34 8 44 26c8-10 18-6 24 14z" fill="${x}"/><path d="M-8 41q8-8 16 0t16 0 16 0 16 0 16 0v8H-8z" fill="${y}"/>`,

@@ -1,7 +1,7 @@
 # PhuketBusRoutes — Claude Project Guide
 
 ## Project
-Static guide to Phuket public buses at `phuketbusroutes.com`, in 8 languages (en, th, ru, zh, ko, ja, de, fr). Five routes: P1 Smart Bus (airport–Rawai), P2 airport bus 8411 (airport–Town), P3 Airport Bus Express (airport–Kata), P4 Smart Bus Route 2 (Town–Patong), P5 free Dragon Line (Old Town loop). Hosted on **Vercel**.
+Static guide to Phuket public buses at `phuketbusroutes.com`, in 8 languages (en, th, ru, zh, ko, ja, de, fr). Six routes: P1 Smart Bus (airport–Rawai), P2 airport bus 8411 (airport–Town), P3 Airport Bus Express (airport–Kata), P4 Smart Bus Route 2 (Town–Patong), P5 free Dragon Line (Old Town loop), P6 provincial airport bus 8580 (airport–Rawai through the middle of the island). Hosted on **Vercel**.
 
 Every route and trip has its own indexable URL. Before October 2026 the site was a React SPA where everything lived on `/`; it was rebuilt in Astro so search engines and AI crawlers get real HTML.
 
@@ -31,7 +31,7 @@ src/
 │   └── pages/              # Home, RoutePage, AirportPage, TripPage, TownPage, PatongPage, MapPage, ExtraPage (to-airport, last-bus, about)
 ├── layouts/Base.astro      # <head>: title, description, canonical, hreflang x8 + x-default, GA4
 └── pages/
-    ├── [...path].astro     # Generates every language × page (16 pages × 8 = 128)
+    ├── [...path].astro     # Generates every language × page (17 pages × 8 = 136)
     ├── 404.astro
     ├── sitemap.xml.ts      # Sitemap with hreflang alternates
     ├── llms.txt.ts         # /llms.txt for AI assistants, built from routes.json + en.json
@@ -48,11 +48,11 @@ vercel.json                 # framework astro, cleanUrls, host redirects
 
 URLs: English at `/`, `/phuket-smart-bus`; other languages prefixed: `/th`, `/th/phuket-smart-bus`.
 
-Pages: home, 5 route pages, airport hub (`/phuket-airport-bus`), trip pages (`/patong-bus`, `/airport-to-kata-karon`, `/airport-to-rawai`, `/airport-to-kamala-surin`, `/airport-to-phuket-town`), bus map, `/bus-to-phuket-airport`, `/last-bus-phuket`, `/about`. Smart Bus trip pages read arrival times from the P1 `stopTimes` matrix via `TRIPS` in `lib/pages.ts`.
+Pages: home, 6 route pages, airport hub (`/phuket-airport-bus`), trip pages (`/patong-bus`, `/airport-to-kata-karon`, `/airport-to-rawai`, `/airport-to-kamala-surin`, `/airport-to-phuket-town`), bus map, `/bus-to-phuket-airport`, `/last-bus-phuket`, `/about`. Smart Bus trip pages read arrival times from the P1 `stopTimes` matrix via `TRIPS` in `lib/pages.ts`.
 
 ## Data rules (accuracy is the product)
 - Facts live only in `src/data/routes.json`. Copy pulls numbers in through `{placeholders}` filled by `lib/content.ts`, so a timetable change updates all 8 languages at once.
-- Never invent a time, fare or stop. If a fact is unverified, flag it (see P3 `fareUnconfirmed` and its `noteOut`/`noteIn`) instead of guessing. Temporary notices and buses we know of but cannot list live in `src/data/notices.json`.
+- Never invent a time, fare or stop. If a fact is unverified, flag it (see P3 `fareUnconfirmed` and its `noteOut`/`noteIn`) instead of guessing. Temporary notices live in `src/data/notices.json`.
 - Operator Facebook pages are the real source; official sites lag (P3's site now redirects to ads). The P1 `stopTimes` matrix is transcribed from the operator's "Start 16 January 2026" timetable images.
 - After a data check, update `lastVerified` on the route.
 - Next departure: computed in the browser from `data-times` in the HTML, always in Phuket time, never from the device time zone. Lists that feed it must be confirmed times: a direction flagged `inboundUnverified` and frequency-only routes (Dragon Line) get no countdown. Labels say "next departure" and "scheduled", never "live". After the last bus the page shows the first bus tomorrow.
@@ -62,8 +62,9 @@ Pages: home, 5 route pages, airport hub (`/phuket-airport-bus`), trip pages (`/p
 - Home answers live in the address hash. Phones: opening one adds a history entry so Back returns to the tiles. Set the hash, never `pushState`/`replaceState` (Umami counts those as page views).
 - Feedback form (`Feedback.astro`), for mistakes and ideas, with optional topic buttons (`KINDS` in `api/report.js` must match): posts to `api/report.js`, a small Vercel function that passes it to the owner's private Telegram bot. It stores nothing. `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` live only in the Vercel project settings; this repo is public, so never write them here. Optional email, used only to reply. Limits: Vercel firewall rule `report-form` (per IP), then in the function 3 per visitor and 20 in total per 10 minutes, 60 a day, no repeats, no links, 1,000 characters, nothing sent within 2 seconds of opening the form.
 - Page order on every page: heading, next departure with boarding and fare, the one-line notice, then the intro (`PageHead` default slot).
+- P6 (8580): the operator's Facebook page "PPAO Smartbus" posts a dated timetable every day; that wins. The stop lists come from its route viewer, linked from `https://smartbus.phuketpao.go.th/` (some English names there are wrong and corrected here). The fare table is the sheet posted inside the bus, November 2026. No pins, and only QR payment is confirmed.
 - Bus drawings: colours come from `livery` in `routes.json`, which must name its source. A route without `livery` gets a dashed outline and no colour word (P4, P5 today).
-- The site's P1–P5 codes are internal. Do not show them to visitors, except "P3", which is painted on the Express bus.
+- The site's P1–P6 codes are internal. Do not show them to visitors, except "P3", which is painted on the Express bus.
 
 ## Offline (service worker)
 Travellers often land without data, so `/sw.js` saves every page of the visitor's language on their first online visit. Guards against showing an old timetable:

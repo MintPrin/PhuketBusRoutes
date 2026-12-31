@@ -37,6 +37,7 @@ export function score(query, name) {
   if (q.length > 2 && n.includes(q)) return 5;
   if (n.length > 3 && q.startsWith(n)) return 6; // "patong beach hotel"
   if (n.length > 3 && q.includes(n)) return 7;
+  if (fq === "pataya") return Infinity; // the city, one letter away from the stop "Kajonkiat Pattana School"
   // Short words sit too close together to guess at (Kata, Kathu), so they get no or little slack.
   var slack = fq.length < 4 ? 0 : fq.length < 7 ? 1 : 2;
   if (!slack) return Infinity;

@@ -1,6 +1,5 @@
 ---
 import HolidayNotice from "../HolidayNotice.astro";
-import Unlisted from "../Unlisted.astro";
 import Base from "../../layouts/Base.astro";
 import Timetable from "../Timetable.astro";
 import Scene from "../Scene.astro";
@@ -102,7 +101,6 @@ const fareLine = ROUTES.map((r) => `${d.routes[r.id].name} ${fareText(r, lang)}`
     </div>
   </section>
 
-  <Unlisted lang={lang} />
 
   <!-- About -->
   <section class="bg-paper-deep py-12 md:py-16">
