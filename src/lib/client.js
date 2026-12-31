@@ -221,16 +221,15 @@ if (fb) {
     send.disabled = true;
     // Airport wifi can hang for ever: give up after 15 seconds so the visitor can try again.
     var stop = new AbortController(), timer = setTimeout(function () { stop.abort(); }, 15000);
-    fetch("https://api.web3forms.com/submit", {
+    fetch("/api/report", {
       method: "POST",
       signal: stop.signal,
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({
-        access_key: fb.dataset.feedback, from_name: "Phuket Bus Routes", subject: "Mistake report: " + location.pathname,
-        message: fb.message.value, page: location.origin + location.pathname, language: fb.dataset.lang, botcheck: fb.botcheck.checked,
-      }),
-    }).then(function (r) { return r.json(); }).then(function (r) {
-      if (!r.success) throw new Error(r.message);
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message: fb.message.value, page: location.pathname, language: fb.dataset.lang, botcheck: fb.botcheck.checked }),
+    }).then(function (r) {
+      if (r.status === 422) { status.textContent = fb.dataset.links; return; }
+      if (r.status === 429) { status.textContent = fb.dataset.busy; return; }
+      if (!r.ok) throw new Error(r.status);
       fb.hidden = true;
       status.textContent = fb.dataset.thanks;
     }).catch(function () { status.textContent = fb.dataset.fail; }).then(function () { clearTimeout(timer); send.disabled = false; });

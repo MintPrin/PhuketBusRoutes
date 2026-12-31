@@ -86,6 +86,8 @@
     "fbSend": "Send",
     "fbThanks": "Thank you. We will check it.",
     "fbFail": "It did not send. Check your connection and try again.",
+    "fbLinks": "Please take out the web address and send again.",
+    "fbBusy": "Too many reports just now. Please try again in 10 minutes.",
     "whereTo": "Where to?",
     "pickPlace": "Pick a place to see the bus, the time and the stop.",
     "leavingAirport": "Leaving the airport next",
