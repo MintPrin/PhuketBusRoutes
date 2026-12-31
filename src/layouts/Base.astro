@@ -22,8 +22,8 @@ const { lang, slug, title, description, jsonld = [], noindex = false } = Astro.p
 const meta = langMeta(lang);
 const canonical = urlFor(lang, slug);
 const d = dict(lang);
-// Share card per page (public/og/<key>.png, drawn by scripts/share-cards.py); 404 falls back to the home card.
-const ogImage = `${SITE}/og/${PAGES.find((p) => p.slug === slug)?.key ?? "home"}.png`;
+// Share card per page (public/og/<key>.png, drawn by scripts/share-cards.mjs); 404 falls back to the home card.
+const ogImage = `${SITE}/og/${PAGES.find((p) => p.slug === slug)?.key ?? "home"}.png?v=2`;
 const fonts =
   "https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800" +
   // Thai text is tall: swapping fonts late moves the whole page, so Thai uses the web font only once it is cached.

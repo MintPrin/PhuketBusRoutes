@@ -11,6 +11,8 @@ const ui = dict(lang).ui;
     <form data-feedback data-lang={lang} data-thanks={ui.fbThanks} data-fail={ui.fbFail} data-links={ui.fbLinks} data-busy={ui.fbBusy} class="grid gap-3 pb-4">
       <label for="fb-text" class="label">{ui.fbLabel}</label>
       <textarea id="fb-text" name="message" required minlength="5" maxlength="1000" rows="4" aria-describedby="fb-hint" class="w-full px-4 py-3 bg-white rounded-[14px] border-2 border-ink text-lg"></textarea>
+      <label for="fb-email" class="label">{ui.fbEmail}</label>
+      <input id="fb-email" name="email" type="email" pattern=".+@.+[.].+" maxlength="120" autocomplete="email" class="w-full min-h-[52px] px-4 bg-white rounded-[14px] border-2 border-ink text-lg" />
       <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
       <p id="fb-hint" class="text-[0.9375rem] text-ink-soft">{ui.fbHint}</p>
       <button class="btn justify-self-start">{ui.fbSend}</button>
