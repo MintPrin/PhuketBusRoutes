@@ -178,7 +178,7 @@
     "description": "5 Buslinien auf Phuket: Smart Bus, Flughafenbus 8411, Airport Express, Stadt–Patong und die Gratis-Dragon-Line. Fahrpläne, Haltestellen, Preise, Einstieg.",
     "h1a": "Phuket,",
     "h1b": "mit dem Bus.",
-    "lead": "Fünf Linien mit Haltestellen, Zeiten und Preisen. Wenn wir bei etwas nicht sicher sind, sagen wir es.",
+    "lead": "Fünf Linien mit Haltestellen, Zeiten und Preisen.",
     "ctaMap": "Zur Buskarte",
     "rosterTitleA": "Fünf Busse,",
     "rosterTitleB": "eine Insel.",
@@ -203,14 +203,11 @@
     "bagCardLabel": "Gepäck",
     "bagCardText": "Normale Koffer fahren gratis mit.",
     "aboutTitle": "Über diese Seite",
-    "aboutQuote": "Zeiten und Preise werden von Hand mit den Fahrplänen und Facebook-Seiten der Betreiber abgeglichen.",
     "sourcesText": "Fahrpläne der Betreiber · Facebook-Seiten der Betreiber · Verkehrsseiten des Flughafens Phuket"
   },
   "footer": {
-    "madeBy": "Gemacht von",
     "big1": "Ab in",
     "big2": "den Bus.",
-    "description": "Buslinien, Haltestellen und Preise auf Phuket, von Hand geprüft.",
     "notes": "Hinweise",
     "note1": "Bargeld oder QR · 30–120฿ · Dragon Line gratis",
     "note2": "Gepäck fährt gratis mit",

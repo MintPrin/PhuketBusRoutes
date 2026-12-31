@@ -77,6 +77,7 @@ Travellers often land without data, so `/sw.js` saves every page of the visitor'
 
 ## Copy rules
 - `en.json` is the source. Edit it first, then mirror the change in every other language file.
+- Thai copy says "รถบัส", never "รถเมล์". Never claim "checked by hand" in any language.
 - `npm run check:i18n` must pass: same keys, same placeholders, same digits as English. Write numbers in other languages as digits only where English has them.
 - Thai is held to the same bar as English; never translate Thai literally from English.
 

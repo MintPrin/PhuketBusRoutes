@@ -178,7 +178,7 @@
     "description": "普吉岛5条公交巴士路线：Smart Bus、8411机场巴士、机场快线、市区–芭东线和免费 Dragon Line。时刻表、站点、票价和上车地点。",
     "h1a": "普吉岛，",
     "h1b": "坐巴士游。",
-    "lead": "五条路线的站点、时间和票价。没有核实清楚的信息，我们会直接注明。",
+    "lead": "五条路线的站点、时间和票价。",
     "ctaMap": "查看巴士地图",
     "rosterTitleA": "五趟巴士，",
     "rosterTitleB": "一座岛。",
@@ -203,14 +203,11 @@
     "bagCardLabel": "行李",
     "bagCardText": "普通行李箱免费。",
     "aboutTitle": "关于",
-    "aboutQuote": "时间和票价均由人工对照运营方的时刻表和 Facebook 主页核对。",
     "sourcesText": "运营方时刻表 · 运营方 Facebook 主页 · 普吉机场交通页面"
   },
   "footer": {
-    "madeBy": "制作：",
     "big1": "赶上",
     "big2": "这班车。",
-    "description": "普吉岛巴士的路线、站点和票价，全部人工核对。",
     "notes": "须知",
     "note1": "现金或二维码 · 30–120฿ · Dragon Line 免费",
     "note2": "行李免费",

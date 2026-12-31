@@ -178,7 +178,7 @@
     "description": "5 Phuket bus routes: Smart Bus, airport bus 8411, Airport Express, Town–Patong and the free Dragon Line. Timetables, stops, fares and where to board.",
     "h1a": "Phuket,",
     "h1b": "by bus.",
-    "lead": "Five routes, with their stops, times and fares. If we are not sure about something, we say so.",
+    "lead": "Five routes, with their stops, times and fares.",
     "ctaMap": "See the bus map",
     "rosterTitleA": "Five buses,",
     "rosterTitleB": "one island.",
@@ -203,14 +203,11 @@
     "bagCardLabel": "Luggage",
     "bagCardText": "Normal suitcases ride free.",
     "aboutTitle": "About",
-    "aboutQuote": "Times and fares are checked by hand against the operators' timetables and Facebook pages.",
     "sourcesText": "Operator timetables · Operator Facebook pages · Phuket Airport transport pages"
   },
   "footer": {
-    "madeBy": "Made by",
     "big1": "Catch",
     "big2": "the bus.",
-    "description": "Phuket's bus routes, stops and fares, checked by hand.",
     "notes": "Notes",
     "note1": "Cash or QR · 30–120฿ · Dragon Line free",
     "note2": "Luggage rides free",
