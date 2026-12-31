@@ -66,6 +66,11 @@ const ui = d.ui;
     <link rel="stylesheet" href={fonts} media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href={fonts} /></noscript>
     {jsonld.map((j) => <script type="application/ld+json" set:html={JSON.stringify(j)} />)}
+    <!-- Visits by automated browsers (our own checks) and from previews or localhost are not counted -->
+    <script is:inline>
+      if (navigator.webdriver) try { localStorage.setItem('umami.disabled', '1'); } catch (e) {}
+      window['ga-disable-G-ZFXLE1TQXE'] = navigator.webdriver || location.hostname !== 'phuketbusroutes.com';
+    </script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZFXLE1TQXE"></script>
     <script is:inline>
       window.dataLayer = window.dataLayer || [];
@@ -74,7 +79,7 @@ const ui = d.ui;
       gtag('config', 'G-ZFXLE1TQXE');
     </script>
     <!-- Umami: cookie-free, shared MintPrin.com site; filter by hostname -->
-    <script is:inline defer src="https://cloud.umami.is/script.js" data-website-id="0bb7bbd2-8c22-4e63-99b3-8d9d6a5d3380"></script>
+    <script is:inline defer src="https://cloud.umami.is/script.js" data-domains="phuketbusroutes.com" data-website-id="0bb7bbd2-8c22-4e63-99b3-8d9d6a5d3380"></script>
   </head>
   <body data-s-next={ui.nextDeparture} data-s-tomorrow={ui.firstTomorrow} data-s-in={ui.inMin} data-s-now={ui.leavingNow}>
     <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[10000] bg-ink text-white px-4 py-3 rounded-xl">{d.ui.skip}</a>

@@ -99,7 +99,7 @@ npm run indexnow     # After deploy to main: notify Bing/Yandex/Naver of all URL
 ## Deployment
 - **Prod**: Vercel auto-deploys on push to `main`. Live-site changes go on a branch first; check the Vercel preview, then merge.
 - **Domain**: `phuketbusroutes.com` (Namecheap DNS → Vercel); `www` and `phuketbusroutes.mintprin.com` 301 to the apex via `vercel.json`
-- **Analytics**: GA4 `G-ZFXLE1TQXE` (property 490613933); Search Console domain property `sc-domain:phuketbusroutes.com`
+- **Analytics**: GA4 `G-ZFXLE1TQXE` (property 490613933); Search Console domain property `sc-domain:phuketbusroutes.com`. Automated browsers, previews and localhost are not counted (`Base.astro`)
 
 ## History
 - 2025: Replit Express + Vite app; `replit.md` kept as backstory
