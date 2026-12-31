@@ -34,7 +34,8 @@ const fareLine = ROUTES.map((r) => `${d.routes[r.id].name} ${fareText(r, lang)}`
     </div>
   </section>
 
-  <section class="wrap pt-1 pb-12">
+  <!-- Clipped sideways: the picker's sliding screens must not make the page scroll sideways. -->
+  <section class="wrap pt-1 pb-12 overflow-x-clip">
     <HomePicker lang={lang} />
     <div class="mt-6"><HolidayNotice lang={lang} /></div>
   </section>

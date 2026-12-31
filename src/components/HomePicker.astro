@@ -5,6 +5,7 @@ import { dict, fill, pathFor, type Lang } from "../lib/i18n";
 import { fareText, findStop, legRows, mapsUrl, route, stopName, stopAlt, type Route, type Stop } from "../lib/routes";
 import { slugOf, type PageKey } from "../lib/pages";
 import { AIRPORT, P1_PATONG_IN, P1_PATONG_OUT } from "../lib/content";
+import { PLACE_IDS, placeName, placeNames, searchStops } from "../lib/places";
 import BusArt from "./BusArt.astro";
 import NextBlock from "./NextBlock.astro";
 import DriverBtn from "./DriverBtn.astro";
@@ -80,6 +81,7 @@ const tileArt: Record<string, (x: string, y: string) => string> = {
   town: (x, y) => `<path d="M4 48V22l10-9 10 9v26z" fill="${x}"/><path d="M24 48V16l10-9 10 9v32z" fill="${y}"/><path d="M44 48V24l9-8 9 8v24z" fill="${x}"/><path d="M10 48V34a4 4 0 018 0v14zM30 48V30a4 4 0 018 0v18zM49 48V36a4 4 0 018 0v12z" fill="#fff"/>`,
   plane: (x, y) => `<path d="M6 26l52-18-16 36-10-12z" fill="${x}"/><path d="M6 26l26 6 26-24z" fill="${y}"/>`,
 };
+const rowClass = "card !rounded-[14px] flex items-center justify-between gap-3 min-h-[56px] px-4 py-2 no-underline hover:bg-sun";
 const stopLine = (s: Stop) => ({ name: stopName(s, lang), other: stopAlt(s, lang) });
 ---
 <div data-picker class="grid gap-x-8 gap-y-4 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:items-start">
@@ -106,11 +108,36 @@ const stopLine = (s: Stop) => ({ name: stopName(s, lang), other: stopAlt(s, lang
   <section class="lg:col-start-1 lg:row-start-1 lg:row-span-2" aria-labelledby="where-to">
     <h2 id="where-to" class="h2 mb-1">{d.ui.whereTo}</h2>
     <p class="text-ink-soft mb-3 max-sm:sr-only">{d.ui.pickPlace}</p>
+    <div data-js role="search" class="mb-3">
+      <label for="place-search" class="label block mb-1">{d.ui.searchLabel}</label>
+      <input id="place-search" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60" aria-describedby="search-count"
+        class="w-full min-h-[52px] px-4 bg-white rounded-[14px] border-2 border-ink text-lg" />
+      <p id="search-count" data-search-count={fill(d.ui.searchCount, { n: "#" })} class="sr-only" role="status"></p>
+    </div>
     <div data-js class="grid grid-cols-3 gap-1 p-1 mb-3 bg-white rounded-[18px] shadow-cut-sm" role="group" aria-labelledby="where-to">
       {modes.map((mo, i) => (
         <button type="button" data-mode={mo.id} aria-pressed={String(i === 0)} class="min-h-[48px] px-2 py-1 rounded-[14px] font-bold leading-tight aria-pressed:bg-ink aria-pressed:text-white aria-pressed:before:content-['✓_'] motion-safe:transition-colors">{mo.label}</button>
       ))}
     </div>
+    <ul data-search-list hidden class="grid gap-2">
+      {PLACE_IDS.map((id) => (
+        <li hidden data-names={placeNames(id).join("|")}>
+          <a href={pathFor(lang, slugOf(id === "airport" ? "toAirport" : modes[0].places.find((p) => p.id === id)!.page))} data-go={id} class={rowClass}>
+            <span class="min-w-0"><b class="block text-lg leading-tight">{placeName(id, lang)}</b><span class="block text-[0.9375rem] text-ink-soft leading-snug" lang={lang === "th" ? "en" : "th"}>{placeName(id, lang === "th" ? "en" : "th")}</span></span>
+            <span data-go-label class="shrink-0 text-right text-[0.9375rem] font-bold leading-tight">{id === "airport" ? d.ui.toAirport : d.ui.fromAirport}</span>
+          </a>
+        </li>
+      ))}
+      {searchStops.map(({ route: r, stop, anchor }) => (
+        <li hidden data-names={`${stop.en}|${stop.th}`}>
+          <a href={`${pathFor(lang, r.slug)}#${anchor}`} class={rowClass} style={`border-left:8px solid ${r.color}`}>
+            <span class="min-w-0"><b class="block text-lg leading-tight">{stopName(stop, lang)}</b><span class="block text-[0.9375rem] text-ink-soft leading-snug" lang={lang === "th" ? "en" : "th"}>{stopAlt(stop, lang)}</span></span>
+            <span class="shrink-0 max-w-[45%] text-right text-[0.9375rem] font-bold leading-tight">{copy(r.id).name}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p data-search-none hidden class="note-warn">{d.ui.searchNone} <a class="u inline-flex items-center min-h-[44px] font-bold" href={pathFor(lang, slugOf("map"))}>{d.home.ctaMap}</a></p>
     {modes.map((mo, i) => (
       <>
       {i > 0 && <h3 class="nojs-only label mt-5 mb-2">{mo.label}</h3>}
@@ -136,8 +163,9 @@ const stopLine = (s: Stop) => ({ name: stopName(s, lang), other: stopAlt(s, lang
 
   <div class="lg:col-start-2 lg:row-start-1 empty:hidden" data-js>
     {modes.map((mo) => mo.places.map((p) => (
-      <section id={`${mo.id}-${p.id}`} data-answer hidden tabindex="-1" aria-label={`${mo.label}: ${p.name}`} class="grid gap-3 scroll-mt-4 outline-none">
-        <div class="flex items-end justify-between gap-3"><h3 class="leading-tight"><span class="label block">{mo.label}</span> <span class="font-display text-[2rem]">{p.name}</span></h3><a href="#where-to" class="u lg:hidden inline-flex items-center min-h-[44px] font-bold">↑ {d.ui.whereTo}</a></div>
+      <section id={`${mo.id}-${p.id}`} data-answer hidden tabindex="-1" aria-label={`${mo.label}: ${p.name}`} class="grid gap-3 scroll-mt-4 outline-none focus-visible:shadow-none">
+        <a href="#where-to" data-back class="chip lg:hidden justify-self-start"><span aria-hidden="true">←</span> {d.ui.whereTo}</a>
+        <div class="flex items-end justify-between gap-3"><h3 class="leading-tight"><span class="label block">{mo.label}</span> <span class="font-display text-[2rem]">{p.name}</span></h3></div>
         <div data-board class="grid gap-3">
         {p.buses.map((b, k) => {
           const r = b.route, rt = copy(r.id);

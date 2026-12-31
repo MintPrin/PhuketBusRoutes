@@ -3,6 +3,7 @@ import { dict, fill, pathFor, type Lang } from "../lib/i18n";
 import {
   fareText, first, last, inboundStops, mapsUrl, onColor, stopAlt, stopName, type Route,
 } from "../lib/routes";
+import { stopAnchor } from "../lib/places";
 import BusArt from "./BusArt.astro";
 import NextBlock from "./NextBlock.astro";
 import DriverBtn from "./DriverBtn.astro";
@@ -92,7 +93,7 @@ const liveOk = (k: "outbound" | "inbound") =>
           <ol class="relative">
             <span aria-hidden="true" class="absolute left-[13px] top-4 bottom-4 w-[8px] rounded" style={`background:${r.color};box-shadow:0 0 0 1.5px #0E1733`}></span>
             {stops.map((s, idx) => (
-              <li class="relative pl-11 flex items-center gap-2 min-h-[52px]">
+              <li id={link ? undefined : stopAnchor(r, k, idx)} class="relative pl-11 flex items-center gap-2 min-h-[52px] rounded-[14px] target:bg-sun">
                 <span aria-hidden="true" class:list={["absolute rounded-full bg-white border-ink", idx === 0 || idx === stops.length - 1 ? "left-[6px] w-[22px] h-[22px] border-[5px]" : "left-[9px] w-4 h-4 border-[3px]"]}></span>
                 <a href={mapsUrl(s)} target="_blank" rel="nofollow noopener" class="flex-1 py-1.5 no-underline hover:underline">
                   <span class="block font-bold leading-snug">{stopName(s, lang)}</span>

@@ -88,3 +88,18 @@ h1, h2 { text-wrap: balance; }
 /* Without scripts every direction's tiles show, each under its own label. */
 .js .nojs-only { display: none; }
 html:not(.js) [data-mode-panel][hidden] { display: grid !important; }
+
+/* Home search: results take the place of the tiles while there is something typed. */
+[data-searching] [data-mode-panel] { display: none !important; }
+
+/* Phones: an open answer replaces the picker and slides in from the right; Back slides the picker in from the left.
+   Plain keyframes, not view transitions: WebKit drew those half blank here. data-move is set by lib/client.js. */
+@media (max-width: 1023px) {
+  .js [data-picker][data-open] > section { display: none; }
+  [data-picker][data-move="fwd"] [data-answer] { animation: from-right 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  [data-picker][data-move="back"] > section { animation: from-left 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  /* The slide is the animation: the cards' own drop-in would replay on every step. */
+  [data-picker][data-move] :is(li, article) { animation: none; }
+}
+@keyframes from-right { from { transform: translateX(100%); } }
+@keyframes from-left { from { transform: translateX(-40%); opacity: 0; } }

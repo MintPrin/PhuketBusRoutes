@@ -76,46 +76,124 @@ if (menu) {
   document.addEventListener("click", function (e) { if (menu.open && !menu.contains(e.target)) menu.open = false; });
 }
 
+// A link to one stop (from the home search) may point into the direction that is not showing.
+var showTarget = function () {
+  var el = location.hash && document.getElementById(location.hash.slice(1));
+  var panel = el && el.closest("[data-dir-panel]");
+  if (!panel || !panel.hidden) return;
+  panel.closest("[data-route]").querySelector('[data-dir-btn="' + panel.dataset.dirPanel + '"]').click();
+  el.scrollIntoView();
+};
+showTarget();
+window.addEventListener("hashchange", showTarget);
+
 // Home picker: direction buttons swap the tile list; a tile opens its answer in place (it stays a link without scripts).
+// Phones: the answer takes the picker's place, like a new screen, and Back returns. Desktop: it opens beside the tiles.
 var picker = document.querySelector("[data-picker]");
 if (picker) {
   var modeBtns = all("[data-mode]", picker);
+  var phone = window.matchMedia("(max-width: 1023px)");
+  var box = document.getElementById("place-search");
+  var mode = "from", open = "", opener = null, openerY = 0, pushed = false, swiped = false;
+  var goId = function (a) {
+    // In the chosen direction if there is one, else from the airport; the row says which.
+    return [mode + "-" + a.dataset.go, "from-" + a.dataset.go].filter(function (id) { return document.getElementById(id); })[0];
+  };
   var openAnswer = function (id) {
+    open = id;
+    picker.toggleAttribute("data-open", !!id);
     all("[data-answer]", picker).forEach(function (a) { a.hidden = a.id !== id; });
     all("[data-pick]", picker).forEach(function (t) {
       t.setAttribute("aria-expanded", String(t.dataset.pick === id));
       t.dataset.pick === id ? t.setAttribute("aria-current", "true") : t.removeAttribute("aria-current");
     });
   };
-  var setMode = function (mode) {
+  var setMode = function (next) {
+    mode = next;
     modeBtns.forEach(function (m) { m.setAttribute("aria-pressed", String(m.dataset.mode === mode)); });
     all("[data-mode-panel]", picker).forEach(function (p) { p.hidden = p.dataset.modePanel !== mode; });
+    all("[data-go]", picker).forEach(function (a) {
+      var id = goId(a), label = a.querySelector("[data-go-label]");
+      label._home = label._home || label.textContent;
+      label.textContent = id ? picker.querySelector('[data-mode="' + id.split("-")[0] + '"]').textContent : label._home;
+    });
     // The side list is departures from the airport, so it only belongs to that direction.
     // Desktop only: on phones it sits above the buttons, and hiding it would move them under the finger.
     picker.querySelector("[data-airport-board]").classList.toggle("lg:hidden", mode !== "from");
     openAnswer("");
   };
-  // location.replace, not history.replaceState: Umami counts a replaceState as a page view, and its events are capped.
-  var keep = function (id) { try { location.replace("#" + id); } catch (e) {} };
+  // Which way the next screen slides in on phones (global.css). An iPhone edge swipe already animates, so not twice.
+  var move = function (dir) { picker.dataset.move = swiped ? "none" : dir; swiped = false; };
+  var openPlace = function (id, from) {
+    opener = from; openerY = window.scrollY;
+    move("fwd");
+    if (id.split("-")[0] !== mode) setMode(id.split("-")[0]);
+    openAnswer(id);
+    var el = document.getElementById(id);
+    // Setting the hash, not history.pushState: Umami counts pushState and replaceState as page views, and its events are capped.
+    if (phone.matches) { history.scrollRestoration = "manual"; pushed = true; location.hash = id; } else location.replace("#" + id);
+    // After the address change, which would otherwise take focus back to the page.
+    setTimeout(function () { el.focus({ preventScroll: true }); }, 0);
+    el.scrollIntoView({ block: phone.matches ? "start" : "nearest", behavior: phone.matches ? "instant" : "auto" });
+    track("place_pick", true);
+  };
+  var closeAnswer = function () {
+    move("back");
+    openAnswer("");
+    pushed = false;
+    history.scrollRestoration = "auto";
+    var to = opener || document.getElementById("where-to");
+    if (opener) window.scrollTo({ top: openerY, behavior: "instant" }); else to.scrollIntoView({ behavior: "instant" });
+    setTimeout(function () { to.focus({ preventScroll: true }); }, 0);
+  };
   modeBtns.forEach(function (b) {
     b.addEventListener("click", function () { setMode(b.dataset.mode); track("direction"); });
   });
   picker.addEventListener("click", function (e) {
-    var t = e.target.closest && e.target.closest("[data-pick]");
-    var el = t && document.getElementById(t.dataset.pick);
-    if (!el || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
+    if (!e.target.closest || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
+    if (e.target.closest("[data-back]")) {
+      e.preventDefault();
+      // Opened from a shared link there is no earlier screen here, so going back would leave the site.
+      if (pushed) history.back(); else { location.replace("#where-to"); }
+      return;
+    }
+    var t = e.target.closest("[data-pick],[data-go]");
+    var id = t && (t.dataset.pick || goId(t));
+    if (!id || !document.getElementById(id)) return;
     e.preventDefault();
-    openAnswer(el.id);
-    keep(el.id);
-    // After the address change, which would otherwise take focus back to the page.
-    setTimeout(function () { el.focus({ preventScroll: true }); el.scrollIntoView({ block: "nearest" }); }, 0);
-    track("place_pick", true);
+    openPlace(id, t);
   });
-  // Reload or Back: reopen the answer named in the address.
-  var reopen = function () {
-    var kept = location.hash && picker.querySelector('[data-answer][id="' + location.hash.slice(1).replace(/[^a-z-]/g, "") + '"]');
-    if (kept) { setMode(kept.id.split("-")[0]); openAnswer(kept.id); }
+  // The address decides what is open: Back, Forward, reload and shared links all come through here.
+  var follow = function (first) {
+    var id = location.hash.slice(1).replace(/[^a-z-]/g, "");
+    var kept = id && picker.querySelector('[data-answer][id="' + id + '"]');
+    if (kept && id !== open) { setMode(id.split("-")[0]); openAnswer(id); if (!first) kept.scrollIntoView({ block: "start", behavior: "instant" }); }
+    else if (!kept && open && phone.matches) closeAnswer();
   };
-  reopen();
-  window.addEventListener("hashchange", reopen);
+  setMode("from");
+  follow(true);
+  window.addEventListener("popstate", function (e) { swiped = !!e.hasUAVisualTransition; });
+  window.addEventListener("hashchange", function () { follow(false); swiped = false; });
+
+  // Search: every place and stop is already in the page; typing only shows the ones that fit. Nothing typed is sent anywhere.
+  var list = picker.querySelector("[data-search-list]"), rows = all("li", list);
+  var names = rows.map(function (li) { return li.dataset.names.split("|"); });
+  var count = picker.querySelector("[data-search-count]"), none = picker.querySelector("[data-search-none]");
+  var look = function () {
+    var on = !!plain(box.value);
+    var hits = on ? search(box.value, names, 6) : [];
+    picker.toggleAttribute("data-searching", on);
+    rows.forEach(function (li, i) { li.hidden = hits.indexOf(i) < 0; });
+    hits.forEach(function (i) { list.appendChild(rows[i]); });
+    list.hidden = !hits.length;
+    none.hidden = !on || !!hits.length;
+    count.textContent = hits.length ? count.dataset.searchCount.replace("#", hits.length) : on ? none.firstChild.textContent : "";
+  };
+  box.addEventListener("input", look);
+  // Enter moves to the best match instead of opening it: a spelling guess can be wrong.
+  box.addEventListener("keydown", function (e) {
+    var a = e.key === "Enter" && !e.isComposing && list.querySelector("li:not([hidden]) a");
+    if (a) { e.preventDefault(); a.focus(); }
+  });
+  look(); // the browser may bring back typed text after a reload
 }

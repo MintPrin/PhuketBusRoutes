@@ -20,6 +20,8 @@ src/
 │   ├── i18n.ts             # LANGS, dict(), fill(), pathFor()/urlFor()
 │   ├── routes.ts           # Route type + helpers (fareText, duration, typicalRide, legRows)
 │   ├── nextbus.mjs         # Pure next-departure logic in Phuket time (UTC+7); tested by `npm test`
+│   ├── search.mjs          # Pure place/stop matcher that forgives spelling; tested by `npm test`
+│   ├── places.ts           # What the home search can find: places, their other spellings, every stop
 │   ├── client.js           # Page behaviour; reads times from data attributes already in the HTML
 │   ├── content.ts          # pageVars(): every number a page's copy mentions, computed from routes.json
 │   ├── pages.ts            # Page list + slugs
@@ -35,6 +37,7 @@ src/
     └── sw.js.ts            # Offline service worker, generated per build (see "Offline" below)
 scripts/check-i18n.mjs      # Runs before every build; fails on key/placeholder/number drift
 scripts/check-dist.mjs      # Runs after every build; fails on broken links, missing canonical/hreflang/JSON-LD, missing sw.js/llms.txt/sitemap
+test/search.test.mjs        # Search: misspellings, look-alike names (Kata/Kathu, two Surins), places with no stop
 test/nextbus.test.mjs       # `npm test`: next-departure logic, run twice (device in and out of Phuket time)
 scripts/indexnow.mjs        # After a deploy: pings Bing/Yandex/Naver with every sitemap URL (key file in public/)
 scripts/share-cards.py      # Draws public/og/<page-key>.png link-preview cards (Pillow + macOS fonts); run after a route name changes
@@ -53,6 +56,8 @@ Pages: home, 5 route pages, airport hub (`/phuket-airport-bus`), trip pages (`/p
 - After a data check, update `lastVerified` on the route.
 - Next departure: computed in the browser from `data-times` in the HTML, always in Phuket time, never from the device time zone. Lists that feed it must be confirmed times: a direction flagged `inboundUnverified` and frequency-only routes (Dragon Line) get no countdown. Labels say "next departure" and "scheduled", never "live". After the last bus the page shows the first bus tomorrow.
 - Home picker (`HomePicker.astro`): tiles are real links to trip pages; with scripts they open an answer already in the HTML. Every answer is built from `routes.json` (Smart Bus legs from the `stopTimes` matrix). Unverified directions show their note and no countdown.
+- Home search (`lib/search.mjs`, `lib/places.ts`): spelling guesses show only when nothing matches as typed, and never open by themselves. `SPELLINGS` holds other spellings of the same names only; never map a hotel or sight to a stop without a source. What visitors type is not tracked or sent.
+- Home answers live in the address hash. Phones: opening one adds a history entry so Back returns to the tiles. Set the hash, never `pushState`/`replaceState` (Umami counts those as page views).
 - Page order on every page: heading, next departure with boarding and fare, the one-line notice, then the intro (`PageHead` default slot).
 - Bus drawings: colours come from `livery` in `routes.json`, which must name its source. A route without `livery` gets a dashed outline and no colour word (P4, P5 today).
 - The site's P1–P5 codes are internal. Do not show them to visitors, except "P3", which is painted on the Express bus.
