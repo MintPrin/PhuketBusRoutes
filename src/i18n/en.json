@@ -564,7 +564,7 @@
       "methodTitle": "How we check",
       "methodText": "We read the operator's newest timetable, compare it with what the site shows, and change the site only when the operator's own source says so. All times are scheduled times. We do not track buses.",
       "unsureTitle": "When we are not sure",
-      "unsureText": "If we cannot confirm a time, fare or stop, the page says so and shows no countdown for it. We would rather show less than guess.",
+      "unsureText": "If we cannot confirm a time, fare or stop, the page says so and shows no countdown for it.",
       "sourcesTitle": "Where each route's information comes from",
       "whoTitle": "Who makes it",
       "whoText": "It is a personal project, not a company.",

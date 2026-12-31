@@ -564,7 +564,7 @@
       "methodTitle": "So prüfen wir",
       "methodText": "Wir lesen den neuesten Fahrplan des Betreibers, vergleichen ihn mit dem, was die Seite zeigt, und ändern die Seite nur, wenn die Quelle des Betreibers selbst es so sagt. Alle Zeiten sind Zeiten laut Fahrplan. Wir orten keine Busse.",
       "unsureTitle": "Wenn wir nicht sicher sind",
-      "unsureText": "Wenn wir eine Zeit, einen Preis oder eine Haltestelle nicht bestätigen können, steht das auf der Seite, und es gibt dafür keinen Countdown. Wir zeigen lieber weniger, als zu raten.",
+      "unsureText": "Wenn wir eine Zeit, einen Preis oder eine Haltestelle nicht bestätigen können, steht das auf der Seite, und es gibt dafür keinen Countdown.",
       "sourcesTitle": "Woher die Angaben zu jeder Linie stammen",
       "whoTitle": "Wer dahintersteht",
       "whoText": "Es ist ein privates Projekt, kein Unternehmen.",

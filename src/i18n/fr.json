@@ -564,7 +564,7 @@
       "methodTitle": "Comment nous vérifions",
       "methodText": "Nous lisons les horaires les plus récents de l'exploitant, nous les comparons avec ce que le site affiche, et nous ne modifions le site que si la source de l'exploitant lui-même le dit. Tous les horaires sont des horaires prévus. Nous ne suivons pas les bus.",
       "unsureTitle": "Quand nous ne sommes pas sûrs",
-      "unsureText": "Si nous ne pouvons pas confirmer un horaire, un tarif ou un arrêt, la page le dit et n'affiche pas de compte à rebours pour lui. Nous préférons en montrer moins plutôt que deviner.",
+      "unsureText": "Si nous ne pouvons pas confirmer un horaire, un tarif ou un arrêt, la page le dit et n'affiche pas de compte à rebours pour lui.",
       "sourcesTitle": "D'où viennent les informations de chaque ligne",
       "whoTitle": "Qui fait ce site",
       "whoText": "C'est un projet personnel, pas une entreprise.",
