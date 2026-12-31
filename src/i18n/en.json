@@ -154,7 +154,7 @@
       "summary": "Bus Terminal 1 → Bangkok Hospital → Kathu → Patong",
       "boarding": "Phuket Bus Terminal 1, platform 11. In Patong, the Patong Beach bus stop.",
       "noteOut": "About 60 minutes to Patong.",
-      "noteIn": "About 70 minutes back to Bus Terminal 1. A separate hourly shuttle links Bus Terminal 1 and Bus Terminal 2 (05:00–19:30)."
+      "noteIn": "About 70 minutes back to Bus Terminal 1. A separate hourly shuttle links Bus Terminal 1 and Bus Terminal 2 (05:00–19:30, no buses from 12:00 to 13:00)."
     },
     "P5": {
       "name": "Dragon Line",
@@ -198,6 +198,7 @@
     "sourcesText": "Operator timetables · Operator Facebook pages · Phuket Airport transport pages"
   },
   "footer": {
+    "madeBy": "Made by",
     "big1": "Catch",
     "big2": "the bus.",
     "description": "An independent field guide to Phuket's buses. Routes, stops and fares, checked by hand.",

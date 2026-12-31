@@ -45,7 +45,7 @@ const link = "inline-flex items-center min-h-[44px] underline underline-offset-4
   </div>
   <div class="border-t border-white/20">
     <div class="wrap py-3 flex flex-wrap items-center justify-between gap-3 text-[0.9375rem] text-white/80">
-      <span>© {new Date().getFullYear()} {d.site.name}</span>
+      <span>© {new Date().getFullYear()} {d.site.name} · {d.footer.madeBy} <a class={link} href="https://mintprin.com/tinkerstudio/phuket-bus-routes/">Mint</a></span>
       <ul class="flex flex-wrap">
         {LANGS.map((l) => <li><a href={pathFor(l.code, slug)} hreflang={l.hreflang} lang={l.htmlLang} class="inline-flex items-center justify-center min-h-[44px] min-w-[44px] px-2 font-bold no-underline hover:underline">{dict(l.code).lang.short}</a></li>)}
       </ul>
